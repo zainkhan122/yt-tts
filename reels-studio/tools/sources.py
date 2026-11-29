@@ -206,10 +206,14 @@ def fetch(src, n):
                 items = rss_list(feed, n)
             except Exception as ex:  # one bridge down (or feed not built yet) must not kill the source
                 last = ex
+                host = urllib.parse.urlparse(feed).netloc
+                code = getattr(ex, "code", None)  # HTTP status only — the feed URL/token is never logged
+                print(f"    (instagram via {host} failed: {type(ex).__name__}{' ' + str(code) if code else ''})")
                 continue
             if items:  # an empty feed (parsed OK, zero items) is also a failure: try the next provider
                 print(f"    (instagram feed via {urllib.parse.urlparse(feed).netloc})")
                 return [{**e, "platform": "instagram", "source_type": "instagram"} for e in items]
+            print(f"    (instagram via {urllib.parse.urlparse(feed).netloc} failed: empty feed)")
             last = RuntimeError(f"empty feed from {urllib.parse.urlparse(feed).netloc}")
         raise last
     if kind == "web":  # HTML list pages (no feed): reuse the radar's parser
