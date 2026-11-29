@@ -9,7 +9,11 @@ Built to grow: add sources any time; each scan upserts posts (first_seen/last_se
   python3 tools/sources.py add https://www.producthunt.com/feed --name producthunt --focus "new launches"
   python3 tools/sources.py list
   python3 tools/sources.py scan --latest 15            # all active sources -> research/sources/posts.csv
-Types: tiktok | youtube (tabs: shorts, videos or both) | rss (RSS/Atom feed). Verification runs before a source is saved.
+Types: tiktok | youtube (tabs: shorts, videos or both) | rss (RSS/Atom feed) | instagram (a public profile
+read through Open RSS with the repo-secret token (OPENRSS), RSS-Bridge as fallback; see ig_feed_urls).
+Instagram has no native feed and its own endpoints need a login, so the feed is discovery-only
+(caption, link, date — no views/likes) and can lag or fail upstream; a failed fetch never blocks other sources.
+Verification runs before a source is saved.
 """
 import argparse
 import csv
@@ -23,6 +27,7 @@ import subprocess
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -64,7 +69,49 @@ def detect(url):
         return "tiktok", re.search(r"@([\w.]+)", url).group(1)
     if "youtube.com/@" in url:
         return "youtube", re.search(r"@([\w.-]+)", url).group(1)
+    m = re.search(r"instagram\.com/([\w.]+)", url)
+    if m and m.group(1) not in ("p", "reel", "reels", "explore", "stories", "accounts"):
+        return "instagram", m.group(1)
     return "rss", re.sub(r"[^a-z0-9]+", "-", re.sub(r"^https?://(www\.)?", "", url).lower()).strip("-")[:40]
+
+
+def _openrss_token():
+    """OPENRSS env (GitHub Actions repo secret) or the local vault file, via lib.secrets. Never printed."""
+    env = os.environ.get("OPENRSS", "").strip()
+    if env:
+        return env
+    try:
+        if str(ROOT) not in sys.path:
+            sys.path.insert(0, str(ROOT))
+        from lib.secrets import openrss_token
+
+        return openrss_token() or ""
+    except Exception:
+        return ""
+
+
+def ig_feed_urls(src):
+    """Feeds for an Instagram profile, in the order the owner specified (2026-11-29).
+
+    Primary: Open RSS with the repo-secret token —
+    https://openrss.org/feed/www.instagram.com/<handle>?token=<OPENRSS>.
+    Without a token Open RSS 503s on profiles it has not built yet and can lag ~2 days,
+    so RSS-Bridge's public instance stays as the automatic fallback (it served uncached
+    profiles immediately when checked 2026-11-29, newest item ~1 h old).
+    """
+    handle = (src.get("handle") or "").strip()
+    if not handle:
+        m = re.search(r"instagram\.com/([\w.]+)", src.get("url") or "")
+        handle = m.group(1) if m else ""
+    q = urllib.parse.quote(handle, safe="")
+    openrss = f"https://openrss.org/feed/www.instagram.com/{handle}"
+    token = _openrss_token()
+    if token:
+        openrss += "?token=" + urllib.parse.quote(token, safe="")
+    return [
+        openrss,
+        f"https://rss-bridge.org/bridge01/?action=display&bridge=Instagram&context=Username&u={q}&media_type=all&format=Atom",
+    ]
 
 
 def load():
@@ -122,12 +169,12 @@ def yt_rss_dates(channel_id):
 
 def rss_list(url, n):
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 reels-studio"})
-    for attempt in range(4):  # Reddit & co. rate-limit bursts (HTTP 429): back off and retry
+    for attempt in range(4):  # Reddit & co. rate-limit bursts (429); Open RSS 503s while a feed is being built: back off and retry
         try:
             root = ET.fromstring(urllib.request.urlopen(req, timeout=40).read())
             break
         except urllib.error.HTTPError as ex:
-            if ex.code != 429 or attempt == 3:
+            if ex.code not in (429, 503) or attempt == 3:
                 raise
             time.sleep(6 * (attempt + 1))
     out = []
@@ -152,6 +199,14 @@ def fetch(src, n):
     kind = src.get("type") or "rss"
     if kind == "rss":
         return [{**e, "platform": "web", "source_type": "rss"} for e in rss_list(src["url"], n)]
+    if kind == "instagram":  # public profile via a free feed bridge (caption/link/date only; no stats upstream)
+        last = None
+        for feed in ig_feed_urls(src):
+            try:
+                return [{**e, "platform": "instagram", "source_type": "instagram"} for e in rss_list(feed, n)]
+            except Exception as ex:  # one bridge down (or feed not built yet) must not kill the source
+                last = ex
+        raise last
     if kind == "web":  # HTML list pages (no feed): reuse the radar's parser
         sys.path.insert(0, str(ROOT / "tools"))
         import trend_radar
@@ -215,6 +270,8 @@ def scan_all(latest=15, priority=None, quiet=False):
         try:
             if "reddit.com" in s["url"]:
                 time.sleep(10)  # Reddit rate-limits bursts; space its feeds out
+            if s["type"] == "instagram":
+                time.sleep(8)  # Open RSS throttles bursts too; space Instagram feeds out
             got[s["handle"]] = fetch(s, latest)
             if not quiet:
                 print(f"  ✓ {s['type']:7s} {s['handle']:22s} {len(got[s['handle']]):3d} posts")

@@ -11,6 +11,7 @@ BUFFER_PATH = Path.home() / ".config/reels-studio/buffer_token"
 YOUTUBE_PATH = Path.home() / ".config/reels-studio/youtube_oauth.json"
 YOUTUBE_KEY_PATH = Path.home() / ".config/reels-studio/youtube_state_key"
 OPENROUTER_PATH = Path.home() / ".config/reels-studio/openrouter_token"
+OPENRSS_PATH = Path.home() / ".config/reels-studio/openrss_token"
 _RUNTIME = set()
 VAULT_PERMISSION_REPAIRS = []
 
@@ -65,6 +66,12 @@ def openrouter_token():
     return value or (OPENROUTER_PATH.read_text().strip() if OPENROUTER_PATH.exists() else None)
 
 
+def openrss_token():
+    """Open RSS feed token (repo secret OPENRSS in Actions; vault file locally). Never logged."""
+    value = os.environ.get("OPENRSS", "").strip()
+    return value or (OPENRSS_PATH.read_text().strip() if OPENRSS_PATH.exists() else None)
+
+
 def youtube_credentials():
     raw = os.environ.get("YOUTUBE_OAUTH_JSON", "").strip()
     if not raw and YOUTUBE_PATH.exists():
@@ -86,13 +93,13 @@ def register_sensitive(value):
 
 
 def _known_values():
-    values = [gh_token(), buffer_token(), youtube_state_key(), openrouter_token(), *_RUNTIME]
+    values = [gh_token(), buffer_token(), youtube_state_key(), openrouter_token(), openrss_token(), *_RUNTIME]
     try:
         creds = youtube_credentials() or {}
         values += [creds.get(k) for k in ("client_secret", "refresh_token", "access_token")]
     except (ValueError, OSError):
         pass
-    for path in [*PATHS, BUFFER_PATH, OPENROUTER_PATH]:
+    for path in [*PATHS, BUFFER_PATH, OPENROUTER_PATH, OPENRSS_PATH]:
         if path.exists():
             values.append(path.read_text().strip())
     return [v for v in set(values) if v and len(v) >= 12]

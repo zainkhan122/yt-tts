@@ -1,0 +1,69 @@
+# "Get topics" scan in Actions: refreshes every registered source (TikTok, YouTube,
+# RSS, web, Instagram) and rebuilds the rolling-24h topic sheet, then commits the
+# results back to main. Instagram profiles are read via Open RSS using the repo
+# secret OPENRSS (tokenized feed URL); RSS-Bridge is the automatic fallback in
+# tools/sources.py. Dispatch-only: the owner triggers "get topics" on demand.
+name: Source scan
+
+on:
+  workflow_dispatch:
+    inputs:
+      hours:
+        description: Topic window in hours (rolling)
+        default: '24'
+      latest:
+        description: Posts to pull per source
+        default: '10'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: hypeless-source-scan
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Check OPENRSS secret (presence only, never the value)
+        env:
+          OPENRSS: ${{ secrets.OPENRSS }}
+        run: |
+          if [ -n "$OPENRSS" ]; then
+            echo "OPENRSS secret: configured"
+          else
+            echo "::warning::OPENRSS secret missing - Open RSS may 503 on unbuilt feeds; RSS-Bridge fallback will be used"
+          fi
+      - name: Scan every registered source + build topic sheet
+        env:
+          OPENRSS: ${{ secrets.OPENRSS }}
+        run: |
+          set +e
+          python3 reels-studio/tools/get_topics.py --hours "${{ inputs.hours }}" --latest "${{ inputs.latest }}"
+          rc=$?
+          set -e
+          if [ $rc -eq 3 ]; then
+            echo "scan ok: no fresh topic in the window"
+          elif [ $rc -ne 0 ]; then
+            echo "scan failed (exit $rc)"
+            exit $rc
+          fi
+      - name: Commit scan results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reels-studio/research/sources/posts.csv reels-studio/research/sources.csv reels-studio/research/topics/
+          if git diff --cached --quiet; then
+            echo "no scan changes to commit"
+          else
+            git commit -m "source scan: refresh posts + topic sheet (incl. Instagram via Open RSS)"
+            git push
+          fi
