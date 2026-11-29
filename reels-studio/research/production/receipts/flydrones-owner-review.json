@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "batch_id": "flydrones-owner-review",
+  "briefs": {
+    "tool-flydrones-01": {
+      "brief_identity_sha256": "6881aaec256e4a1d1a2701083cd504488e94bab7a3dcf06b375dd48883605dec",
+      "stages": {
+        "script": {
+          "status": "complete",
+          "source": "owner supplied exact narration"
+        },
+        "assets": {
+          "status": "complete",
+          "note": "Genuine FlyDrones live-demo recordings (autoplay, gesture keys 1-6, brain poke, swat dodge verified dodged=1); purpose-made cover; house voice match 0.9975, strict alignment 68/68."
+        }
+      }
+    }
+  }
+}

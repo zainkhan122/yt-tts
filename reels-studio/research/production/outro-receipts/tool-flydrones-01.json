@@ -1,0 +1,21 @@
+{
+  "contract": "hypeless-narrated-outro-v1",
+  "video_id": "tool-flydrones-01",
+  "video_sha256": "sha256:5813524ea775cc683b898256d9c071f33eef0d58705e9b3b4e5a8cd8686a6b24",
+  "verdict": "PASS",
+  "review_kind": "finished-video audiovisual inspection",
+  "reviewer": "owner",
+  "reviewed_at": "2026-11-29T08:17:14.874296+00:00",
+  "keyword": "FLY",
+  "outro_duration_seconds": 5.88,
+  "checks": {
+    "house_layout": true,
+    "logo": true,
+    "follow_and_comment": true,
+    "animated_cursor": true,
+    "voiced_cta": true,
+    "caption_sync": true,
+    "ending_not_truncated": true
+  },
+  "note": "Reviewer attests to layout, logo, CTA, cursor motion, narrated CTA, synced captions, and complete ending after watching and listening. Automated decode only verifies technical readability."
+}

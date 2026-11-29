@@ -1165,6 +1165,40 @@
       "title": "RGB MoCap Turns Your Video Into 3D Animation",
       "video_id": "tool-rgbmocap-01",
       "youtube_ai_generated": true
+    },
+    {
+      "added_at": "2026-11-29T08:17:19Z",
+      "approval": "held",
+      "asset_digest": "sha256:5813524ea775cc683b898256d9c071f33eef0d58705e9b3b4e5a8cd8686a6b24",
+      "asset_id": 807646210,
+      "asset_size": 4474786,
+      "brief_sha256": "6881aaec256e4a1d1a2701083cd504488e94bab7a3dcf06b375dd48883605dec",
+      "category": "tool",
+      "cover_reviewed_at": "2026-11-29T08:17:21Z",
+      "cover_sha256": "sha256:bd41a38e9f933c74592478338bdd3ece5df01410a3d26588974e6aa3e979ea2a",
+      "expires_at": null,
+      "facebook_disclosure": "AI-generated narration and example imagery.",
+      "kit_asset_id": 807646272,
+      "kit_digest": "sha256:8afd775e2783ee340f845ab3b7591be2311e535031d28c77e9d8b516273dd04f",
+      "media_path": "media/807646210/tool-flydrones-01.mp4",
+      "platforms": [
+        "facebook",
+        "instagram"
+      ],
+      "priority": 100,
+      "release_tag": "renders-flydrones-20261130",
+      "review": {
+        "cover_sha256": null,
+        "mp4_bytes": 4474786,
+        "mp4_sha256": "5813524ea775cc683b898256d9c071f33eef0d58705e9b3b4e5a8cd8686a6b24",
+        "run_id": null,
+        "source": "release-digest"
+      },
+      "reviewed_at": null,
+      "title": "A Fruit Fly Brain Pilots a Drone",
+      "video_id": "tool-flydrones-01",
+      "youtube_ai_generated": true,
+      "requested_publish_at": "2026-11-30T18:15:00-05:00"
     }
   ],
   "schema_version": 1

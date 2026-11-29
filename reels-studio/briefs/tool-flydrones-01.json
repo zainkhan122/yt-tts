@@ -1,0 +1,178 @@
+{
+  "id": "tool-flydrones-01",
+  "title": "A Fruit Fly Brain Pilots a Drone",
+  "niche": "AI + neuroscience simulation",
+  "lang": "en-us",
+  "style": "explainer",
+  "status": "approved-for-scheduling",
+  "production_category": "tool",
+  "keywords": [
+    "fruit fly brain simulation",
+    "connectome",
+    "FlyDrones",
+    "neural simulation",
+    "virtual drone"
+  ],
+  "sources": [
+    "https://spikecalls.github.io/FlyDrones/",
+    "https://github.com/SpikeCalls/FlyDrones"
+  ],
+  "viewer": {
+    "who": "AI, robotics and neuroscience-curious viewers",
+    "problem": "They have never seen a biological wiring diagram used as a working control system",
+    "job": "Watch a simulated fruit fly brain turn camera input into flight commands, live in a browser"
+  },
+  "idea": "Genuine screen recordings of the live FlyDrones browser demo \u2014 camera input becomes activity in a simulated fruit fly brain (MiniFly) and descending-neuron signals steer a virtual drone \u2014 with animated illustration for the hook and payoff. The MiniFly/MaleCNS/virtual-drone distinctions are stated on screen.",
+  "claims": [
+    {
+      "id": "c1",
+      "text": "The FlyDrones browser demo converts camera input into activity in a simulated fruit fly brain and reads descending neurons out as flight commands for a 3D drone.",
+      "source": "https://github.com/SpikeCalls/FlyDrones"
+    },
+    {
+      "id": "c2",
+      "text": "The browser demo runs MiniFly, an 850-neuron, 4,928-connection synthetic stand-in with real fly cell types \u2014 not the complete connectome, and not a living fly.",
+      "source": "https://spikecalls.github.io/FlyDrones/"
+    },
+    {
+      "id": "c3",
+      "text": "The full MaleCNS connectome of roughly 166,000 neurons loads only through the separate local Python package, not in the browser demo.",
+      "source": "https://github.com/SpikeCalls/FlyDrones"
+    },
+    {
+      "id": "c4",
+      "text": "The drone is a virtual simulation; no physical drone is controlled in the browser demo. Hand gestures, swats and the giant-fiber escape shown are real interactions recorded from the live page.",
+      "source": "https://spikecalls.github.io/FlyDrones/"
+    }
+  ],
+  "proof_plan": [
+    {
+      "claim": "c1",
+      "evidence": "source:https://github.com/SpikeCalls/FlyDrones",
+      "how_shown": "Pipeline scene composites three genuine dashboard crops recorded from the live page (Fly Eyes, Brain, descending-neuron motor panel) staged on the spoken words, with signal pulses between the cards."
+    },
+    {
+      "claim": "c2",
+      "evidence": "source:https://spikecalls.github.io/FlyDrones/",
+      "how_shown": "On-screen chips in the Meet and Payoff scenes: 'MiniFly \u2014 SYNTHETIC STAND-IN, REAL FLY CELL TYPES' and 'BROWSER DEMO: MiniFly \u2014 850-NEURON SYNTHETIC STAND-IN'; the demo's own honest panel is visible in the recorded footage."
+    },
+    {
+      "claim": "c3",
+      "evidence": "source:https://github.com/SpikeCalls/FlyDrones",
+      "how_shown": "On-screen facts in the Live and Payoff scenes: 'BROWSER = MiniFly \u00b7 FULL MaleCNS NEEDS LOCAL SETUP' and 'FULL MaleCNS ~166,000 NEURONS: SEPARATE LOCAL SETUP'."
+    },
+    {
+      "claim": "c4",
+      "evidence": "source:https://spikecalls.github.io/FlyDrones/",
+      "how_shown": "Control scene montages genuine recordings: gesture-driven optic-flow movement, a SWATTER INCOMING swing and the giant-fiber escape, plus descending-neuron steering; footage cards are labelled 'REAL RECORDING \u00b7 LIVE PAGE' and 'VIRTUAL DRONE'."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene0",
+      "type": "flow",
+      "say": "What if a fruit fly could pilot a drone?",
+      "heading": "WHAT IF A FRUIT FLY COULD PILOT A DRONE?"
+    },
+    {
+      "id": "scene1",
+      "type": "flow",
+      "say": "Meet FlyDrones.",
+      "heading": "MEET FlyDrones."
+    },
+    {
+      "id": "scene2",
+      "type": "flow",
+      "say": "It takes visual input, feeds it into a simulated fruit fly brain, and converts neural activity into flight commands.",
+      "heading": "FROM CAMERA TO FLIGHT COMMANDS."
+    },
+    {
+      "id": "scene3",
+      "type": "flow",
+      "say": "Its brain processes movement, reacts to approaching objects, and controls the drone's direction.",
+      "heading": "THE BRAIN FLIES THE DRONE."
+    },
+    {
+      "id": "scene4",
+      "type": "flow",
+      "say": "Here's the surprising part: you can watch this entire simulation running live in your browser.",
+      "heading": "RUNNING LIVE IN YOUR BROWSER."
+    },
+    {
+      "id": "scene5",
+      "type": "flow",
+      "say": "A fruit fly's wiring diagram, controlling a virtual drone.",
+      "heading": "ONE WIRING DIAGRAM. ONE VIRTUAL DRONE."
+    }
+  ],
+  "review": {
+    "reviewed_at": "2026-11-29",
+    "reviewer": "owner",
+    "notes": "Owner watched the finished Short, flagged detached-looking wings; wings were rebuilt rooted on the thorax and the exact file re-rendered and re-verified (875 frames decoded, -14.47 LUFS, contact sheet inspected). Owner then requested the house Buffer + YouTube scheduling flow, selecting Mon Nov 30 6:15 PM New York after reviewing the house Buffer Insights best-time data. Genuine live-demo recordings; AI-generated narration disclosed in post copy."
+  },
+  "contains_synthetic_media": true,
+  "seo": {
+    "keyword": "fruit fly brain pilots a drone",
+    "onscreen_first3s": "WHAT IF A FRUIT FLY COULD PILOT A DRONE?",
+    "youtube": {
+      "title": "A Fruit Fly Brain Pilots a Drone",
+      "description": "A fruit fly brain pilots a drone \u2014 in simulation, live in your browser. FlyDrones feeds camera input into a simulated fruit fly brain and converts neural activity into flight commands: it processes movement, reacts to approaching objects and steers the virtual drone.\n\nHonest details: the browser demo runs MiniFly, an 850-neuron synthetic stand-in with real fly cell types \u2014 not a living fly and not the full connectome. The complete ~166,000-neuron MaleCNS wiring loads through the separate local Python package. The drone is virtual; no physical drone is flown here. Gestures, the swat game and the giant-fiber escape are real interactions recorded from the live page.\n\nTry it: https://spikecalls.github.io/FlyDrones/ \u00b7 Code: https://github.com/SpikeCalls/FlyDrones\n\nComment FLY for the link and follow Hypeless \u2014 AI tools, minus the hype. AI-generated narration; demo footage recorded from the live page.",
+      "tags": [
+        "fruit fly brain",
+        "connectome",
+        "FlyDrones",
+        "neuroscience simulation",
+        "brain simulation",
+        "virtual drone",
+        "MaleCNS",
+        "Hypeless"
+      ],
+      "hashtags": [
+        "#Shorts",
+        "#Neuroscience",
+        "#Connectome",
+        "#FlyDrones",
+        "#Simulation"
+      ]
+    },
+    "instagram": {
+      "caption": "A fruit fly's wiring diagram, flying a virtual drone \u2014 live in your browser. Camera in, neural activity through a simulated fly brain, flight commands out. Browser pilot is MiniFly (850-neuron stand-in); the full ~166K MaleCNS needs the local package. Not a living fly, not a physical drone.\n\nComment FLY for the link. AI-generated narration; genuine live-demo recordings.",
+      "hashtags": [
+        "#Neuroscience",
+        "#Connectome",
+        "#FlyDrones",
+        "#Simulation",
+        "#Hypeless"
+      ]
+    },
+    "facebook": {
+      "caption": "What if a fruit fly could pilot a drone? FlyDrones runs a simulated fruit fly brain live in your browser and turns neural activity into flight commands \u2014 gestures, swats and escapes included. Virtual drone, simulated brain (MiniFly 850), honest science.\n\nComment FLY for the link. AI-generated narration; genuine live-demo recordings.",
+      "hashtags": [
+        "#Neuroscience",
+        "#Connectome",
+        "#FlyDrones",
+        "#Simulation",
+        "#Hypeless"
+      ]
+    },
+    "tiktok": {
+      "caption": "A simulated fruit fly brain flies a virtual drone, live in your browser. MiniFly 850-neuron stand-in; full MaleCNS is a separate local setup. Genuine demo recordings; AI-generated narration.",
+      "hashtags": [
+        "#Neuroscience",
+        "#Connectome",
+        "#FlyDrones",
+        "#Simulation",
+        "#Hypeless"
+      ]
+    },
+    "x": {
+      "text": "A fruit fly's wiring diagram is flying a virtual drone, live in your browser. Camera \u2192 simulated fly brain \u2192 descending neurons \u2192 flight commands. Browser: MiniFly (850 neurons). Full MaleCNS ~166K: local package.",
+      "hashtags": [
+        "#Connectome",
+        "#Neuroscience"
+      ]
+    }
+  },
+  "qa_gates": true,
+  "capture": "tool-flydrones-01"
+}

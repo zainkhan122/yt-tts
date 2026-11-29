@@ -1,0 +1,17 @@
+{
+  "contract": "dedicated-cover-v1",
+  "video_id": "tool-flydrones-01",
+  "video_sha256": "sha256:5813524ea775cc683b898256d9c071f33eef0d58705e9b3b4e5a8cd8686a6b24",
+  "cover_sha256": "sha256:bd41a38e9f933c74592478338bdd3ece5df01410a3d26588974e6aa3e979ea2a",
+  "art_sha256": "sha256:bd41a38e9f933c74592478338bdd3ece5df01410a3d26588974e6aa3e979ea2a",
+  "source_kind": "purpose-made-for-this-video",
+  "headline": "A FRUIT FLY BRAIN PILOTS A DRONE",
+  "dimensions": [
+    1080,
+    1920
+  ],
+  "frame_zero_verified": true,
+  "frame_zero_mean_abs_rgb_error": 1.912,
+  "reviewed_at": "2026-11-29T08:17:13.309007+00:00",
+  "note": "Source artwork was created specifically for this video; pixel check compares cover to decoded frame zero, not any platform thumbnail surface."
+}
