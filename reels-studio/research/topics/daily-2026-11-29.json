@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-29T09:06:20Z",
+ "generated_at": "2026-11-29T09:10:10Z",
  "window_hours": 24.0,
  "analytics_cohort": [
   {
@@ -58,8 +58,8 @@
   }
  ],
  "sources_registered": 35,
- "items_in_window": 38,
- "scan_last_seen": "2026-11-29T09:06:00+00:00",
+ "items_in_window": 48,
+ "scan_last_seen": "2026-11-29T09:10:00+00:00",
  "scan_stale": false,
  "topics": [
   {
@@ -71,11 +71,11 @@
     "tiktok:ai_vanta_ai",
     "tiktok:sabrina_ramonov"
    ],
-   "views": 15464,
-   "age_h": 6.65,
+   "views": 15565,
+   "age_h": 6.72,
    "covered": false,
    "selection_score": {
-    "discovery_score": 4.057,
+    "discovery_score": 4.065,
     "analytics": {
      "status": "insufficient evidence",
      "adjustment": 0.0,
@@ -86,7 +86,7 @@
      ],
      "comparisons": []
     },
-    "total_score": 4.057
+    "total_score": 4.065
    },
    "posts": [
     {
@@ -94,24 +94,81 @@
      "url": "https://www.tiktok.com/@ai_vanta_ai/video/7713414259350195489",
      "source": "tiktok:ai_vanta_ai",
      "views": 1,
-     "age_h": 23954.404667
+     "age_h": 24184.858698
     },
     {
      "title": "5 steps to edit your video with Claude. Don’t skip the preview: 1. Se...",
      "url": "https://www.tiktok.com/@sabrina_ramonov/video/7713309373161852174",
      "source": "tiktok:sabrina_ramonov",
-     "views": 13000,
-     "age_h": 48379.404667
+     "views": 13100,
+     "age_h": 48609.858698
     },
     {
      "title": "20 video effects Claude can put on your talking-head videos 🤯 Every o...",
      "url": "https://www.tiktok.com/@sabrina_ramonov/video/7713246773484981534",
      "source": "tiktok:sabrina_ramonov",
-     "views": 2463,
-     "age_h": 62960.404667
+     "views": 2464,
+     "age_h": 63190.858698
     }
    ],
    "best_url": "https://www.tiktok.com/@sabrina_ramonov/video/7713309373161852174"
+  },
+  {
+   "key": "contentinforagents",
+   "name": "ContentIn for Agents",
+   "kind": "rss",
+   "consensus": 1,
+   "sources": [
+    "rss:producthunt"
+   ],
+   "views": 0,
+   "age_h": 0.04,
+   "covered": false,
+   "selection_score": {
+    "discovery_score": 1.5,
+    "analytics": {
+     "status": "directional, small sample",
+     "adjustment": 1.5,
+     "baseline_n": 9,
+     "baseline_median": 40,
+     "tags": [
+      "agent_workflow"
+     ],
+     "comparisons": [
+      {
+       "tag": "agent_workflow",
+       "n": 2,
+       "median_views": 185.0,
+       "videos": [
+        {
+         "video_id": "repo-coop-anything-01",
+         "views": 336,
+         "age_hours": 35.78,
+         "taken_at": "2026-10-21T07:48:04Z"
+        },
+        {
+         "video_id": "repo-whatsapp-mcp-01",
+         "views": 34,
+         "age_hours": 30.78,
+         "taken_at": "2026-10-21T07:48:04Z"
+        }
+       ],
+       "adjustment": 1.5
+      }
+     ]
+    },
+    "total_score": 3.0
+   },
+   "posts": [
+    {
+     "title": "ContentIn for Agents",
+     "url": "https://www.producthunt.com/products/contentin",
+     "source": "rss:producthunt",
+     "views": 0,
+     "age_h": 134.858698
+    }
+   ],
+   "best_url": "https://www.producthunt.com/products/contentin"
   },
   {
    "key": "gemini",
@@ -122,7 +179,7 @@
     "youtube:matthew_berman"
    ],
    "views": 3800,
-   "age_h": 10.67,
+   "age_h": 10.74,
    "covered": false,
    "selection_score": {
     "discovery_score": 1.928,
@@ -142,7 +199,7 @@
      "url": "https://www.youtube.com/shorts/OvaETEQqxDA",
      "source": "youtube:matthew_berman",
      "views": 3800,
-     "age_h": 38421.404667
+     "age_h": 38651.858698
     }
    ],
    "best_url": "https://www.youtube.com/shorts/OvaETEQqxDA"
@@ -155,11 +212,11 @@
    "sources": [
     "tiktok:github.signals"
    ],
-   "views": 916,
-   "age_h": 1.06,
+   "views": 965,
+   "age_h": 1.13,
    "covered": false,
    "selection_score": {
-    "discovery_score": 1.735,
+    "discovery_score": 1.746,
     "analytics": {
      "status": "insufficient evidence",
      "adjustment": 0.0,
@@ -168,15 +225,15 @@
      "tags": [],
      "comparisons": []
     },
-    "total_score": 1.735
+    "total_score": 1.746
    },
    "posts": [
     {
      "title": "Phosphor: A Retro Desk Gadget You Can Install from the Browser Turn a...",
      "url": "https://www.tiktok.com/@github.signals/video/7713500761224760597",
      "source": "tiktok:github.signals",
-     "views": 916,
-     "age_h": 3831.404667
+     "views": 965,
+     "age_h": 4061.858698
     }
    ],
    "best_url": "https://www.tiktok.com/@github.signals/video/7713500761224760597"
@@ -210,7 +267,7 @@
      "url": "https://github.com/anomalyco/opencode-rune",
      "source": "web:gittrend",
      "views": 0,
-     "age_h": 18.404667
+     "age_h": 19.858698
     }
    ],
    "best_url": "https://github.com/anomalyco/opencode-rune"
@@ -244,7 +301,7 @@
      "url": "https://github.com/BaaRai/ARTEX",
      "source": "web:gittrend",
      "views": 0,
-     "age_h": 18.404667
+     "age_h": 19.858698
     }
    ],
    "best_url": "https://github.com/BaaRai/ARTEX"
@@ -278,7 +335,7 @@
      "url": "https://github.com/DeadInternetStudios/100x-engineer-skill",
      "source": "web:gittrend",
      "views": 0,
-     "age_h": 18.404667
+     "age_h": 19.858698
     }
    ],
    "best_url": "https://github.com/DeadInternetStudios/100x-engineer-skill"
@@ -312,7 +369,7 @@
      "url": "https://github.com/elementalsouls/Claude-BugHunter",
      "source": "web:gittrend",
      "views": 0,
-     "age_h": 18.404667
+     "age_h": 19.858698
     }
    ],
    "best_url": "https://github.com/elementalsouls/Claude-BugHunter"
@@ -346,7 +403,7 @@
      "url": "https://github.com/NVIDIA/auto-ontology",
      "source": "web:gittrend",
      "views": 0,
-     "age_h": 18.404667
+     "age_h": 19.858698
     }
    ],
    "best_url": "https://github.com/NVIDIA/auto-ontology"
@@ -380,7 +437,7 @@
      "url": "https://github.com/pithings/unkernel",
      "source": "web:gittrend",
      "views": 0,
-     "age_h": 18.404667
+     "age_h": 19.858698
     }
    ],
    "best_url": "https://github.com/pithings/unkernel"
@@ -414,7 +471,7 @@
      "url": "https://github.com/Reukix/Reloc",
      "source": "web:gittrend",
      "views": 0,
-     "age_h": 18.404667
+     "age_h": 19.858698
     }
    ],
    "best_url": "https://github.com/Reukix/Reloc"
@@ -448,7 +505,7 @@
      "url": "https://github.com/stablyai/orca",
      "source": "web:gittrend",
      "views": 0,
-     "age_h": 18.404667
+     "age_h": 19.858698
     }
    ],
    "best_url": "https://github.com/stablyai/orca"
@@ -482,7 +539,7 @@
      "url": "https://github.com/togg53192-cmd/jailbreaks",
      "source": "web:gittrend",
      "views": 0,
-     "age_h": 18.404667
+     "age_h": 19.858698
     }
    ],
    "best_url": "https://github.com/togg53192-cmd/jailbreaks"
@@ -516,248 +573,10 @@
      "url": "https://github.com/trustno1-coder/VIctory-NVIDIA",
      "source": "web:gittrend",
      "views": 0,
-     "age_h": 18.404667
+     "age_h": 19.858698
     }
    ],
    "best_url": "https://github.com/trustno1-coder/VIctory-NVIDIA"
-  },
-  {
-   "key": "aide",
-   "name": "Aide",
-   "kind": "rss",
-   "consensus": 1,
-   "sources": [
-    "rss:producthunt"
-   ],
-   "views": 0,
-   "age_h": 0.03,
-   "covered": false,
-   "selection_score": {
-    "discovery_score": 1.5,
-    "analytics": {
-     "status": "insufficient evidence",
-     "adjustment": 0.0,
-     "baseline_n": 9,
-     "baseline_median": 40,
-     "tags": [],
-     "comparisons": []
-    },
-    "total_score": 1.5
-   },
-   "posts": [
-    {
-     "title": "Aide",
-     "url": "https://www.producthunt.com/products/aide-4",
-     "source": "rss:producthunt",
-     "views": 0,
-     "age_h": 90.404667
-    }
-   ],
-   "best_url": "https://www.producthunt.com/products/aide-4"
-  },
-  {
-   "key": "rudimate",
-   "name": "Rudimate",
-   "kind": "rss",
-   "consensus": 1,
-   "sources": [
-    "rss:producthunt"
-   ],
-   "views": 0,
-   "age_h": 0.03,
-   "covered": false,
-   "selection_score": {
-    "discovery_score": 1.5,
-    "analytics": {
-     "status": "insufficient evidence",
-     "adjustment": 0.0,
-     "baseline_n": 9,
-     "baseline_median": 40,
-     "tags": [],
-     "comparisons": []
-    },
-    "total_score": 1.5
-   },
-   "posts": [
-    {
-     "title": "Rudimate",
-     "url": "https://www.producthunt.com/products/rudimate",
-     "source": "rss:producthunt",
-     "views": 0,
-     "age_h": 92.404667
-    }
-   ],
-   "best_url": "https://www.producthunt.com/products/rudimate"
-  },
-  {
-   "key": "tscriptorforiphoneipad",
-   "name": "T-Scriptor for iPhone & iPad",
-   "kind": "rss",
-   "consensus": 1,
-   "sources": [
-    "rss:producthunt"
-   ],
-   "views": 0,
-   "age_h": 0.03,
-   "covered": false,
-   "selection_score": {
-    "discovery_score": 1.5,
-    "analytics": {
-     "status": "insufficient evidence",
-     "adjustment": 0.0,
-     "baseline_n": 9,
-     "baseline_median": 40,
-     "tags": [],
-     "comparisons": []
-    },
-    "total_score": 1.5
-   },
-   "posts": [
-    {
-     "title": "T-Scriptor for iPhone & iPad",
-     "url": "https://www.producthunt.com/products/t-scriptor",
-     "source": "rss:producthunt",
-     "views": 0,
-     "age_h": 92.404667
-    }
-   ],
-   "best_url": "https://www.producthunt.com/products/t-scriptor"
-  },
-  {
-   "key": "deskvac",
-   "name": "DeskVac",
-   "kind": "rss",
-   "consensus": 1,
-   "sources": [
-    "rss:producthunt"
-   ],
-   "views": 0,
-   "age_h": 0.03,
-   "covered": false,
-   "selection_score": {
-    "discovery_score": 1.5,
-    "analytics": {
-     "status": "insufficient evidence",
-     "adjustment": 0.0,
-     "baseline_n": 9,
-     "baseline_median": 40,
-     "tags": [],
-     "comparisons": []
-    },
-    "total_score": 1.5
-   },
-   "posts": [
-    {
-     "title": "DeskVac",
-     "url": "https://www.producthunt.com/products/deskvac",
-     "source": "rss:producthunt",
-     "views": 0,
-     "age_h": 94.404667
-    }
-   ],
-   "best_url": "https://www.producthunt.com/products/deskvac"
-  },
-  {
-   "key": "pulldog",
-   "name": "Pulldog",
-   "kind": "rss",
-   "consensus": 1,
-   "sources": [
-    "rss:producthunt"
-   ],
-   "views": 0,
-   "age_h": 0.03,
-   "covered": false,
-   "selection_score": {
-    "discovery_score": 1.5,
-    "analytics": {
-     "status": "insufficient evidence",
-     "adjustment": 0.0,
-     "baseline_n": 9,
-     "baseline_median": 40,
-     "tags": [],
-     "comparisons": []
-    },
-    "total_score": 1.5
-   },
-   "posts": [
-    {
-     "title": "Pulldog",
-     "url": "https://www.producthunt.com/products/pulldog",
-     "source": "rss:producthunt",
-     "views": 0,
-     "age_h": 94.404667
-    }
-   ],
-   "best_url": "https://www.producthunt.com/products/pulldog"
-  },
-  {
-   "key": "glm54",
-   "name": "GLM-5.4",
-   "kind": "rss",
-   "consensus": 1,
-   "sources": [
-    "rss:producthunt"
-   ],
-   "views": 0,
-   "age_h": 0.03,
-   "covered": false,
-   "selection_score": {
-    "discovery_score": 1.5,
-    "analytics": {
-     "status": "insufficient evidence",
-     "adjustment": 0.0,
-     "baseline_n": 9,
-     "baseline_median": 40,
-     "tags": [],
-     "comparisons": []
-    },
-    "total_score": 1.5
-   },
-   "posts": [
-    {
-     "title": "GLM-5.4",
-     "url": "https://www.producthunt.com/products/z-ai",
-     "source": "rss:producthunt",
-     "views": 0,
-     "age_h": 96.404667
-    }
-   ],
-   "best_url": "https://www.producthunt.com/products/z-ai"
-  },
-  {
-   "key": "earthnow",
-   "name": "Earth Now",
-   "kind": "rss",
-   "consensus": 1,
-   "sources": [
-    "rss:producthunt"
-   ],
-   "views": 0,
-   "age_h": 0.03,
-   "covered": false,
-   "selection_score": {
-    "discovery_score": 1.5,
-    "analytics": {
-     "status": "insufficient evidence",
-     "adjustment": 0.0,
-     "baseline_n": 9,
-     "baseline_median": 40,
-     "tags": [],
-     "comparisons": []
-    },
-    "total_score": 1.5
-   },
-   "posts": [
-    {
-     "title": "Earth Now",
-     "url": "https://www.producthunt.com/products/earth-now",
-     "source": "rss:producthunt",
-     "views": 0,
-     "age_h": 98.404667
-    }
-   ],
-   "best_url": "https://www.producthunt.com/products/earth-now"
   },
   {
    "key": "bobbledo",
@@ -768,7 +587,7 @@
     "rss:producthunt"
    ],
    "views": 0,
-   "age_h": 0.03,
+   "age_h": 0.04,
    "covered": false,
    "selection_score": {
     "discovery_score": 1.5,
@@ -788,10 +607,384 @@
      "url": "https://www.producthunt.com/products/bobble-do",
      "source": "rss:producthunt",
      "views": 0,
-     "age_h": 99.404667
+     "age_h": 134.858698
     }
    ],
    "best_url": "https://www.producthunt.com/products/bobble-do"
+  },
+  {
+   "key": "glm54",
+   "name": "GLM-5.4",
+   "kind": "rss",
+   "consensus": 1,
+   "sources": [
+    "rss:producthunt"
+   ],
+   "views": 0,
+   "age_h": 0.04,
+   "covered": false,
+   "selection_score": {
+    "discovery_score": 1.5,
+    "analytics": {
+     "status": "insufficient evidence",
+     "adjustment": 0.0,
+     "baseline_n": 9,
+     "baseline_median": 40,
+     "tags": [],
+     "comparisons": []
+    },
+    "total_score": 1.5
+   },
+   "posts": [
+    {
+     "title": "GLM-5.4",
+     "url": "https://www.producthunt.com/products/z-ai",
+     "source": "rss:producthunt",
+     "views": 0,
+     "age_h": 134.858698
+    }
+   ],
+   "best_url": "https://www.producthunt.com/products/z-ai"
+  },
+  {
+   "key": "nashra",
+   "name": "Nashra",
+   "kind": "rss",
+   "consensus": 1,
+   "sources": [
+    "rss:producthunt"
+   ],
+   "views": 0,
+   "age_h": 0.04,
+   "covered": false,
+   "selection_score": {
+    "discovery_score": 1.5,
+    "analytics": {
+     "status": "insufficient evidence",
+     "adjustment": 0.0,
+     "baseline_n": 9,
+     "baseline_median": 40,
+     "tags": [],
+     "comparisons": []
+    },
+    "total_score": 1.5
+   },
+   "posts": [
+    {
+     "title": "Nashra",
+     "url": "https://www.producthunt.com/products/nashra-turn-followers-into-clients",
+     "source": "rss:producthunt",
+     "views": 0,
+     "age_h": 135.858698
+    }
+   ],
+   "best_url": "https://www.producthunt.com/products/nashra-turn-followers-into-clients"
+  },
+  {
+   "key": "aide",
+   "name": "Aide",
+   "kind": "rss",
+   "consensus": 1,
+   "sources": [
+    "rss:producthunt"
+   ],
+   "views": 0,
+   "age_h": 0.04,
+   "covered": false,
+   "selection_score": {
+    "discovery_score": 1.5,
+    "analytics": {
+     "status": "insufficient evidence",
+     "adjustment": 0.0,
+     "baseline_n": 9,
+     "baseline_median": 40,
+     "tags": [],
+     "comparisons": []
+    },
+    "total_score": 1.5
+   },
+   "posts": [
+    {
+     "title": "Aide",
+     "url": "https://www.producthunt.com/products/aide-4",
+     "source": "rss:producthunt",
+     "views": 0,
+     "age_h": 136.858698
+    }
+   ],
+   "best_url": "https://www.producthunt.com/products/aide-4"
+  },
+  {
+   "key": "tscriptorforiphoneipad",
+   "name": "T-Scriptor for iPhone & iPad",
+   "kind": "rss",
+   "consensus": 1,
+   "sources": [
+    "rss:producthunt"
+   ],
+   "views": 0,
+   "age_h": 0.04,
+   "covered": false,
+   "selection_score": {
+    "discovery_score": 1.5,
+    "analytics": {
+     "status": "insufficient evidence",
+     "adjustment": 0.0,
+     "baseline_n": 9,
+     "baseline_median": 40,
+     "tags": [],
+     "comparisons": []
+    },
+    "total_score": 1.5
+   },
+   "posts": [
+    {
+     "title": "T-Scriptor for iPhone & iPad",
+     "url": "https://www.producthunt.com/products/t-scriptor",
+     "source": "rss:producthunt",
+     "views": 0,
+     "age_h": 140.858698
+    }
+   ],
+   "best_url": "https://www.producthunt.com/products/t-scriptor"
+  },
+  {
+   "key": "nextcloudofficedesktop",
+   "name": "Nextcloud Office Desktop",
+   "kind": "rss",
+   "consensus": 1,
+   "sources": [
+    "rss:producthunt"
+   ],
+   "views": 0,
+   "age_h": 0.04,
+   "covered": false,
+   "selection_score": {
+    "discovery_score": 1.5,
+    "analytics": {
+     "status": "insufficient evidence",
+     "adjustment": 0.0,
+     "baseline_n": 9,
+     "baseline_median": 40,
+     "tags": [],
+     "comparisons": []
+    },
+    "total_score": 1.5
+   },
+   "posts": [
+    {
+     "title": "Nextcloud Office Desktop",
+     "url": "https://www.producthunt.com/products/nextcloud",
+     "source": "rss:producthunt",
+     "views": 0,
+     "age_h": 146.858698
+    }
+   ],
+   "best_url": "https://www.producthunt.com/products/nextcloud"
+  },
+  {
+   "key": "mellow",
+   "name": "mellow",
+   "kind": "rss",
+   "consensus": 1,
+   "sources": [
+    "rss:producthunt"
+   ],
+   "views": 0,
+   "age_h": 0.04,
+   "covered": false,
+   "selection_score": {
+    "discovery_score": 1.5,
+    "analytics": {
+     "status": "insufficient evidence",
+     "adjustment": 0.0,
+     "baseline_n": 9,
+     "baseline_median": 40,
+     "tags": [],
+     "comparisons": []
+    },
+    "total_score": 1.5
+   },
+   "posts": [
+    {
+     "title": "mellow",
+     "url": "https://www.producthunt.com/products/mellow-9",
+     "source": "rss:producthunt",
+     "views": 0,
+     "age_h": 151.858698
+    }
+   ],
+   "best_url": "https://www.producthunt.com/products/mellow-9"
+  },
+  {
+   "key": "dissnation",
+   "name": "DissNation",
+   "kind": "rss",
+   "consensus": 1,
+   "sources": [
+    "rss:producthunt"
+   ],
+   "views": 0,
+   "age_h": 0.04,
+   "covered": false,
+   "selection_score": {
+    "discovery_score": 1.5,
+    "analytics": {
+     "status": "insufficient evidence",
+     "adjustment": 0.0,
+     "baseline_n": 9,
+     "baseline_median": 40,
+     "tags": [],
+     "comparisons": []
+    },
+    "total_score": 1.5
+   },
+   "posts": [
+    {
+     "title": "DissNation",
+     "url": "https://www.producthunt.com/products/dissnation",
+     "source": "rss:producthunt",
+     "views": 0,
+     "age_h": 154.858698
+    }
+   ],
+   "best_url": "https://www.producthunt.com/products/dissnation"
+  },
+  {
+   "key": "rudimate",
+   "name": "Rudimate",
+   "kind": "rss",
+   "consensus": 1,
+   "sources": [
+    "rss:producthunt"
+   ],
+   "views": 0,
+   "age_h": 0.09,
+   "covered": false,
+   "selection_score": {
+    "discovery_score": 1.5,
+    "analytics": {
+     "status": "insufficient evidence",
+     "adjustment": 0.0,
+     "baseline_n": 9,
+     "baseline_median": 40,
+     "tags": [],
+     "comparisons": []
+    },
+    "total_score": 1.5
+   },
+   "posts": [
+    {
+     "title": "Rudimate",
+     "url": "https://www.producthunt.com/products/rudimate",
+     "source": "rss:producthunt",
+     "views": 0,
+     "age_h": 322.858698
+    }
+   ],
+   "best_url": "https://www.producthunt.com/products/rudimate"
+  },
+  {
+   "key": "deskvac",
+   "name": "DeskVac",
+   "kind": "rss",
+   "consensus": 1,
+   "sources": [
+    "rss:producthunt"
+   ],
+   "views": 0,
+   "age_h": 0.09,
+   "covered": false,
+   "selection_score": {
+    "discovery_score": 1.5,
+    "analytics": {
+     "status": "insufficient evidence",
+     "adjustment": 0.0,
+     "baseline_n": 9,
+     "baseline_median": 40,
+     "tags": [],
+     "comparisons": []
+    },
+    "total_score": 1.5
+   },
+   "posts": [
+    {
+     "title": "DeskVac",
+     "url": "https://www.producthunt.com/products/deskvac",
+     "source": "rss:producthunt",
+     "views": 0,
+     "age_h": 324.858698
+    }
+   ],
+   "best_url": "https://www.producthunt.com/products/deskvac"
+  },
+  {
+   "key": "pulldog",
+   "name": "Pulldog",
+   "kind": "rss",
+   "consensus": 1,
+   "sources": [
+    "rss:producthunt"
+   ],
+   "views": 0,
+   "age_h": 0.09,
+   "covered": false,
+   "selection_score": {
+    "discovery_score": 1.5,
+    "analytics": {
+     "status": "insufficient evidence",
+     "adjustment": 0.0,
+     "baseline_n": 9,
+     "baseline_median": 40,
+     "tags": [],
+     "comparisons": []
+    },
+    "total_score": 1.5
+   },
+   "posts": [
+    {
+     "title": "Pulldog",
+     "url": "https://www.producthunt.com/products/pulldog",
+     "source": "rss:producthunt",
+     "views": 0,
+     "age_h": 324.858698
+    }
+   ],
+   "best_url": "https://www.producthunt.com/products/pulldog"
+  },
+  {
+   "key": "earthnow",
+   "name": "Earth Now",
+   "kind": "rss",
+   "consensus": 1,
+   "sources": [
+    "rss:producthunt"
+   ],
+   "views": 0,
+   "age_h": 0.09,
+   "covered": false,
+   "selection_score": {
+    "discovery_score": 1.5,
+    "analytics": {
+     "status": "insufficient evidence",
+     "adjustment": 0.0,
+     "baseline_n": 9,
+     "baseline_median": 40,
+     "tags": [],
+     "comparisons": []
+    },
+    "total_score": 1.5
+   },
+   "posts": [
+    {
+     "title": "Earth Now",
+     "url": "https://www.producthunt.com/products/earth-now",
+     "source": "rss:producthunt",
+     "views": 0,
+     "age_h": 328.858698
+    }
+   ],
+   "best_url": "https://www.producthunt.com/products/earth-now"
   },
   {
    "key": "adsgroom",
@@ -802,7 +995,7 @@
     "rss:producthunt"
    ],
    "views": 0,
-   "age_h": 0.03,
+   "age_h": 0.09,
    "covered": false,
    "selection_score": {
     "discovery_score": 1.5,
@@ -822,7 +1015,7 @@
      "url": "https://www.producthunt.com/products/adsgroom",
      "source": "rss:producthunt",
      "views": 0,
-     "age_h": 103.404667
+     "age_h": 333.858698
     }
    ],
    "best_url": "https://www.producthunt.com/products/adsgroom"
