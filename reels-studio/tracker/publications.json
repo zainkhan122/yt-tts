@@ -5624,9 +5624,11 @@
     },
     "tool-flydrones-01:facebook": {
       "attempts": 1,
+      "buffer_post_id": "6b0be2025d138ae0a84e7499",
       "category": "tool",
       "channel_id": "6ac8fe8d6a5c39ccb6623485",
-      "due_at": "2026-11-30T23:15:00Z",
+      "due_at": "2026-11-30T23:15:00.000Z",
+      "external_url": null,
       "media_ref": {
         "asset_digest": "sha256:5813524ea775cc683b898256d9c071f33eef0d58705e9b3b4e5a8cd8686a6b24",
         "asset_id": 807646210,
@@ -5641,10 +5643,11 @@
       "notify_subscribers": false,
       "payload_sha256": "b71a78e7f2a80166e03b107e2c677a6e998ffac19fbcf3beb1e00a988b2cdd57",
       "platform": "facebook",
-      "state": "submitting",
+      "sent_at": null,
+      "state": "scheduled",
       "text": "What if a fruit fly could pilot a drone? FlyDrones runs a simulated fruit fly brain live in your browser and turns neural activity into flight commands \u2014 gestures, swats and escapes included. Virtual drone, simulated brain (MiniFly 850), honest science.\n\nComment FLY for the link. AI-generated narration; genuine live-demo recordings.\n\nAI-generated narration.\n\n#Neuroscience #Connectome #FlyDrones #Simulation #Hypeless",
       "title": "A Fruit Fly Brain Pilots a Drone",
-      "updated_at": "2026-11-29T08:27:45Z",
+      "updated_at": "2026-11-29T08:27:47Z",
       "video_id": "tool-flydrones-01"
     },
     "tool-fx0-01:facebook": {
