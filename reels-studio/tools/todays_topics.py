@@ -95,14 +95,14 @@ GENERIC_WORDS = {
 # Ordinary English words that a headline capitalises. A candidate made only of these is a
 # sentence, not a product ("Build", "Look", "Replay", "Weight Space Programming for Quantization").
 COMMON_WORDS = GENERIC_WORDS | {
-    "build", "look", "replay", "drops", "happens", "physics", "businesses", "business", "default",
+    "build", "look", "replay", "drops", "happens", "physics", "businesses", "business", "default", "comment",
     "tamer", "semantics", "instead", "lowering", "gpu", "weight", "space", "programming",
     "quantization", "helping", "image", "news", "fight", "fighting", "employees", "employee",
     "nvidia", "builds", "built", "write", "writes", "writing", "reads", "read", "readme", "guide",
     "guides", "tutorial", "tips", "tricks", "review", "reviews", "benchmark", "benchmarks",
     "release", "released", "launch", "launched", "dropped", "shipped", "arrives", "arrived",
     "starts", "start", "stop", "stops", "ends", "begin", "begins", "gets", "got", "get", "goes",
-    "going", "gone", "come", "comes", "coming", "make", "makes", "made", "making", "take",
+    "going", "gone", "come", "comes", "coming", "make", "makes", "made", "making", "take", "turn",
     "takes", "taking", "give", "gives", "giving", "get", "try", "trying", "tries", "need",
     "needs", "want", "wants", "can", "could", "would", "should", "will", "shall", "may", "might",
     "must", "not", "no", "yes", "still", "even", "also", "only", "always", "never", "again",
@@ -110,7 +110,7 @@ COMMON_WORDS = GENERIC_WORDS | {
     "about", "after", "before", "while", "because", "just", "very", "more", "most", "than",
     "then", "every", "each", "last", "next", "every", "other", "some", "any", "all", "both",
     "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "many", "much",
-    "there", "here", "when", "where", "which", "who", "whom", "whose", "been", "being", "was",
+    "there", "here", "when", "where", "which", "who", "whom", "whose", "me", "been", "being", "was",
     "were", "are", "has", "have", "had", "does", "did", "doing", "let", "lets", "really", "never",
     "top", "best", "free", "new", "old", "big", "small", "new", "great", "good", "bad", "long",
     "short", "fast", "slow", "easy", "hard", "right", "wrong", "real", "true", "false", "full",
@@ -132,6 +132,8 @@ def _plausible(name: str) -> bool:
     n = str(name or "").strip()
     if not n or len(n) > 60:
         return False
+    if n.isdigit():
+        return False                      # "10" (from "Top 10 on GitHub today") is a count, not a product
     words = [w for w in re.split(r"[\s/]+", n) if w]
     if not words or len(words) > 5:
         return False
@@ -159,6 +161,8 @@ def _proper_run(title: str) -> str:
         core = tok.strip(".,!?:;\"'()")
         if not core:
             break
+        if not any(c.isalnum() for c in core):
+            continue  # a leading symbol token (e.g. the ▶ on bridge video titles) is not a word
         if core.lower() in GENERIC_WORDS:
             if run:
                 break
@@ -227,7 +231,7 @@ def topic_candidates(row, kind):
     # 2. the leading proper-noun run. RSS feeds (release notes, launch posts) name the product
     #    in prose; video channels name it in a repo link, a lead or the lexicon, and a prose
     #    title from a business channel is not a topic at all.
-    if kind == "rss":
+    if kind in ("rss", "instagram"):
         run = _proper_run(title)
         if run and _plausible(run):
             add(run)
@@ -361,6 +365,7 @@ def main(argv=None, *, now=None):
     L += [f"Registry: **{len(registry)} sources** ({sum(1 for s in registry.values() if s.get('type') == 'tiktok')} TikTok, "
           f"{sum(1 for s in registry.values() if s.get('type') == 'youtube')} YouTube, "
           f"{sum(1 for s in registry.values() if s.get('type') == 'rss')} RSS, "
+          f"{sum(1 for s in registry.values() if s.get('type') == 'instagram')} Instagram, "
           f"{sum(1 for s in registry.values() if s.get('type') == 'web')} web). "
           f"Items inside the rolling {a.hours:g} h window: **{len(fresh)}**. "
           f"Topics after consensus dedup: **{len(topics)}** ({len(fresh_topics)} fresh, {len(covered_topics)} already covered).", ""]
