@@ -1,0 +1,79 @@
+{
+ "generated_at": "2026-11-29T09:50:06+00:00",
+ "sheet": "research/topics/daily-2026-11-29.json",
+ "items": [
+  {
+   "platform": "youtube",
+   "topic": "Gemini",
+   "age_h": 11.4,
+   "score": 1.98,
+   "consensus": 1,
+   "sources": [
+    "youtube:matthew_berman"
+   ],
+   "link": "https://www.youtube.com/shorts/OvaETEQqxDA",
+   "source_label": "youtube:matthew_berman",
+   "handle": "matthew_berman",
+   "caption_title": "Gemini Neon Is a Great Model",
+   "script": "Google might have just released the best AI model on the planet and seemingly nobody's talking about it. It's called Gemini 4 Neon and it just beat Claude Opus and OpenAI's GPT Soul 6.2 on most benchmarks and it's cheaper than Opus 5.5. Someone built this entire Space Racer game in under 15 minutes for just $1.50. On coding, it's on par with Opus 5.5 but for a fraction of the price and it's amazing at writing and a pleasure to work with. It has a personality and it explains everything in a very clear way. It fixed my OBS problem and it knew to wait until I was done recording. Now it's not number one at everything. On the main independent leaderboards, it is number three behind much bigger, slower, and more expensive models, but Neon might be the best model for everyday use because it's user-friendly, it's inexpensive, and it's easy to use. So are you switching to Gemini or are you sticking with Claude?",
+   "script_source": "captions",
+   "summary": "Internet Berman claims a new Gemini model (captions name it 'Neon') quietly beat Claude Opus and GPT rivals on most benchmarks at lower cost, shows a full game built in under 15 minutes for $1.50, and asks viewers if they will switch from Claude. Model names in the captions are garbled/unverified — treat as the video's claims, not facts.",
+   "angle": "Test-the-claim, don't amplify the rumor: first verify the named model actually exists (official Google sources only). If real, rebuild the 'game in 15 minutes for $1.50' test ourselves in genuine capture and show the real time/cost next to Claude; if the model can't be verified, skip this topic — we don't script unreleased-model claims."
+  },
+  {
+   "platform": "tiktok",
+   "topic": "Claude",
+   "age_h": 7.4,
+   "score": 4.09,
+   "consensus": 2,
+   "sources": [
+    "tiktok:ai_vanta_ai",
+    "tiktok:sabrina_ramonov"
+   ],
+   "link": "https://www.tiktok.com/@sabrina_ramonov/video/7713309373161852174",
+   "source_label": "tiktok:sabrina_ramonov",
+   "handle": "sabrina_ramonov",
+   "caption_title": "5 steps to edit your video with Claude. Don’t skip the preview: 1. Se...",
+   "script": "Claude can now edit all your videos for free! Here's exactly how I use it and the step that makes your videos look good. It's the one almost everyone skips. Step 1 open Claude Code or ChatGPT work and type setup blotato content skills it installs everything for you. Step 2 tell it what you want a topic, a script, or a clip of you talking straight to your phone. Step 3 it plans your whole video scene by scene, with animations, captions, music, and sound effects. Step 4 open the preview, watch it play, and tap change on any scene you don't like. It fixes it in seconds. Step 5 hit make my video. It checks that no text covers your face, and if you want something different, just leave a note. You're the director now, not the editor. Comment edit and I'll send you the link.",
+   "script_source": "captions",
+   "summary": "Sabrina Ramonov sets up Claude Code (or ChatGPT) with Blotato content skills, then directs a full video from a topic/script/clip: scene-by-scene plan, animations, captions, music, preview-and-tap-to-fix, final render — 'you're the director now, not the editor' — ending with a comment-keyword CTA. Consensus 2 (also ai_vanta_ai).",
+   "angle": "Frame Claude as the agent/builder, not motion graphics (that framing is already covered): show our real Claude pipeline operating tools end-to-end — setup, planning, render, one revision — using a shipped house Short as proof, with honest limits (taste, timing, genuine captures still ours). No SaaS plug; the workflow on screen is our own."
+  },
+  {
+   "platform": "tiktok",
+   "topic": "Phosphor",
+   "age_h": 1.8,
+   "score": 1.82,
+   "consensus": 1,
+   "sources": [
+    "tiktok:github.signals"
+   ],
+   "link": "https://www.tiktok.com/@github.signals/video/7713500761224760597",
+   "source_label": "tiktok:github.signals",
+   "handle": "github.signals",
+   "caption_title": "Phosphor: A Retro Desk Gadget You Can Install from the Browser Turn a...",
+   "script": "Turn a long, thin screen into a retro desk gadget and phosphor does it for you. Turning a 6 40 by 172 touch bar into a clock, weather, internet, radio, focus timer, pixel scenes, three games and small tools. The one idea that makes it click is that every page can be redrawn as an old vacuum fluorescent display, a Commodore 64 style look, an Amiga style look, or an Atari 26 style look. So the same page feels like it belongs on different machines.",
+   "script_source": "captions",
+   "summary": "github.signals demos Phosphor: software that turns a long, thin 640×172 touchscreen into a retro desk gadget — clock, weather, internet radio, focus timer, pixel scenes and three games — where every page can be redrawn in VFD, Commodore 64, Amiga or Atari style so the same page feels native to four machines.",
+   "angle": "Show, don't scroll: verify the repo, license and required hardware first; then genuine capture of one page flipped through all four retro looks on the real device/emulator. Stakes hook is the transformation itself ('one strip of screen, four gadgets'), not a feature list."
+  },
+  {
+   "platform": "instagram",
+   "topic": "3D Skills",
+   "age_h": 3.5,
+   "score": 1.5,
+   "consensus": 1,
+   "sources": [
+    "instagram:gittrend.io"
+   ],
+   "link": "https://www.instagram.com/p/DgUKjslqfp9/",
+   "source_label": "instagram:gittrend.io",
+   "handle": "gittrend.io",
+   "caption_title": "▶ Open 3D Skills teaches your AI coding assistant to build 3D and animated websites from code, with no model f",
+   "script": "Open 3D Skills teaches your AI coding assistant to build 3D and animated websites from code, with no model files needed. More like this → gittrend.io #threejs #3d #webdev #opensource #claudecode #cursor #github #animation",
+   "script_source": "caption-only (no login-free transcript path for Instagram)",
+   "summary": "gittrend.io's Reel pitches Open 3D Skills, a skill that teaches an AI coding assistant (Claude Code/Cursor, per its hashtags) to build 3D and animated websites from code with no model files needed. Script slot is the full caption — Instagram has no login-free transcript path.",
+   "angle": "Strong house fit: verify the repo, then demo it for real — one-line brief to our coding agent, capture the actual 3D site it builds including a failure and the fix. Accuracy line on screen: it's a prompt skill, not a 3D engine or asset generator."
+  }
+ ]
+}
