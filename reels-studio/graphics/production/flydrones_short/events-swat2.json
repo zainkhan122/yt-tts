@@ -1,0 +1,72 @@
+[
+  {
+    "t": 1.01,
+    "kind": "loaded",
+    "detail": "scene=game manual"
+  },
+  {
+    "t": 26.23,
+    "kind": "flight",
+    "detail": "SWAT THE DRONEpress S or click the room"
+  },
+  {
+    "t": 41.09,
+    "kind": "swat_click",
+    "detail": "#1"
+  },
+  {
+    "t": 51.14,
+    "kind": "score",
+    "detail": "dodged=0 swatted=0 GFlead=-"
+  },
+  {
+    "t": 53.66,
+    "kind": "swat_click",
+    "detail": "#2"
+  },
+  {
+    "t": 63.7,
+    "kind": "score",
+    "detail": "dodged=0 swatted=0 GFlead=-"
+  },
+  {
+    "t": 66.77,
+    "kind": "swat_click",
+    "detail": "#3"
+  },
+  {
+    "t": 87.27,
+    "kind": "score",
+    "detail": "dodged=0 swatted=0 GFlead=-"
+  },
+  {
+    "t": 89.78,
+    "kind": "swat_click",
+    "detail": "#4"
+  },
+  {
+    "t": 99.82,
+    "kind": "score",
+    "detail": "dodged=0 swatted=0 GFlead=-"
+  },
+  {
+    "t": 104.92,
+    "kind": "swat_click",
+    "detail": "#5"
+  },
+  {
+    "t": 107.93,
+    "kind": "score_change",
+    "detail": "dodged=1 swatted=0"
+  },
+  {
+    "t": 107.94,
+    "kind": "score",
+    "detail": "dodged=1 swatted=0 GFlead=300"
+  },
+  {
+    "t": 110.94,
+    "kind": "end",
+    "detail": ""
+  }
+]

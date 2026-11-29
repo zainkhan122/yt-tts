@@ -1,0 +1,182 @@
+{
+  "script_sha256": "335a27a068eb6f73b285c0afc1a96a078ef2c542e8eb572c486be7464e52412d",
+  "engine": "chatterbox",
+  "profile": "option-3",
+  "model_revision": "5bb1f6ee58e50c3b8d408bc82a6d3740c2db6e18",
+  "overall_match": 0.9975247524752475,
+  "chunks": [
+    {
+      "match": 1.0,
+      "melody_st": 14.322804777714651,
+      "heard_words": [
+        "what",
+        "if",
+        "a",
+        "fruit",
+        "fly",
+        "could",
+        "pilot",
+        "a",
+        "drone",
+        "meet",
+        "fly",
+        "drones",
+        "it",
+        "takes",
+        "visual",
+        "input",
+        "feeds",
+        "it",
+        "into",
+        "a",
+        "simulated",
+        "fruit",
+        "fly",
+        "brain",
+        "and",
+        "converts",
+        "neural",
+        "activity",
+        "into",
+        "flight",
+        "commands",
+        "its",
+        "brain",
+        "processes",
+        "movement",
+        "reacts",
+        "to",
+        "approaching",
+        "objects",
+        "and",
+        "controls",
+        "the",
+        "drones",
+        "direction"
+      ]
+    },
+    {
+      "match": 0.9945945945945946,
+      "melody_st": 17.940065586040646,
+      "heard_words": [
+        "heres",
+        "the",
+        "surprising",
+        "part",
+        "you",
+        "can",
+        "watch",
+        "this",
+        "entire",
+        "simulation",
+        "running",
+        "live",
+        "in",
+        "your",
+        "browser",
+        "a",
+        "fruit",
+        "flies",
+        "wiring",
+        "diagram",
+        "controlling",
+        "a",
+        "virtual",
+        "drone",
+        "your",
+        "call",
+        "ai",
+        "tools",
+        "minus",
+        "the",
+        "hype",
+        "follow",
+        "hypeless",
+        "comment",
+        "fly",
+        "for",
+        "the",
+        "link"
+      ]
+    }
+  ],
+  "duration": 5.707,
+  "scenes": [
+    {
+      "start": 27.035,
+      "end": 33.58,
+      "words": [
+        [
+          "Your",
+          0.069,
+          0.44
+        ],
+        [
+          "call!",
+          0.44,
+          0.983
+        ],
+        [
+          "AI",
+          0.983,
+          1.491
+        ],
+        [
+          "tools,",
+          1.491,
+          1.845
+        ],
+        [
+          "minus",
+          1.845,
+          2.233
+        ],
+        [
+          "the",
+          2.233,
+          2.466
+        ],
+        [
+          "hype.",
+          2.466,
+          2.94
+        ],
+        [
+          "Follow",
+          2.94,
+          3.405
+        ],
+        [
+          "Hypeless.",
+          3.405,
+          4.034
+        ],
+        [
+          "Comment",
+          4.034,
+          4.586
+        ],
+        [
+          "Fly",
+          4.586,
+          4.819
+        ],
+        [
+          "for",
+          4.819,
+          5.052
+        ],
+        [
+          "the",
+          5.052,
+          5.457
+        ],
+        [
+          "link!",
+          5.457,
+          5.862
+        ]
+      ]
+    }
+  ]
+}

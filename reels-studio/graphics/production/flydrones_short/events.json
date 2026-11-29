@@ -1,0 +1,77 @@
+[
+  {
+    "t": 1.28,
+    "kind": "loaded",
+    "detail": ""
+  },
+  {
+    "t": 30.53,
+    "kind": "flight",
+    "detail": "NO HANDautoplay"
+  },
+  {
+    "t": 36.54,
+    "kind": "autoplay_watch",
+    "detail": ""
+  },
+  {
+    "t": 42.66,
+    "kind": "key",
+    "detail": "1 PALM climb"
+  },
+  {
+    "t": 46.66,
+    "kind": "key",
+    "detail": "3 LEFT"
+  },
+  {
+    "t": 49.67,
+    "kind": "key",
+    "detail": "4 RIGHT"
+  },
+  {
+    "t": 52.67,
+    "kind": "key",
+    "detail": "5 RUSH escape"
+  },
+  {
+    "t": 56.68,
+    "kind": "key",
+    "detail": "2 FIST hold"
+  },
+  {
+    "t": 58.68,
+    "kind": "key",
+    "detail": "6 DROP descend"
+  },
+  {
+    "t": 61.69,
+    "kind": "brain_poke",
+    "detail": "click Brain panel"
+  },
+  {
+    "t": 67.36,
+    "kind": "swat",
+    "detail": "SWAT IT #1"
+  },
+  {
+    "t": 74.89,
+    "kind": "swat",
+    "detail": "SWAT IT #2 swing"
+  },
+  {
+    "t": 81.59,
+    "kind": "chair",
+    "detail": "CHAIR RUN"
+  },
+  {
+    "t": 89.59,
+    "kind": "autoplay",
+    "detail": "restart autoplay"
+  },
+  {
+    "t": 93.59,
+    "kind": "end",
+    "detail": "WARMING UPbrain settles on the ground"
+  }
+]
