@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-29T09:19:11Z",
+ "generated_at": "2026-11-29T09:49:34Z",
  "window_hours": 24.0,
  "analytics_cohort": [
   {
@@ -57,9 +57,9 @@
    "taken_at": "2026-10-21T07:48:04Z"
   }
  ],
- "sources_registered": 35,
- "items_in_window": 50,
- "scan_last_seen": "2026-11-29T09:19:00+00:00",
+ "sources_registered": 29,
+ "items_in_window": 23,
+ "scan_last_seen": "2026-11-29T09:49:00+00:00",
  "scan_stale": false,
  "topics": [
   {
@@ -71,11 +71,11 @@
     "tiktok:ai_vanta_ai",
     "tiktok:sabrina_ramonov"
    ],
-   "views": 15669,
-   "age_h": 6.87,
+   "views": 15877,
+   "age_h": 7.37,
    "covered": false,
    "selection_score": {
-    "discovery_score": 4.072,
+    "discovery_score": 4.087,
     "analytics": {
      "status": "insufficient evidence",
      "adjustment": 0.0,
@@ -86,7 +86,7 @@
      ],
      "comparisons": []
     },
-    "total_score": 4.072
+    "total_score": 4.087
    },
    "posts": [
     {
@@ -94,81 +94,24 @@
      "url": "https://www.tiktok.com/@ai_vanta_ai/video/7713414259350195489",
      "source": "tiktok:ai_vanta_ai",
      "views": 1,
-     "age_h": 24725.920671
+     "age_h": 26548.177488
     },
     {
      "title": "5 steps to edit your video with Claude. Don’t skip the preview: 1. Se...",
      "url": "https://www.tiktok.com/@sabrina_ramonov/video/7713309373161852174",
      "source": "tiktok:sabrina_ramonov",
-     "views": 13200,
-     "age_h": 49150.920671
+     "views": 13400,
+     "age_h": 50973.177488
     },
     {
      "title": "20 video effects Claude can put on your talking-head videos 🤯 Every o...",
      "url": "https://www.tiktok.com/@sabrina_ramonov/video/7713246773484981534",
      "source": "tiktok:sabrina_ramonov",
-     "views": 2468,
-     "age_h": 63731.920671
+     "views": 2476,
+     "age_h": 65554.177488
     }
    ],
    "best_url": "https://www.tiktok.com/@sabrina_ramonov/video/7713309373161852174"
-  },
-  {
-   "key": "contentinforagents",
-   "name": "ContentIn for Agents",
-   "kind": "rss",
-   "consensus": 1,
-   "sources": [
-    "rss:producthunt"
-   ],
-   "views": 0,
-   "age_h": 0.04,
-   "covered": false,
-   "selection_score": {
-    "discovery_score": 1.5,
-    "analytics": {
-     "status": "directional, small sample",
-     "adjustment": 1.5,
-     "baseline_n": 9,
-     "baseline_median": 40,
-     "tags": [
-      "agent_workflow"
-     ],
-     "comparisons": [
-      {
-       "tag": "agent_workflow",
-       "n": 2,
-       "median_views": 185.0,
-       "videos": [
-        {
-         "video_id": "repo-coop-anything-01",
-         "views": 336,
-         "age_hours": 35.78,
-         "taken_at": "2026-10-21T07:48:04Z"
-        },
-        {
-         "video_id": "repo-whatsapp-mcp-01",
-         "views": 34,
-         "age_hours": 30.78,
-         "taken_at": "2026-10-21T07:48:04Z"
-        }
-       ],
-       "adjustment": 1.5
-      }
-     ]
-    },
-    "total_score": 3.0
-   },
-   "posts": [
-    {
-     "title": "ContentIn for Agents",
-     "url": "https://www.producthunt.com/products/contentin",
-     "source": "rss:producthunt",
-     "views": 0,
-     "age_h": 135.920671
-    }
-   ],
-   "best_url": "https://www.producthunt.com/products/contentin"
   },
   {
    "key": "gemini",
@@ -178,11 +121,11 @@
    "sources": [
     "youtube:matthew_berman"
    ],
-   "views": 4000,
-   "age_h": 10.89,
+   "views": 4300,
+   "age_h": 11.39,
    "covered": false,
    "selection_score": {
-    "discovery_score": 1.947,
+    "discovery_score": 1.976,
     "analytics": {
      "status": "insufficient evidence",
      "adjustment": 0.0,
@@ -191,15 +134,15 @@
      "tags": [],
      "comparisons": []
     },
-    "total_score": 1.947
+    "total_score": 1.976
    },
    "posts": [
     {
      "title": "Gemini Neon Is a Great Model",
      "url": "https://www.youtube.com/shorts/OvaETEQqxDA",
      "source": "youtube:matthew_berman",
-     "views": 4000,
-     "age_h": 39192.920671
+     "views": 4300,
+     "age_h": 41015.177488
     }
    ],
    "best_url": "https://www.youtube.com/shorts/OvaETEQqxDA"
@@ -212,11 +155,11 @@
    "sources": [
     "tiktok:github.signals"
    ],
-   "views": 1078,
-   "age_h": 1.28,
+   "views": 1305,
+   "age_h": 1.78,
    "covered": false,
    "selection_score": {
-    "discovery_score": 1.773,
+    "discovery_score": 1.823,
     "analytics": {
      "status": "insufficient evidence",
      "adjustment": 0.0,
@@ -225,868 +168,18 @@
      "tags": [],
      "comparisons": []
     },
-    "total_score": 1.773
+    "total_score": 1.823
    },
    "posts": [
     {
      "title": "Phosphor: A Retro Desk Gadget You Can Install from the Browser Turn a...",
      "url": "https://www.tiktok.com/@github.signals/video/7713500761224760597",
      "source": "tiktok:github.signals",
-     "views": 1078,
-     "age_h": 4602.920671
+     "views": 1305,
+     "age_h": 6425.177488
     }
    ],
    "best_url": "https://www.tiktok.com/@github.signals/video/7713500761224760597"
-  },
-  {
-   "key": "anomalycoopencoderune",
-   "name": "anomalyco/opencode-rune",
-   "kind": "web",
-   "consensus": 1,
-   "sources": [
-    "web:gittrend"
-   ],
-   "views": 0,
-   "age_h": 0.01,
-   "covered": false,
-   "selection_score": {
-    "discovery_score": 1.5,
-    "analytics": {
-     "status": "insufficient evidence",
-     "adjustment": 0.0,
-     "baseline_n": 9,
-     "baseline_median": 40,
-     "tags": [],
-     "comparisons": []
-    },
-    "total_score": 1.5
-   },
-   "posts": [
-    {
-     "title": "anomalyco/opencode-rune",
-     "url": "https://github.com/anomalyco/opencode-rune",
-     "source": "web:gittrend",
-     "views": 0,
-     "age_h": 18.920671
-    }
-   ],
-   "best_url": "https://github.com/anomalyco/opencode-rune"
-  },
-  {
-   "key": "baaraiartex",
-   "name": "BaaRai/ARTEX",
-   "kind": "web",
-   "consensus": 1,
-   "sources": [
-    "web:gittrend"
-   ],
-   "views": 0,
-   "age_h": 0.01,
-   "covered": false,
-   "selection_score": {
-    "discovery_score": 1.5,
-    "analytics": {
-     "status": "insufficient evidence",
-     "adjustment": 0.0,
-     "baseline_n": 9,
-     "baseline_median": 40,
-     "tags": [],
-     "comparisons": []
-    },
-    "total_score": 1.5
-   },
-   "posts": [
-    {
-     "title": "BaaRai/ARTEX",
-     "url": "https://github.com/BaaRai/ARTEX",
-     "source": "web:gittrend",
-     "views": 0,
-     "age_h": 18.920671
-    }
-   ],
-   "best_url": "https://github.com/BaaRai/ARTEX"
-  },
-  {
-   "key": "deadinternetstudios100xengineerskill",
-   "name": "DeadInternetStudios/100x-engineer-skill",
-   "kind": "web",
-   "consensus": 1,
-   "sources": [
-    "web:gittrend"
-   ],
-   "views": 0,
-   "age_h": 0.01,
-   "covered": false,
-   "selection_score": {
-    "discovery_score": 1.5,
-    "analytics": {
-     "status": "insufficient evidence",
-     "adjustment": 0.0,
-     "baseline_n": 9,
-     "baseline_median": 40,
-     "tags": [],
-     "comparisons": []
-    },
-    "total_score": 1.5
-   },
-   "posts": [
-    {
-     "title": "DeadInternetStudios/100x-engineer-skill",
-     "url": "https://github.com/DeadInternetStudios/100x-engineer-skill",
-     "source": "web:gittrend",
-     "views": 0,
-     "age_h": 18.920671
-    }
-   ],
-   "best_url": "https://github.com/DeadInternetStudios/100x-engineer-skill"
-  },
-  {
-   "key": "elementalsoulsclaudebughunter",
-   "name": "elementalsouls/Claude-BugHunter",
-   "kind": "web",
-   "consensus": 1,
-   "sources": [
-    "web:gittrend"
-   ],
-   "views": 0,
-   "age_h": 0.01,
-   "covered": false,
-   "selection_score": {
-    "discovery_score": 1.5,
-    "analytics": {
-     "status": "insufficient evidence",
-     "adjustment": 0.0,
-     "baseline_n": 9,
-     "baseline_median": 40,
-     "tags": [],
-     "comparisons": []
-    },
-    "total_score": 1.5
-   },
-   "posts": [
-    {
-     "title": "elementalsouls/Claude-BugHunter",
-     "url": "https://github.com/elementalsouls/Claude-BugHunter",
-     "source": "web:gittrend",
-     "views": 0,
-     "age_h": 18.920671
-    }
-   ],
-   "best_url": "https://github.com/elementalsouls/Claude-BugHunter"
-  },
-  {
-   "key": "nvidiaautoontology",
-   "name": "NVIDIA/auto-ontology",
-   "kind": "web",
-   "consensus": 1,
-   "sources": [
-    "web:gittrend"
-   ],
-   "views": 0,
-   "age_h": 0.01,
-   "covered": false,
-   "selection_score": {
-    "discovery_score": 1.5,
-    "analytics": {
-     "status": "insufficient evidence",
-     "adjustment": 0.0,
-     "baseline_n": 9,
-     "baseline_median": 40,
-     "tags": [],
-     "comparisons": []
-    },
-    "total_score": 1.5
-   },
-   "posts": [
-    {
-     "title": "NVIDIA/auto-ontology",
-     "url": "https://github.com/NVIDIA/auto-ontology",
-     "source": "web:gittrend",
-     "views": 0,
-     "age_h": 18.920671
-    }
-   ],
-   "best_url": "https://github.com/NVIDIA/auto-ontology"
-  },
-  {
-   "key": "pithingsunkernel",
-   "name": "pithings/unkernel",
-   "kind": "web",
-   "consensus": 1,
-   "sources": [
-    "web:gittrend"
-   ],
-   "views": 0,
-   "age_h": 0.01,
-   "covered": false,
-   "selection_score": {
-    "discovery_score": 1.5,
-    "analytics": {
-     "status": "insufficient evidence",
-     "adjustment": 0.0,
-     "baseline_n": 9,
-     "baseline_median": 40,
-     "tags": [],
-     "comparisons": []
-    },
-    "total_score": 1.5
-   },
-   "posts": [
-    {
-     "title": "pithings/unkernel",
-     "url": "https://github.com/pithings/unkernel",
-     "source": "web:gittrend",
-     "views": 0,
-     "age_h": 18.920671
-    }
-   ],
-   "best_url": "https://github.com/pithings/unkernel"
-  },
-  {
-   "key": "reukixreloc",
-   "name": "Reukix/Reloc",
-   "kind": "web",
-   "consensus": 1,
-   "sources": [
-    "web:gittrend"
-   ],
-   "views": 0,
-   "age_h": 0.01,
-   "covered": false,
-   "selection_score": {
-    "discovery_score": 1.5,
-    "analytics": {
-     "status": "insufficient evidence",
-     "adjustment": 0.0,
-     "baseline_n": 9,
-     "baseline_median": 40,
-     "tags": [],
-     "comparisons": []
-    },
-    "total_score": 1.5
-   },
-   "posts": [
-    {
-     "title": "Reukix/Reloc",
-     "url": "https://github.com/Reukix/Reloc",
-     "source": "web:gittrend",
-     "views": 0,
-     "age_h": 18.920671
-    }
-   ],
-   "best_url": "https://github.com/Reukix/Reloc"
-  },
-  {
-   "key": "stablyaiorca",
-   "name": "stablyai/orca",
-   "kind": "web",
-   "consensus": 1,
-   "sources": [
-    "web:gittrend"
-   ],
-   "views": 0,
-   "age_h": 0.01,
-   "covered": false,
-   "selection_score": {
-    "discovery_score": 1.5,
-    "analytics": {
-     "status": "insufficient evidence",
-     "adjustment": 0.0,
-     "baseline_n": 9,
-     "baseline_median": 40,
-     "tags": [],
-     "comparisons": []
-    },
-    "total_score": 1.5
-   },
-   "posts": [
-    {
-     "title": "stablyai/orca",
-     "url": "https://github.com/stablyai/orca",
-     "source": "web:gittrend",
-     "views": 0,
-     "age_h": 18.920671
-    }
-   ],
-   "best_url": "https://github.com/stablyai/orca"
-  },
-  {
-   "key": "togg53192cmdjailbreaks",
-   "name": "togg53192-cmd/jailbreaks",
-   "kind": "web",
-   "consensus": 1,
-   "sources": [
-    "web:gittrend"
-   ],
-   "views": 0,
-   "age_h": 0.01,
-   "covered": false,
-   "selection_score": {
-    "discovery_score": 1.5,
-    "analytics": {
-     "status": "insufficient evidence",
-     "adjustment": 0.0,
-     "baseline_n": 9,
-     "baseline_median": 40,
-     "tags": [],
-     "comparisons": []
-    },
-    "total_score": 1.5
-   },
-   "posts": [
-    {
-     "title": "togg53192-cmd/jailbreaks",
-     "url": "https://github.com/togg53192-cmd/jailbreaks",
-     "source": "web:gittrend",
-     "views": 0,
-     "age_h": 18.920671
-    }
-   ],
-   "best_url": "https://github.com/togg53192-cmd/jailbreaks"
-  },
-  {
-   "key": "trustno1codervictorynvidia",
-   "name": "trustno1-coder/VIctory-NVIDIA",
-   "kind": "web",
-   "consensus": 1,
-   "sources": [
-    "web:gittrend"
-   ],
-   "views": 0,
-   "age_h": 0.01,
-   "covered": false,
-   "selection_score": {
-    "discovery_score": 1.5,
-    "analytics": {
-     "status": "insufficient evidence",
-     "adjustment": 0.0,
-     "baseline_n": 9,
-     "baseline_median": 40,
-     "tags": [],
-     "comparisons": []
-    },
-    "total_score": 1.5
-   },
-   "posts": [
-    {
-     "title": "trustno1-coder/VIctory-NVIDIA",
-     "url": "https://github.com/trustno1-coder/VIctory-NVIDIA",
-     "source": "web:gittrend",
-     "views": 0,
-     "age_h": 18.920671
-    }
-   ],
-   "best_url": "https://github.com/trustno1-coder/VIctory-NVIDIA"
-  },
-  {
-   "key": "bobbledo",
-   "name": "Bobble.do",
-   "kind": "rss",
-   "consensus": 1,
-   "sources": [
-    "rss:producthunt"
-   ],
-   "views": 0,
-   "age_h": 0.04,
-   "covered": false,
-   "selection_score": {
-    "discovery_score": 1.5,
-    "analytics": {
-     "status": "insufficient evidence",
-     "adjustment": 0.0,
-     "baseline_n": 9,
-     "baseline_median": 40,
-     "tags": [],
-     "comparisons": []
-    },
-    "total_score": 1.5
-   },
-   "posts": [
-    {
-     "title": "Bobble.do",
-     "url": "https://www.producthunt.com/products/bobble-do",
-     "source": "rss:producthunt",
-     "views": 0,
-     "age_h": 136.920671
-    }
-   ],
-   "best_url": "https://www.producthunt.com/products/bobble-do"
-  },
-  {
-   "key": "earthnow",
-   "name": "Earth Now",
-   "kind": "rss",
-   "consensus": 1,
-   "sources": [
-    "rss:producthunt"
-   ],
-   "views": 0,
-   "age_h": 0.04,
-   "covered": false,
-   "selection_score": {
-    "discovery_score": 1.5,
-    "analytics": {
-     "status": "insufficient evidence",
-     "adjustment": 0.0,
-     "baseline_n": 9,
-     "baseline_median": 40,
-     "tags": [],
-     "comparisons": []
-    },
-    "total_score": 1.5
-   },
-   "posts": [
-    {
-     "title": "Earth Now",
-     "url": "https://www.producthunt.com/products/earth-now",
-     "source": "rss:producthunt",
-     "views": 0,
-     "age_h": 138.920671
-    }
-   ],
-   "best_url": "https://www.producthunt.com/products/earth-now"
-  },
-  {
-   "key": "rudimate",
-   "name": "Rudimate",
-   "kind": "rss",
-   "consensus": 1,
-   "sources": [
-    "rss:producthunt"
-   ],
-   "views": 0,
-   "age_h": 0.04,
-   "covered": false,
-   "selection_score": {
-    "discovery_score": 1.5,
-    "analytics": {
-     "status": "insufficient evidence",
-     "adjustment": 0.0,
-     "baseline_n": 9,
-     "baseline_median": 40,
-     "tags": [],
-     "comparisons": []
-    },
-    "total_score": 1.5
-   },
-   "posts": [
-    {
-     "title": "Rudimate",
-     "url": "https://www.producthunt.com/products/rudimate",
-     "source": "rss:producthunt",
-     "views": 0,
-     "age_h": 139.920671
-    }
-   ],
-   "best_url": "https://www.producthunt.com/products/rudimate"
-  },
-  {
-   "key": "tscriptorforiphoneipad",
-   "name": "T-Scriptor for iPhone & iPad",
-   "kind": "rss",
-   "consensus": 1,
-   "sources": [
-    "rss:producthunt"
-   ],
-   "views": 0,
-   "age_h": 0.04,
-   "covered": false,
-   "selection_score": {
-    "discovery_score": 1.5,
-    "analytics": {
-     "status": "insufficient evidence",
-     "adjustment": 0.0,
-     "baseline_n": 9,
-     "baseline_median": 40,
-     "tags": [],
-     "comparisons": []
-    },
-    "total_score": 1.5
-   },
-   "posts": [
-    {
-     "title": "T-Scriptor for iPhone & iPad",
-     "url": "https://www.producthunt.com/products/t-scriptor",
-     "source": "rss:producthunt",
-     "views": 0,
-     "age_h": 141.920671
-    }
-   ],
-   "best_url": "https://www.producthunt.com/products/t-scriptor"
-  },
-  {
-   "key": "adsgroom",
-   "name": "AdsGroom",
-   "kind": "rss",
-   "consensus": 1,
-   "sources": [
-    "rss:producthunt"
-   ],
-   "views": 0,
-   "age_h": 0.04,
-   "covered": false,
-   "selection_score": {
-    "discovery_score": 1.5,
-    "analytics": {
-     "status": "insufficient evidence",
-     "adjustment": 0.0,
-     "baseline_n": 9,
-     "baseline_median": 40,
-     "tags": [],
-     "comparisons": []
-    },
-    "total_score": 1.5
-   },
-   "posts": [
-    {
-     "title": "AdsGroom",
-     "url": "https://www.producthunt.com/products/adsgroom",
-     "source": "rss:producthunt",
-     "views": 0,
-     "age_h": 142.920671
-    }
-   ],
-   "best_url": "https://www.producthunt.com/products/adsgroom"
-  },
-  {
-   "key": "glm54",
-   "name": "GLM-5.4",
-   "kind": "rss",
-   "consensus": 1,
-   "sources": [
-    "rss:producthunt"
-   ],
-   "views": 0,
-   "age_h": 0.04,
-   "covered": false,
-   "selection_score": {
-    "discovery_score": 1.5,
-    "analytics": {
-     "status": "insufficient evidence",
-     "adjustment": 0.0,
-     "baseline_n": 9,
-     "baseline_median": 40,
-     "tags": [],
-     "comparisons": []
-    },
-    "total_score": 1.5
-   },
-   "posts": [
-    {
-     "title": "GLM-5.4",
-     "url": "https://www.producthunt.com/products/z-ai",
-     "source": "rss:producthunt",
-     "views": 0,
-     "age_h": 142.920671
-    }
-   ],
-   "best_url": "https://www.producthunt.com/products/z-ai"
-  },
-  {
-   "key": "nextcloudofficedesktop",
-   "name": "Nextcloud Office Desktop",
-   "kind": "rss",
-   "consensus": 1,
-   "sources": [
-    "rss:producthunt"
-   ],
-   "views": 0,
-   "age_h": 0.04,
-   "covered": false,
-   "selection_score": {
-    "discovery_score": 1.5,
-    "analytics": {
-     "status": "insufficient evidence",
-     "adjustment": 0.0,
-     "baseline_n": 9,
-     "baseline_median": 40,
-     "tags": [],
-     "comparisons": []
-    },
-    "total_score": 1.5
-   },
-   "posts": [
-    {
-     "title": "Nextcloud Office Desktop",
-     "url": "https://www.producthunt.com/products/nextcloud",
-     "source": "rss:producthunt",
-     "views": 0,
-     "age_h": 142.920671
-    }
-   ],
-   "best_url": "https://www.producthunt.com/products/nextcloud"
-  },
-  {
-   "key": "yalqenbrowser",
-   "name": "Yalqen Browser",
-   "kind": "rss",
-   "consensus": 1,
-   "sources": [
-    "rss:producthunt"
-   ],
-   "views": 0,
-   "age_h": 0.05,
-   "covered": false,
-   "selection_score": {
-    "discovery_score": 1.5,
-    "analytics": {
-     "status": "insufficient evidence",
-     "adjustment": 0.0,
-     "baseline_n": 9,
-     "baseline_median": 40,
-     "tags": [],
-     "comparisons": []
-    },
-    "total_score": 1.5
-   },
-   "posts": [
-    {
-     "title": "Yalqen Browser",
-     "url": "https://www.producthunt.com/products/yalqen-browser",
-     "source": "rss:producthunt",
-     "views": 0,
-     "age_h": 168.920671
-    }
-   ],
-   "best_url": "https://www.producthunt.com/products/yalqen-browser"
-  },
-  {
-   "key": "postmount",
-   "name": "PostMount",
-   "kind": "rss",
-   "consensus": 1,
-   "sources": [
-    "rss:producthunt"
-   ],
-   "views": 0,
-   "age_h": 0.12,
-   "covered": false,
-   "selection_score": {
-    "discovery_score": 1.5,
-    "analytics": {
-     "status": "insufficient evidence",
-     "adjustment": 0.0,
-     "baseline_n": 9,
-     "baseline_median": 40,
-     "tags": [],
-     "comparisons": []
-    },
-    "total_score": 1.5
-   },
-   "posts": [
-    {
-     "title": "PostMount",
-     "url": "https://www.producthunt.com/products/postmount",
-     "source": "rss:producthunt",
-     "views": 0,
-     "age_h": 445.920671
-    }
-   ],
-   "best_url": "https://www.producthunt.com/products/postmount"
-  },
-  {
-   "key": "aide",
-   "name": "Aide",
-   "kind": "rss",
-   "consensus": 1,
-   "sources": [
-    "rss:producthunt"
-   ],
-   "views": 0,
-   "age_h": 0.12,
-   "covered": false,
-   "selection_score": {
-    "discovery_score": 1.5,
-    "analytics": {
-     "status": "insufficient evidence",
-     "adjustment": 0.0,
-     "baseline_n": 9,
-     "baseline_median": 40,
-     "tags": [],
-     "comparisons": []
-    },
-    "total_score": 1.5
-   },
-   "posts": [
-    {
-     "title": "Aide",
-     "url": "https://www.producthunt.com/products/aide-4",
-     "source": "rss:producthunt",
-     "views": 0,
-     "age_h": 446.920671
-    }
-   ],
-   "best_url": "https://www.producthunt.com/products/aide-4"
-  },
-  {
-   "key": "dissnation",
-   "name": "DissNation",
-   "kind": "rss",
-   "consensus": 1,
-   "sources": [
-    "rss:producthunt"
-   ],
-   "views": 0,
-   "age_h": 0.13,
-   "covered": false,
-   "selection_score": {
-    "discovery_score": 1.5,
-    "analytics": {
-     "status": "insufficient evidence",
-     "adjustment": 0.0,
-     "baseline_n": 9,
-     "baseline_median": 40,
-     "tags": [],
-     "comparisons": []
-    },
-    "total_score": 1.5
-   },
-   "posts": [
-    {
-     "title": "DissNation",
-     "url": "https://www.producthunt.com/products/dissnation",
-     "source": "rss:producthunt",
-     "views": 0,
-     "age_h": 450.920671
-    }
-   ],
-   "best_url": "https://www.producthunt.com/products/dissnation"
-  },
-  {
-   "key": "deskvac",
-   "name": "DeskVac",
-   "kind": "rss",
-   "consensus": 1,
-   "sources": [
-    "rss:producthunt"
-   ],
-   "views": 0,
-   "age_h": 0.13,
-   "covered": false,
-   "selection_score": {
-    "discovery_score": 1.5,
-    "analytics": {
-     "status": "insufficient evidence",
-     "adjustment": 0.0,
-     "baseline_n": 9,
-     "baseline_median": 40,
-     "tags": [],
-     "comparisons": []
-    },
-    "total_score": 1.5
-   },
-   "posts": [
-    {
-     "title": "DeskVac",
-     "url": "https://www.producthunt.com/products/deskvac",
-     "source": "rss:producthunt",
-     "views": 0,
-     "age_h": 468.920671
-    }
-   ],
-   "best_url": "https://www.producthunt.com/products/deskvac"
-  },
-  {
-   "key": "nashra",
-   "name": "Nashra",
-   "kind": "rss",
-   "consensus": 1,
-   "sources": [
-    "rss:producthunt"
-   ],
-   "views": 0,
-   "age_h": 0.13,
-   "covered": false,
-   "selection_score": {
-    "discovery_score": 1.5,
-    "analytics": {
-     "status": "insufficient evidence",
-     "adjustment": 0.0,
-     "baseline_n": 9,
-     "baseline_median": 40,
-     "tags": [],
-     "comparisons": []
-    },
-    "total_score": 1.5
-   },
-   "posts": [
-    {
-     "title": "Nashra",
-     "url": "https://www.producthunt.com/products/nashra-turn-followers-into-clients",
-     "source": "rss:producthunt",
-     "views": 0,
-     "age_h": 468.920671
-    }
-   ],
-   "best_url": "https://www.producthunt.com/products/nashra-turn-followers-into-clients"
-  },
-  {
-   "key": "mellow",
-   "name": "mellow",
-   "kind": "rss",
-   "consensus": 1,
-   "sources": [
-    "rss:producthunt"
-   ],
-   "views": 0,
-   "age_h": 0.19,
-   "covered": false,
-   "selection_score": {
-    "discovery_score": 1.5,
-    "analytics": {
-     "status": "insufficient evidence",
-     "adjustment": 0.0,
-     "baseline_n": 9,
-     "baseline_median": 40,
-     "tags": [],
-     "comparisons": []
-    },
-    "total_score": 1.5
-   },
-   "posts": [
-    {
-     "title": "mellow",
-     "url": "https://www.producthunt.com/products/mellow-9",
-     "source": "rss:producthunt",
-     "views": 0,
-     "age_h": 692.920671
-    }
-   ],
-   "best_url": "https://www.producthunt.com/products/mellow-9"
-  },
-  {
-   "key": "pulldog",
-   "name": "Pulldog",
-   "kind": "rss",
-   "consensus": 1,
-   "sources": [
-    "rss:producthunt"
-   ],
-   "views": 0,
-   "age_h": 0.24,
-   "covered": false,
-   "selection_score": {
-    "discovery_score": 1.5,
-    "analytics": {
-     "status": "insufficient evidence",
-     "adjustment": 0.0,
-     "baseline_n": 9,
-     "baseline_median": 40,
-     "tags": [],
-     "comparisons": []
-    },
-    "total_score": 1.5
-   },
-   "posts": [
-    {
-     "title": "Pulldog",
-     "url": "https://www.producthunt.com/products/pulldog",
-     "source": "rss:producthunt",
-     "views": 0,
-     "age_h": 865.920671
-    }
-   ],
-   "best_url": "https://www.producthunt.com/products/pulldog"
   },
   {
    "key": "3dskills",
@@ -1097,7 +190,7 @@
     "instagram:gittrend.io"
    ],
    "views": 0,
-   "age_h": 3.04,
+   "age_h": 3.55,
    "covered": false,
    "selection_score": {
     "discovery_score": 1.5,
@@ -1117,7 +210,7 @@
      "url": "https://www.instagram.com/p/DgUKjslqfp9/",
      "source": "instagram:gittrend.io",
      "views": 0,
-     "age_h": 10940.920671
+     "age_h": 12763.177488
     }
    ],
    "best_url": "https://www.instagram.com/p/DgUKjslqfp9/"
