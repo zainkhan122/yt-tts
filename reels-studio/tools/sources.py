@@ -199,13 +199,18 @@ def fetch(src, n):
     kind = src.get("type") or "rss"
     if kind == "rss":
         return [{**e, "platform": "web", "source_type": "rss"} for e in rss_list(src["url"], n)]
-    if kind == "instagram":  # public profile via a free feed bridge (caption/link/date only; no stats upstream)
+    if kind == "instagram":  # public profile via Open RSS / RSS-Bridge (caption/link/date only; no stats upstream)
         last = None
         for feed in ig_feed_urls(src):
             try:
-                return [{**e, "platform": "instagram", "source_type": "instagram"} for e in rss_list(feed, n)]
+                items = rss_list(feed, n)
             except Exception as ex:  # one bridge down (or feed not built yet) must not kill the source
                 last = ex
+                continue
+            if items:  # an empty feed (parsed OK, zero items) is also a failure: try the next provider
+                print(f"    (instagram feed via {urllib.parse.urlparse(feed).netloc})")
+                return [{**e, "platform": "instagram", "source_type": "instagram"} for e in items]
+            last = RuntimeError(f"empty feed from {urllib.parse.urlparse(feed).netloc}")
         raise last
     if kind == "web":  # HTML list pages (no feed): reuse the radar's parser
         sys.path.insert(0, str(ROOT / "tools"))
