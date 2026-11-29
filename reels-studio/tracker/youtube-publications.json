@@ -1846,11 +1846,12 @@
       "category": "tool",
       "confirmed_bytes": 0,
       "final_chunk_submitted": true,
-      "session_ciphertext": "kN9GiIYG4OKQMBOqthoLMHRNJI73RYuaKn0eRpqTah4lPpZSeKx4uPZvZX222A/eCmBPQthJXyGkhmSXjmcPyDsVy7zgFTh3xdhT5s6FssXuwmN1iSMQT4hLVTrdXYQlg0G/MHPPDp+NJr+Iwp7tP0ToM4nCQ51o6Urr5vUlqx/uf3JF+ejfRFFH5rQiRx0LKKMV8YwGVKaqBbFXaYO0Ht3foeLd+bUdt7kIf37gPEFanRUMjt143xIrqSwYgEJfFssegVAKYb2qeE0w/VSRMk9w3+A5VTM1kS9hN5KMvBpYv26bJGDGKyzZ92Gu7RCJIXvJIjCwpZOfQCWTHrXDZz6Mb4Rk5zZtqvXW8nQgOpoiOiIJ/KbYaliTthxK5Ur2XG3zLmVHpkJQ1mT1JZKRoIa893xIpAJrWNuoqaONo3I7svHgV7seGGsLDFZhZDjQADy97JLw7YmtFZEQ1D8sJlx3ylWEhqVy6bE1tEJxk7Ec6tj079CQbe34UPKJjgXVxBBqHGHgGQu4v6QwJ8td/p++DywtAMSjEAMc/eEsfL/ruZyy9nyfgAlybbbb/vwFd8c9KVRmyP3prXCFQfCq6Yg=",
-      "state": "uploading",
+      "state": "uploaded_private",
       "tracking_tag": "hypeless-ref-a50a30242964ab4ad449",
-      "updated_at": "2026-11-29T08:30:03Z",
-      "video_id": "tool-flydrones-01"
+      "updated_at": "2026-11-29T08:30:08Z",
+      "uploaded_at": "2026-11-29T08:30:08Z",
+      "video_id": "tool-flydrones-01",
+      "youtube_id": "0tw1N45kfl4"
     },
     "tool-mroffice-01": {
       "asset_digest": "sha256:b1bba969168090a9e21f3140a75f6b056eb9c42c5c8351a18af3d202c6eafb44",
