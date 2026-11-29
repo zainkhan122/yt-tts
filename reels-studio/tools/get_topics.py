@@ -3,7 +3,7 @@
 
 It does the whole lane in the right order and refuses to pretend:
 
-  1. scan EVERY registered source (TikTok, YouTube, RSS, gittrend.io) and persist what they posted;
+  1. scan EVERY registered source (TikTok, YouTube, Instagram) and persist what they posted;
   2. build the sheet for the rolling last N hours (default 24) with consensus dedup and the
      covered-topic filter, so a topic we already made a short about can never come back;
   3. print the fresh topics, ranked, with the source coverage table.

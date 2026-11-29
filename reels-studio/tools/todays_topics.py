@@ -57,7 +57,7 @@ def parse_ts(raw):
 
 
 def source_kind(row, registry):
-    """The registry type of a row: tiktok | youtube | rss | web."""
+    """The registry type of a row: tiktok | youtube | instagram (rss/web survive only in old history rows)."""
     st = (row.get("source_type") or "").strip().lower()
     if st:
         return st
@@ -274,6 +274,10 @@ def main(argv=None, *, now=None):
     window_s = a.hours * 3600
 
     rows = list(csv.DictReader(open(POSTS, newline="", encoding="utf-8"))) if POSTS.exists() else []
+    # Only registered, active sources can ever surface: rows left behind by a removed
+    # source stay in history but never re-enter the sheet.
+    rows = [r for r in rows if (r.get("source") or "") in registry
+            and (registry[r["source"]].get("status") or "active") == "active"]
 
     # ---- staleness: the sheet must never look empty because nobody scanned
     touched = [t for t in (parse_ts(r.get("last_seen")) or parse_ts(r.get("first_seen")) for r in rows) if t]
@@ -364,9 +368,7 @@ def main(argv=None, *, now=None):
         L += ["> **SCAN STALE — re-run `python3 tools/sources.py scan --latest 15` before trusting this sheet.**", ""]
     L += [f"Registry: **{len(registry)} sources** ({sum(1 for s in registry.values() if s.get('type') == 'tiktok')} TikTok, "
           f"{sum(1 for s in registry.values() if s.get('type') == 'youtube')} YouTube, "
-          f"{sum(1 for s in registry.values() if s.get('type') == 'rss')} RSS, "
-          f"{sum(1 for s in registry.values() if s.get('type') == 'instagram')} Instagram, "
-          f"{sum(1 for s in registry.values() if s.get('type') == 'web')} web). "
+          f"{sum(1 for s in registry.values() if s.get('type') == 'instagram')} Instagram). "
           f"Items inside the rolling {a.hours:g} h window: **{len(fresh)}**. "
           f"Topics after consensus dedup: **{len(topics)}** ({len(fresh_topics)} fresh, {len(covered_topics)} already covered).", ""]
 
@@ -379,40 +381,6 @@ def main(argv=None, *, now=None):
         L.append(f"| {handle} | {src.get('type')} | {len(items)} | "
                  f"{(f'{newest / 3600:.1f} h ago' if newest is not None else '—')} |")
     L.append("")
-
-    # ---- GitTrend freshness (upstream feature, kept): the site's own date, not fetch time.
-    # A ranking that is undated, or dated with a gap, must say so: a stale "Today" list presented
-    # as fresh is how a duplicate topic gets picked twice.
-    try:
-        import trend_radar
-        snapshot = trend_radar.gittrend_snapshot(25)
-        site_date = snapshot.get("date")
-        site_items = snapshot.get("items") or []
-    except Exception as exc:  # the lane is optional; a failure must be visible, not silent
-        site_date, site_items = None, []
-        L += ["## GitTrend lane", "", f"**Unavailable: {exc.__class__.__name__} — do not treat the "
-              f"GitTrend list as fresh.**", ""]
-    if site_date or site_items:
-        if not site_date:
-            L += ["## GitTrend lane", "", "**Undated snapshot — do not treat the list as fresh.**", ""]
-        else:
-            delta = (now.date() - dt.date.fromisoformat(site_date)).days
-            fresh_note = ("current UTC date" if delta == 0
-                          else f"NOT the current UTC date (difference {delta} days)")
-            L += ["## GitTrend lane", "",
-                  f"Site-reported date: **{site_date}** — {fresh_note}. "
-                  f"Source: https://gittrend.io/ . Star velocity is not comparable to video views.", ""]
-    covered_names = {t["name"].split("/")[-1].lower() for t in covered_topics}
-    git_candidates = [i for i in site_items if i["name"].split("/", 1)[-1].lower() not in covered_names]
-    if git_candidates:
-        L += ["GitTrend candidates (separate signal — verify fit and claims before picking):", "",
-              "| Rank | Repository | Covered? |", "|---|---|---|"]
-        for item in git_candidates[:15]:
-            repo = item["name"].split("/", 1)[-1]
-            hit = repo.lower() in covered_names
-            L.append(f"| {item.get('rank', '')} | [{item['name']}]({item.get('url', '')}) | "
-                     f"{'already covered — exclude' if hit else 'candidate'} |")
-        L.append("")
 
     L += [f"## Fresh topics ({len(fresh_topics)})", "",
           "**Consensus** = how many different sources mentioned it. One row per topic: the same tool "
