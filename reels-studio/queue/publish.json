@@ -1168,7 +1168,9 @@
     },
     {
       "added_at": "2026-11-29T08:17:19Z",
-      "approval": "held",
+      "approval": "approved",
+      "approved_cover_sha": "sha256:bd41a38e9f933c74592478338bdd3ece5df01410a3d26588974e6aa3e979ea2a",
+      "approved_panel_sha": "e081bc9fc74feb2b0859e5e9e3f2ae40e21ca64d4c43c8b4b7e4cc378ecd44e2",
       "asset_digest": "sha256:5813524ea775cc683b898256d9c071f33eef0d58705e9b3b4e5a8cd8686a6b24",
       "asset_id": 807646210,
       "asset_size": 4474786,
@@ -1176,17 +1178,19 @@
       "category": "tool",
       "cover_reviewed_at": "2026-11-29T08:17:21Z",
       "cover_sha256": "sha256:bd41a38e9f933c74592478338bdd3ece5df01410a3d26588974e6aa3e979ea2a",
-      "expires_at": null,
+      "expires_at": "2026-12-07T00:00:00Z",
       "facebook_disclosure": "AI-generated narration and example imagery.",
       "kit_asset_id": 807646272,
       "kit_digest": "sha256:8afd775e2783ee340f845ab3b7591be2311e535031d28c77e9d8b516273dd04f",
       "media_path": "media/807646210/tool-flydrones-01.mp4",
       "platforms": [
-        "facebook",
-        "instagram"
+        "youtube",
+        "instagram",
+        "facebook"
       ],
       "priority": 100,
       "release_tag": "renders-flydrones-20261130",
+      "requested_publish_at": "2026-11-30T18:15:00-05:00",
       "review": {
         "cover_sha256": null,
         "mp4_bytes": 4474786,
@@ -1194,11 +1198,10 @@
         "run_id": null,
         "source": "release-digest"
       },
-      "reviewed_at": null,
+      "reviewed_at": "2026-11-29T08:17:55Z",
       "title": "A Fruit Fly Brain Pilots a Drone",
       "video_id": "tool-flydrones-01",
-      "youtube_ai_generated": true,
-      "requested_publish_at": "2026-11-30T18:15:00-05:00"
+      "youtube_ai_generated": true
     }
   ],
   "schema_version": 1
