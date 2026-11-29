@@ -1,0 +1,12 @@
+[
+  "The topic was Fly Drones, an open project that steers a virtual drone with a simulated fly brain.",
+  "The tempting headline is that a real fly brain flies a drone. That headline is wrong.",
+  "The live browser demo runs MiniFly, a stand-in brain with 850 neurons.",
+  "Those neurons use real fly cell types, joined by 4,928 connections.",
+  "The full wiring diagram, about 166,000 neurons, only loads in a separate Python package.",
+  "No real fly is involved, and the drone exists only inside the simulation.",
+  "Even the flight is supervised. A normal flight controller keeps the drone level.",
+  "And a safety governor outside the brain gets the last word on every command.",
+  "So the script said all of that on screen, in the demo scenes and in the final payoff.",
+  "An agent that cannot say what a thing is not will eventually sell you something that is not real."
+]

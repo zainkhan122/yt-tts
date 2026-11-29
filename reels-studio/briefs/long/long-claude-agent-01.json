@@ -1,0 +1,84 @@
+{
+  "id": "long-claude-agent-01",
+  "format": "long",
+  "category": "tool",
+  "duration_seconds": 498,
+  "contains_synthetic_media": true,
+  "chapters": [
+    {
+      "start_seconds": 0,
+      "title": "The finished Short, first"
+    },
+    {
+      "start_seconds": 54,
+      "title": "The rules of the test"
+    },
+    {
+      "start_seconds": 104,
+      "title": "What FlyDrones actually is"
+    },
+    {
+      "start_seconds": 166,
+      "title": "Voice and sync gates"
+    },
+    {
+      "start_seconds": 219,
+      "title": "Genuine capture only"
+    },
+    {
+      "start_seconds": 270,
+      "title": "The scene a human rejected"
+    },
+    {
+      "start_seconds": 326,
+      "title": "QA, a broken workshop, scheduling"
+    },
+    {
+      "start_seconds": 382,
+      "title": "Second proof: a different subject"
+    },
+    {
+      "start_seconds": 433,
+      "title": "Limits, verdict and checklist"
+    }
+  ],
+  "thumbnail": {
+    "headline": [
+      "AI AGENT",
+      "FULL TEST"
+    ],
+    "kicker": "HYPELESS \u00b7 DEEP DIVE",
+    "highlight_line": 1
+  },
+  "seo": {
+    "keyword": "AI agent",
+    "youtube": {
+      "title": "I Let an AI Agent Make a YouTube Short \u2014 Full Honest Test",
+      "description": "I gave an AI agent one job: make a YouTube Short that could actually be published. This is the full test \u2014 the finished video first, then exactly how an AI agent researched it, recorded the real demo, passed strict voice and timing checks, got one scene rejected by a human, and still shipped on schedule.\n\nWHAT YOU WILL SEE\n\u2022 The finished FlyDrones Short, up front\n\u2022 The four rules that kept the test honest\n\u2022 What FlyDrones actually is (MiniFly vs the 166,000-neuron MaleCNS)\n\u2022 Voice and word-sync gates, with the real scores\n\u2022 The wing scene the channel owner rejected, and the rebuild\n\u2022 The scheduling failure that had nothing to do with the video\n\u2022 A second subject produced the same way \u2014 and the honest limits\n\nCHAPTERS\n0:00 The finished Short, first\n0:54 The rules of the test\n1:44 What FlyDrones actually is\n2:46 Voice and sync gates\n3:39 Genuine capture only\n4:30 The scene a human rejected\n5:26 QA, a broken workshop, scheduling\n6:22 Second proof: a different subject\n7:13 Limits, verdict and checklist\n\nTHE CHECKLIST (steal it)\n1. Record the real tool running. Label anything recreated.\n2. Transcribe-check the narration against the script.\n3. Measure word timings from the finished voice \u2014 never estimate them.\n4. Land captions and animation on the spoken word.\n5. Run full technical QA before anything is scheduled.\n6. A human approves the cover and the full cut. Only then schedule.\n7. Scheduled is not published. Verify the live posts afterwards.\n\nSOURCES\nFlyDrones live demo: https://spikecalls.github.io/FlyDrones/\nFlyDrones repo: https://github.com/SpikeCalls/FlyDrones\n\nDISCLOSURE\nProduced by an AI agent with an approved synthetic voice. All product footage is genuine screen recording or clearly labelled illustration. A human reviewed and approved the finished videos featured in this test.\n\nAI tools, minus the hype. New deep-dive every Friday.",
+      "tags": [
+        "AI agent",
+        "AI agent builds video",
+        "Claude AI agent",
+        "AI video production",
+        "AI tools tested",
+        "FlyDrones",
+        "Hypeless"
+      ],
+      "hashtags": [
+        "#AItools",
+        "#AIAgent",
+        "#Hypeless"
+      ]
+    }
+  },
+  "sources": [
+    "https://spikecalls.github.io/FlyDrones/",
+    "https://github.com/SpikeCalls/FlyDrones"
+  ],
+  "credits": "FlyDrones live demo and repo by SpikeCalls (MIT). Browser recordings captured from the public demo. Featured Shorts produced by Hypeless; synthetic house voice (Chatterbox option-3) disclosed. Drawn fly/network graphics are original illustrations, never presented as app output.",
+  "production": {
+    "script": "graphics/production/long_claude_agent_01/chapters.json",
+    "test_log": "graphics/production/long_claude_agent_01/TEST-LOG.md",
+    "status": "OWNER REVIEW \u2014 not queued, not uploaded, not scheduled"
+  }
+}
