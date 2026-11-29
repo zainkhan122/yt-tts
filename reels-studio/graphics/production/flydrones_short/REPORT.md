@@ -3,7 +3,11 @@
 **Deliverable:** `/home/user/flydrones-demo.mp4`
 1080×1920 · 30 fps · 875 frames · 29.20 s · −14.47 LUFS / −1.42 dBTP
 sha256 `5813524ea775cc683b898256d9c071f33eef0d58705e9b3b4e5a8cd8686a6b24`
-**Status: REVIEW ONLY — not published, not scheduled (per instruction).**
+**Status: SCHEDULED by owner instruction — Mon 30 Nov 2026, 6:15 PM New York (2026-11-30T23:15:00Z).**
+- YouTube (direct workflow only): ID `0tw1N45kfl4` — youtube.com/shorts/0tw1N45kfl4 — state `scheduled`, custom cover confirmed (submit run 46242846084).
+- Buffer Facebook `6b0be2025d138ae0a84e7499` + Instagram `6b0be2056c638cc069a03c6e`: both `scheduled`, Buffer read-back verified due 2026-11-30T23:15:00.000Z (schedule run 46242576491, verify run 46242764139).
+- Slot chosen by owner from house Buffer Insights evidence (snapshot 2026-11-28: YouTube best hour 18:00 ET, IG plateau 11:00–18:00, FB evening tied-best).
+- Note: first Buffer dispatch (46241948312) failed the CI workspace-budget guard — tracked cover media pushed during local slimming had bloated the repo past 128MB/20MB budgets. Media was archived to release `archive-media-20261129` and untracked; guard now passes (tracked 88.4MB, source 16.0MB). Scheduled ≠ published; verify live posts after the slot.
 
 ## Voice & sync
 - Approved house voice (Chatterbox workflow run 46238742914), QA match **0.9975**.
