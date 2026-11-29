@@ -1844,8 +1844,10 @@
       "asset_digest": "sha256:5813524ea775cc683b898256d9c071f33eef0d58705e9b3b4e5a8cd8686a6b24",
       "attempts": 0,
       "category": "tool",
+      "confirmed_bytes": 0,
       "final_chunk_submitted": false,
-      "state": "session_start_uncertain",
+      "session_ciphertext": "kN9GiIYG4OKQMBOqthoLMHRNJI73RYuaKn0eRpqTah4lPpZSeKx4uPZvZX222A/eCmBPQthJXyGkhmSXjmcPyDsVy7zgFTh3xdhT5s6FssXuwmN1iSMQT4hLVTrdXYQlg0G/MHPPDp+NJr+Iwp7tP0ToM4nCQ51o6Urr5vUlqx/uf3JF+ejfRFFH5rQiRx0LKKMV8YwGVKaqBbFXaYO0Ht3foeLd+bUdt7kIf37gPEFanRUMjt143xIrqSwYgEJfFssegVAKYb2qeE0w/VSRMk9w3+A5VTM1kS9hN5KMvBpYv26bJGDGKyzZ92Gu7RCJIXvJIjCwpZOfQCWTHrXDZz6Mb4Rk5zZtqvXW8nQgOpoiOiIJ/KbYaliTthxK5Ur2XG3zLmVHpkJQ1mT1JZKRoIa893xIpAJrWNuoqaONo3I7svHgV7seGGsLDFZhZDjQADy97JLw7YmtFZEQ1D8sJlx3ylWEhqVy6bE1tEJxk7Ec6tj079CQbe34UPKJjgXVxBBqHGHgGQu4v6QwJ8td/p++DywtAMSjEAMc/eEsfL/ruZyy9nyfgAlybbbb/vwFd8c9KVRmyP3prXCFQfCq6Yg=",
+      "state": "uploading",
       "tracking_tag": "hypeless-ref-a50a30242964ab4ad449",
       "updated_at": "2026-11-29T08:30:03Z",
       "video_id": "tool-flydrones-01"
