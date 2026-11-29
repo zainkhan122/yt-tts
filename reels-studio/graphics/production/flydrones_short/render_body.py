@@ -124,21 +124,37 @@ def chrome_bar(dr, x, y, wdt, url='spikecalls.github.io/FlyDrones', live_on=True
         text(dr, (x + wdt - 88, y + 17), '● LIVE', MONO(20), RED)
 
 # ---------------- drawn fly + network ----------------
+def _wing_poly(cx, cy, s, length, lift, flap, phase=0.0):
+    """Teardrop wing rooted exactly on the thorax; pointed tip, arched span."""
+    rx, ry = cx - 34 * s, cy - 30 * s           # root: top of thorax
+    tx, ty = rx + length * s, ry - (lift + flap * 46) * s   # tip
+    pts_top, pts_bot = [], []
+    for i in range(15):
+        u = i / 14
+        x = rx + (tx - rx) * u
+        yc = ry + (ty - ry) * u - math.sin(u * math.pi) * 22 * s   # gentle arch
+        wdt = (58 * s) * (u ** 0.45) * ((1 - u) ** 0.85) * 1.55    # 0 at root and tip, full mid-span
+        pts_top.append((x, yc - wdt))
+        pts_bot.append((x, yc + wdt * 0.60))
+    return pts_top + pts_bot[::-1], (rx, ry), (tx, ty)
+
 def draw_fly(im, cx, cy, s, t, glow=1.0):
-    """Stylised fruit fly: red facet eyes, striped abdomen, flapping wings."""
-    flap = math.sin(t * 26) * 0.30
-    # wings: rotated teardrop layers behind the body, sweeping up-back
-    for k, base in enumerate((-0.55, -1.05)):
-        ang = base + flap * (0.6 if k == 0 else 0.35)
-        L, Wd = int(300 * s), int(120 * s)
-        layer = Image.new('RGBA', (L, Wd), (0, 0, 0, 0))
-        ld = ImageDraw.Draw(layer)
-        ld.ellipse((4, Wd * 0.18, L - 4, Wd * 0.82), fill=(205, 230, 240, 62), outline=(205, 230, 240, 125))
-        ld.line((10, Wd / 2, L - 16, Wd / 2), fill=(205, 230, 240, 90), width=max(1, int(2 * s)))
-        rot = layer.rotate(math.degrees(ang), resample=Image.BILINEAR, expand=True)
-        ax, ay = cx - 30 * s, cy - 34 * s
-        im.paste(rot, (int(ax - L * 0.06), int(ay - rot.size[1] * 0.82)), rot)
+    """Stylised fruit fly: red facet eyes, striped abdomen, attached wings."""
+    flap = math.sin(t * 26) * 0.5 + math.sin(t * 41) * 0.18
+    ov = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+    od = ImageDraw.Draw(ov)
+    # far wing first (darker, slightly higher), then near wing — both rooted on the thorax
+    for length, lift, alpha, ph in [(252, 178, 52, 0.9), (286, 138, 78, 0.0)]:
+        poly, root, tip = _wing_poly(cx, cy, s, length, lift, flap * (0.82 if ph else 1.0), ph)
+        od.polygon(poly, fill=(205, 230, 240, alpha), outline=(205, 230, 240, 150))
+        od.line((root, tip), fill=(215, 238, 245, 120), width=max(1, int(2.2 * s)))
+        mx = (root[0] + tip[0]) / 2; my = (root[1] + tip[1]) / 2 - 16 * s
+        od.line((root, (mx, my)), fill=(215, 238, 245, 70), width=max(1, int(1.6 * s)))
+    im.paste(Image.alpha_composite(im.convert('RGBA'), ov).convert('RGB'), (0, 0))
     dr = ImageDraw.Draw(im, 'RGBA')
+    # wing root cap: a small thorax shoulder the wings visibly grow out of
+    dr.ellipse((cx - 52 * s, cy - 46 * s, cx - 6 * s, cy - 8 * s), fill=(122, 104, 58), outline=(190, 164, 100), width=max(1, int(2 * s)))
+
     # abdomen (striped)
     dr.ellipse((cx - 52 * s, cy - 10 * s, cx + 190 * s, cy + 92 * s), fill=(96, 82, 46), outline=(170, 146, 88), width=max(1, int(2 * s)))
     for i in range(4):

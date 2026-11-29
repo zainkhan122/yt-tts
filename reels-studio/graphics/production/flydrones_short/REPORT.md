@@ -1,8 +1,8 @@
 # A Fruit Fly Brain Pilots a Drone — FlyDrones — Execution Report
 
 **Deliverable:** `/home/user/flydrones-demo.mp4`
-1080×1920 · 30 fps · 878 frames · 29.27 s · −14.47 LUFS / −1.42 dBTP
-sha256 `dbc4e135b878630a982901bc556d9bce61c2b342712e9840c196ae1947fb2125`
+1080×1920 · 30 fps · 875 frames · 29.20 s · −14.47 LUFS / −1.42 dBTP
+sha256 `5813524ea775cc683b898256d9c071f33eef0d58705e9b3b4e5a8cd8686a6b24`
 **Status: REVIEW ONLY — not published, not scheduled (per instruction).**
 
 ## Voice & sync
@@ -59,7 +59,9 @@ Karaoke captions (Anton) throughout; no scene kicker labels; shared house outro
 
 ## QA
 Full PyAV decode 878/878 frames; loudness measured; body contact sheets inspected
-scene-by-scene at two review rounds (fixed: staged-reveal float-epsilon bug,
-balloon wings replaced with rotated teardrops, fly scaled up). Weak point,
+scene-by-scene at three review rounds (fixed: staged-reveal float-epsilon bug;
+fly scaled up; wings rebuilt after owner review — now teardrop polygons rooted
+exactly on the thorax with a shoulder cap, arched span and pointed tips,
+flapping from the root instead of floating rotated layers). Weak point,
 honestly: S5's footage window is the calm takeoff phase (chosen for the clean
 browser framing); the energetic reactions live in S4. No publishing performed.
