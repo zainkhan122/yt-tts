@@ -1,0 +1,150 @@
+{
+  "id": "tool-fastanything-01",
+  "title": "Make Your Python App 116x Faster Without Rewriting Everything",
+  "niche": "AI + developer tools",
+  "lang": "en-us",
+  "style": "explainer",
+  "status": "approved-for-scheduling",
+  "production_category": "tool",
+  "keywords": [
+    "fast-anything",
+    "Python optimization",
+    "Rust port",
+    "fuzzy dedupe",
+    "benchmark"
+  ],
+  "sources": [
+    "https://github.com/EL4CTEO/fast-anything",
+    "https://www.tiktok.com/@skip_ci/video/7713593169744579861"
+  ],
+  "viewer": {
+    "who": "Python developers frustrated with slow apps",
+    "problem": "They think they need to rewrite everything in Rust to speed up their Python app",
+    "job": "See how fast-anything profiles and ports only the bottleneck to Rust, keeping the rest of the app in Python"
+  },
+  "idea": "fast-anything profiles Python code, finds bottlenecks, ports them to Rust, verifies correctness, and enables only the faster ports. 4.91s -> 42ms = 116x in the project's own benchmark.",
+  "claims": [
+    {
+      "id": "c1",
+      "text": "fast-anything profiles Python code and finds the real bottlenecks (find_duplicates = 100% of runtime).",
+      "source": "https://github.com/EL4CTEO/fast-anything"
+    },
+    {
+      "id": "c2",
+      "text": "It replays real recorded calls and tests hidden edge cases (NaN, ±inf, -0.0, empty, non-ASCII) before enabling any port.",
+      "source": "https://github.com/EL4CTEO/fast-anything"
+    },
+    {
+      "id": "c3",
+      "text": "Project's own benchmark: Python fuzzy dedupe 4.91s -> 42ms = 116x (i5-10500, 12 threads). Ports are multithreaded; your number will differ.",
+      "source": "https://github.com/EL4CTEO/fast-anything"
+    },
+    {
+      "id": "c4",
+      "text": "Our sandbox reproduction: 5.25s -> 36ms = 146x end-to-end (median of 5 rounds, 110-150x range).",
+      "source": "Sandbox reproduction"
+    }
+  ],
+  "proof_plan": [
+    {
+      "claim": "c1",
+      "evidence": "source:https://github.com/EL4CTEO/fast-anything",
+      "how_shown": "Profiling bar scene shows find_duplicates at 100.0% of runtime, levenshtein at 59.2% self with 244,650 calls."
+    },
+    {
+      "id_placeholder": "c2",
+      "text": "Port correctness verified with 33/33 identical outputs (1 recorded + 7 edge + 25 derived). Every 5th recorded call held out from the coding agent.",
+      "source": "https://github.com/EL4CTEO/fast-anything",
+      "how_shown": "Test scene shows 33/33 SAME RESULT counter, held-out call placeholders, and edge-case chips."
+    },
+    {
+      "claim": "c3",
+      "text": "4.91s -> 42ms = 116x is the project's own published benchmark.",
+      "source": "https://github.com/EL4CTEO/fast-anything",
+      "how_shown": "Benchmark scene shows Python bar at 4.91s, Rust bar at 42ms, labeled 'THE PROJECT'S OWN BENCHMARK'."
+    },
+    {
+      "claim": "c4",
+      "text": "5.25s -> 36ms = 146x end-to-end reproduction in sandbox.",
+      "source": "Sandbox reproduction",
+      "how_shown": "Payoff pill shows 'OUR TEST: 5.25s -> 36ms · 146x END TO END'."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene0",
+      "type": "flow",
+      "say": "Your Python app is slow. Should you rewrite everything in Rust?",
+      "heading": "YOUR PYTHON APP IS SLOW."
+    },
+    {
+      "id": "scene1",
+      "type": "flow",
+      "say": "Not so fast. Fast Anything profiles your code, finds the real bottlenecks.",
+      "heading": "NOT SO FAST."
+    },
+    {
+      "id": "scene2",
+      "type": "flow",
+      "say": "Then it replays real recorded calls, tests hidden edge cases.",
+      "heading": "PROFILE FIRST, PROVE IT MATCHES."
+    },
+    {
+      "id": "scene3",
+      "type": "flow",
+      "say": "If the Rust version isn't faster, it stays disabled.",
+      "heading": "THE GATE: NOTHING ENABLES UNTIL MATCH."
+    },
+    {
+      "id": "scene4",
+      "type": "flow",
+      "say": "In the project's own benchmark, execution dropped from 4.91 seconds to 42 milliseconds.",
+      "heading": "THE PROJECT'S OWN BENCHMARK."
+    },
+    {
+      "id": "scene5",
+      "type": "flow",
+      "say": "That's 116 times faster, without rewriting the entire application.",
+      "heading": "116x FASTER — SAME APP."
+    },
+    {
+      "id": "scene6",
+      "type": "flow",
+      "say": "One catch: you need Rust installed. AI tools, minus the hype. Follow Hypeless.",
+      "heading": "ONE CATCH: PORTING NEEDS RUST INSTALLED."
+    }
+  ],
+  "review": {
+    "reviewed_at": "2026-11-30",
+    "reviewer": "owner",
+    "notes": "Owner requested ~155 wpm (1.08x) pace and spoken tagline outro 'AI tools, minus the hype. Follow Hypeless.' House outro receipt and dedicated cover receipt created. Video rendered at 37.00s, -14.74 LUFS, alignment 0.979."
+  },
+  "contains_synthetic_media": false,
+  "seo": {
+    "keyword": "fast-anything Python optimization",
+    "onscreen_first3s": "YOUR PYTHON APP IS SLOW.",
+    "youtube": {
+      "title": "Make Your Python App 116x Faster Without Rewriting Everything",
+      "description": "fast-anything profiles your Python code, finds the real bottlenecks, ports them to Rust, and verifies correctness — without rewriting everything. Project's own benchmark: 4.91s -> 42ms = 116x. Our sandbox reproduction: 5.25s -> 36ms = 146x.\n\nHonest details: porting needs Rust installed. Scanning works without it. A port slower per call stays disabled. Nothing enables until every case matches; every 5th recorded call is held out from the coding agent. Ports are multithreaded; your number will differ.\n\nCode: https://github.com/EL4CTEO/fast-anything\n\nComment FAST for the link and follow Hypeless — AI tools, minus the hype.",
+      "tags": ["fast-anything", "Python optimization", "Rust port", "benchmark", "fuzzy dedupe", "Hypeless"],
+      "hashtags": ["#Shorts", "#Python", "#Rust", "#Optimization", "#Benchmark", "#Hypeless"]
+    },
+    "instagram": {
+      "caption": "Make your Python app 116x faster without rewriting everything. fast-anything profiles, ports the bottleneck to Rust, and verifies it matches. Project's benchmark: 4.91s -> 42ms = 116x.\n\nComment FAST for the link. AI tools, minus the hype — follow Hypeless.",
+      "hashtags": ["#Python", "#Rust", "#Optimization", "#Benchmark", "#Hypeless", "#Shorts"]
+    },
+    "facebook": {
+      "caption": "Your Python app is slow — but you don't need to rewrite everything in Rust. fast-anything finds the bottleneck, ports it to Rust, and keeps the rest in Python. 4.91s -> 42ms = 116x in the project's own benchmark.\n\nComment FAST for the link. AI tools, minus the hype — follow Hypeless.",
+      "hashtags": ["#Python", "#Rust", "#Optimization", "#Benchmark", "#Hypeless"]
+    },
+    "tiktok": {
+      "caption": "Python app slow? fast-anything ports the bottleneck to Rust without rewriting everything. 4.91s -> 42ms = 116x.\n\nComment FAST for the link. AI tools, minus the hype — follow Hypeless.",
+      "hashtags": ["#Python", "#Rust", "#Optimization", "#Benchmark", "#Hypeless", "#Shorts"]
+    },
+    "x": {
+      "text": "Make your Python app 116x faster without rewriting everything. fast-anything profiles, ports the bottleneck to Rust, verifies it matches. 4.91s -> 42ms = 116x.\n\n#Python #Rust #Optimization #Benchmark #Hypeless"
+    }
+  },
+  "qa_gates": true,
+  "capture": "tool-fastanything-01"
+}
