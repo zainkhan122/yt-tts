@@ -5639,9 +5639,11 @@
     },
     "tool-fastanything-01:facebook": {
       "attempts": 1,
+      "buffer_post_id": "6b0d748d5b27ba8359bc3f96",
       "category": "tool",
       "channel_id": "6ac8fe8d6a5c39ccb6623485",
-      "due_at": "2026-12-01T23:09:00Z",
+      "due_at": "2026-12-01T23:09:00.000Z",
+      "external_url": null,
       "media_ref": {
         "asset_digest": "sha256:e3c70653155fd46ba53a066db1b3235e86480fa36c1510dd125ae0f0864a6921",
         "asset_id": 812671482,
@@ -5656,10 +5658,11 @@
       "notify_subscribers": false,
       "payload_sha256": "3a4e302c8bd08b6b73ac1565355a5c5e718b8d534cf4d4acc5c4982570c8dcb2",
       "platform": "facebook",
-      "state": "submitting",
+      "sent_at": null,
+      "state": "scheduled",
       "text": "Your Python app is slow \u2014 but you don't need to rewrite everything in Rust. fast-anything finds the bottleneck, ports it to Rust, and keeps the rest in Python. 4.91s -> 42ms = 116x in the project's own benchmark.\n\nComment FAST for the link. AI tools, minus the hype \u2014 follow Hypeless.\n\nAI-generated narration.\n\n#Python #Rust #Optimization #Benchmark #Hypeless",
       "title": "Make Your Python App 116x Faster Without Rewriting Everything",
-      "updated_at": "2026-11-30T13:05:15Z",
+      "updated_at": "2026-11-30T13:05:18Z",
       "video_id": "tool-fastanything-01"
     },
     "tool-flydrones-01:facebook": {
