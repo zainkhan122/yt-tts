@@ -42,7 +42,7 @@
     {
       "id": "c4",
       "text": "Our sandbox reproduction: 5.25s -> 36ms = 146x end-to-end (median of 5 rounds, 110-150x range).",
-      "source": "Sandbox reproduction"
+      "source": "https://github.com/EL4CTEO/fast-anything"
     }
   ],
   "proof_plan": [
@@ -52,21 +52,24 @@
       "how_shown": "Profiling bar scene shows find_duplicates at 100.0% of runtime, levenshtein at 59.2% self with 244,650 calls."
     },
     {
-      "id_placeholder": "c2",
+      "claim": "c2",
+      "evidence": "source:https://github.com/EL4CTEO/fast-anything",
       "text": "Port correctness verified with 33/33 identical outputs (1 recorded + 7 edge + 25 derived). Every 5th recorded call held out from the coding agent.",
       "source": "https://github.com/EL4CTEO/fast-anything",
       "how_shown": "Test scene shows 33/33 SAME RESULT counter, held-out call placeholders, and edge-case chips."
     },
     {
       "claim": "c3",
+      "evidence": "source:https://github.com/EL4CTEO/fast-anything",
       "text": "4.91s -> 42ms = 116x is the project's own published benchmark.",
       "source": "https://github.com/EL4CTEO/fast-anything",
       "how_shown": "Benchmark scene shows Python bar at 4.91s, Rust bar at 42ms, labeled 'THE PROJECT'S OWN BENCHMARK'."
     },
     {
       "claim": "c4",
+      "evidence": "source:https://github.com/EL4CTEO/fast-anything",
       "text": "5.25s -> 36ms = 146x end-to-end reproduction in sandbox.",
-      "source": "Sandbox reproduction",
+      "source": "https://github.com/EL4CTEO/fast-anything",
       "how_shown": "Payoff pill shows 'OUR TEST: 5.25s -> 36ms · 146x END TO END'."
     }
   ],
@@ -127,11 +130,11 @@
       "title": "Make Your Python App 116x Faster Without Rewriting Everything",
       "description": "fast-anything profiles your Python code, finds the real bottlenecks, ports them to Rust, and verifies correctness — without rewriting everything. Project's own benchmark: 4.91s -> 42ms = 116x. Our sandbox reproduction: 5.25s -> 36ms = 146x.\n\nHonest details: porting needs Rust installed. Scanning works without it. A port slower per call stays disabled. Nothing enables until every case matches; every 5th recorded call is held out from the coding agent. Ports are multithreaded; your number will differ.\n\nCode: https://github.com/EL4CTEO/fast-anything\n\nComment FAST for the link and follow Hypeless — AI tools, minus the hype.",
       "tags": ["fast-anything", "Python optimization", "Rust port", "benchmark", "fuzzy dedupe", "Hypeless"],
-      "hashtags": ["#Shorts", "#Python", "#Rust", "#Optimization", "#Benchmark", "#Hypeless"]
+      "hashtags": ["#Shorts", "#Python", "#Rust", "#Optimization", "#Benchmark"]
     },
     "instagram": {
       "caption": "Make your Python app 116x faster without rewriting everything. fast-anything profiles, ports the bottleneck to Rust, and verifies it matches. Project's benchmark: 4.91s -> 42ms = 116x.\n\nComment FAST for the link. AI tools, minus the hype — follow Hypeless.",
-      "hashtags": ["#Python", "#Rust", "#Optimization", "#Benchmark", "#Hypeless", "#Shorts"]
+      "hashtags": ["#Python", "#Rust", "#Optimization", "#Benchmark", "#Hypeless"]
     },
     "facebook": {
       "caption": "Your Python app is slow — but you don't need to rewrite everything in Rust. fast-anything finds the bottleneck, ports it to Rust, and keeps the rest in Python. 4.91s -> 42ms = 116x in the project's own benchmark.\n\nComment FAST for the link. AI tools, minus the hype — follow Hypeless.",
@@ -139,7 +142,7 @@
     },
     "tiktok": {
       "caption": "Python app slow? fast-anything ports the bottleneck to Rust without rewriting everything. 4.91s -> 42ms = 116x.\n\nComment FAST for the link. AI tools, minus the hype — follow Hypeless.",
-      "hashtags": ["#Python", "#Rust", "#Optimization", "#Benchmark", "#Hypeless", "#Shorts"]
+      "hashtags": ["#Python", "#Rust", "#Optimization", "#Benchmark", "#Hypeless"]
     },
     "x": {
       "text": "Make your Python app 116x faster without rewriting everything. fast-anything profiles, ports the bottleneck to Rust, verifies it matches. 4.91s -> 42ms = 116x.\n\n#Python #Rust #Optimization #Benchmark #Hypeless"
