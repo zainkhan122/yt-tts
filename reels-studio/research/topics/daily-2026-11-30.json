@@ -1,0 +1,348 @@
+{
+ "generated_at": "2026-11-30T08:56:09Z",
+ "window_hours": 24.0,
+ "analytics_cohort": [
+  {
+   "video_id": "claude-video-effects-01",
+   "views": 40,
+   "age_hours": 24.87,
+   "taken_at": "2026-11-25T22:00:49Z"
+  },
+  {
+   "video_id": "claude-video-effects-02",
+   "views": 40,
+   "age_hours": 24.87,
+   "taken_at": "2026-11-25T22:00:49Z"
+  },
+  {
+   "video_id": "claude-video-effects-03",
+   "views": 40,
+   "age_hours": 24.87,
+   "taken_at": "2026-11-25T22:00:49Z"
+  },
+  {
+   "video_id": "repo-coop-anything-01",
+   "views": 336,
+   "age_hours": 35.78,
+   "taken_at": "2026-10-21T07:48:04Z"
+  },
+  {
+   "video_id": "repo-earshot-01",
+   "views": 32,
+   "age_hours": 46.76,
+   "taken_at": "2026-10-20T18:46:33Z"
+  },
+  {
+   "video_id": "repo-leanrea-01",
+   "views": 13,
+   "age_hours": 33.29,
+   "taken_at": "2026-10-21T07:48:04Z"
+  },
+  {
+   "video_id": "repo-phonebox-01",
+   "views": 607,
+   "age_hours": 24.79,
+   "taken_at": "2026-11-26T21:55:45Z"
+  },
+  {
+   "video_id": "repo-univer-01",
+   "views": 33,
+   "age_hours": 26.81,
+   "taken_at": "2026-11-19T20:59:13Z"
+  },
+  {
+   "video_id": "repo-whatsapp-mcp-01",
+   "views": 34,
+   "age_hours": 30.78,
+   "taken_at": "2026-10-21T07:48:04Z"
+  }
+ ],
+ "sources_registered": 29,
+ "items_in_window": 25,
+ "scan_last_seen": "2026-11-30T08:56:00+00:00",
+ "scan_stale": false,
+ "topics": [
+  {
+   "key": "claude",
+   "name": "Claude",
+   "kind": "tiktok",
+   "consensus": 2,
+   "sources": [
+    "tiktok:beyondtahir",
+    "youtube:vaibhavsisinty"
+   ],
+   "views": 87200,
+   "age_h": 17.5,
+   "covered": false,
+   "selection_score": {
+    "discovery_score": 3.07,
+    "analytics": {
+     "status": "insufficient evidence",
+     "adjustment": 0.0,
+     "baseline_n": 9,
+     "baseline_median": 40,
+     "tags": [
+      "creative_media"
+     ],
+     "comparisons": []
+    },
+    "total_score": 3.07
+   },
+   "posts": [
+    {
+     "title": "1,000+ Hours of Claude Video Editing in 20 Minutes (Beginner to Pro Insider Workflow revealed)",
+     "url": "https://www.youtube.com/watch?v=XdKJxgvN-yI",
+     "source": "youtube:vaibhavsisinty",
+     "views": 45000,
+     "age_h": 63004.011111
+    },
+    {
+     "title": "Anthropic has launched Claude Meetings, and we're already seeing the ...",
+     "url": "https://www.tiktok.com/@beyondtahir/video/7713585800855768372",
+     "source": "tiktok:beyondtahir",
+     "views": 42200,
+     "age_h": 69818.011111
+    }
+   ],
+   "best_url": "https://www.youtube.com/watch?v=XdKJxgvN-yI"
+  },
+  {
+   "key": "opentune",
+   "name": "Opentune",
+   "kind": "tiktok",
+   "consensus": 1,
+   "sources": [
+    "tiktok:github.signals"
+   ],
+   "views": 6022,
+   "age_h": 15.62,
+   "covered": false,
+   "selection_score": {
+    "discovery_score": 2.615,
+    "analytics": {
+     "status": "insufficient evidence",
+     "adjustment": 0.0,
+     "baseline_n": 9,
+     "baseline_median": 40,
+     "tags": [],
+     "comparisons": []
+    },
+    "total_score": 2.615
+   },
+   "posts": [
+    {
+     "title": "Opentune: A Free Android Music App Opentune is a free, open-source An...",
+     "url": "https://www.tiktok.com/@github.signals/video/7713644206538984724",
+     "source": "tiktok:github.signals",
+     "views": 6022,
+     "age_h": 56227.011111
+    }
+   ],
+   "best_url": "https://www.tiktok.com/@github.signals/video/7713644206538984724"
+  },
+  {
+   "key": "el4cteo",
+   "name": "EL4CTEO/",
+   "kind": "tiktok",
+   "consensus": 1,
+   "sources": [
+    "tiktok:skip_ci"
+   ],
+   "views": 438,
+   "age_h": 18.92,
+   "covered": false,
+   "selection_score": {
+    "discovery_score": 2.468,
+    "analytics": {
+     "status": "insufficient evidence",
+     "adjustment": 0.0,
+     "baseline_n": 9,
+     "baseline_median": 40,
+     "tags": [],
+     "comparisons": []
+    },
+    "total_score": 2.468
+   },
+   "posts": [
+    {
+     "title": "fast-anything ports your slowest 5% to Rust Repo: github.com/EL4CTEO/...",
+     "url": "https://www.tiktok.com/@skip_ci/video/7713593169744579861",
+     "source": "tiktok:skip_ci",
+     "views": 438,
+     "age_h": 68114.011111
+    }
+   ],
+   "best_url": "https://www.tiktok.com/@skip_ci/video/7713593169744579861"
+  },
+  {
+   "key": "spriteturntable",
+   "name": "Sprite Turntable",
+   "kind": "tiktok",
+   "consensus": 1,
+   "sources": [
+    "tiktok:github.signals"
+   ],
+   "views": 1999,
+   "age_h": 22.65,
+   "covered": false,
+   "selection_score": {
+    "discovery_score": 1.972,
+    "analytics": {
+     "status": "insufficient evidence",
+     "adjustment": 0.0,
+     "baseline_n": 9,
+     "baseline_median": 40,
+     "tags": [],
+     "comparisons": []
+    },
+    "total_score": 1.972
+   },
+   "posts": [
+    {
+     "title": "Sprite Turntable: One Photo Into a Rotating 3D Character Sprite Turnt...",
+     "url": "https://www.tiktok.com/@github.signals/video/7713535377696427271",
+     "source": "tiktok:github.signals",
+     "views": 1999,
+     "age_h": 81548.011111
+    }
+   ],
+   "best_url": "https://www.tiktok.com/@github.signals/video/7713535377696427271"
+  },
+  {
+   "key": "gpt6",
+   "name": "GPT-6",
+   "kind": "tiktok",
+   "consensus": 1,
+   "sources": [
+    "tiktok:github.signals"
+   ],
+   "views": 459,
+   "age_h": 12.87,
+   "covered": false,
+   "selection_score": {
+    "discovery_score": 1.623,
+    "analytics": {
+     "status": "insufficient evidence",
+     "adjustment": 0.0,
+     "baseline_n": 9,
+     "baseline_median": 40,
+     "tags": [],
+     "comparisons": []
+    },
+    "total_score": 1.623
+   },
+   "posts": [
+    {
+     "title": "Fable 5.2 and GPT-6.2 Astra took on a 3D Porsche 911 GT3 RS model in ...",
+     "url": "https://www.tiktok.com/@github.signals/video/7713685653837434164",
+     "source": "tiktok:github.signals",
+     "views": 459,
+     "age_h": 46335.011111
+    }
+   ],
+   "best_url": "https://www.tiktok.com/@github.signals/video/7713685653837434164"
+  },
+  {
+   "key": "run",
+   "name": "Run",
+   "kind": "instagram",
+   "consensus": 1,
+   "sources": [
+    "instagram:gittrend.io"
+   ],
+   "views": 0,
+   "age_h": 9.17,
+   "covered": false,
+   "selection_score": {
+    "discovery_score": 1.5,
+    "analytics": {
+     "status": "insufficient evidence",
+     "adjustment": 0.0,
+     "baseline_n": 9,
+     "baseline_median": 40,
+     "tags": [],
+     "comparisons": []
+    },
+    "total_score": 1.5
+   },
+   "posts": [
+    {
+     "title": "▶ Run an Xbox Series game on your NVIDIA RTX PC with DLSS and frame generation. You bring your own game files.",
+     "url": "https://www.instagram.com/p/DgWCpUrzjNC/",
+     "source": "instagram:gittrend.io",
+     "views": 0,
+     "age_h": 33001.011111
+    }
+   ],
+   "best_url": "https://www.instagram.com/p/DgWCpUrzjNC/"
+  },
+  {
+   "key": "opentodo",
+   "name": "OpenTodo",
+   "kind": "instagram",
+   "consensus": 1,
+   "sources": [
+    "instagram:gittrend.io"
+   ],
+   "views": 0,
+   "age_h": 15.11,
+   "covered": false,
+   "selection_score": {
+    "discovery_score": 1.5,
+    "analytics": {
+     "status": "insufficient evidence",
+     "adjustment": 0.0,
+     "baseline_n": 9,
+     "baseline_median": 40,
+     "tags": [],
+     "comparisons": []
+    },
+    "total_score": 1.5
+   },
+   "posts": [
+    {
+     "title": "▶ OpenTodo is a free to-do app you host yourself, with no subscription and no tracking. Your tasks stay on you",
+     "url": "https://www.instagram.com/p/DgVZ163odGf/",
+     "source": "instagram:gittrend.io",
+     "views": 0,
+     "age_h": 54391.011111
+    }
+   ],
+   "best_url": "https://www.instagram.com/p/DgVZ163odGf/"
+  },
+  {
+   "key": "hold",
+   "name": "Hold",
+   "kind": "instagram",
+   "consensus": 1,
+   "sources": [
+    "instagram:gittrend.io"
+   ],
+   "views": 0,
+   "age_h": 21.11,
+   "covered": false,
+   "selection_score": {
+    "discovery_score": 1.5,
+    "analytics": {
+     "status": "insufficient evidence",
+     "adjustment": 0.0,
+     "baseline_n": 9,
+     "baseline_median": 40,
+     "tags": [],
+     "comparisons": []
+    },
+    "total_score": 1.5
+   },
+   "posts": [
+    {
+     "title": "▶ Hold a shortcut, say what you need, and your Mac does it. Atticus is free and needs no API key. More like th",
+     "url": "https://www.instagram.com/p/DgUwrIrOsxj/",
+     "source": "instagram:gittrend.io",
+     "views": 0,
+     "age_h": 75978.011111
+    }
+   ],
+   "best_url": "https://www.instagram.com/p/DgUwrIrOsxj/"
+  }
+ ]
+}
