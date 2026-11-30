@@ -415,6 +415,10 @@
       "video_id": "tool-qwen-image-21-turbo-01",
       "youtube_id": "OlYJFMp0ARw"
     },
+    "OoJ1QfmVlLI": {
+      "video_id": "tool-ai-director-01",
+      "youtube_id": "OoJ1QfmVlLI"
+    },
     "P-Cc_EAvqv8": {
       "completed_at": "2026-10-21T08:19:04Z",
       "last_error": "Local YouTube quota budget reached (QUOTA_BUDGET)",
@@ -1698,7 +1702,7 @@
   },
   "quota": {
     "day_pacific": "2026-11-30",
-    "general_units": 169,
+    "general_units": 170,
     "upload_starts": 0
   },
   "records": {
