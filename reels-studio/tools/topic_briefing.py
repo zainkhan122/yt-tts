@@ -107,7 +107,19 @@ def audio_transcript(url: str, work: Path, model: str) -> str:
     if p.returncode != 0 or not wavs:
         raise RuntimeError((p.stderr or "audio download failed").strip()[-160:])
     try:
-        segments, _info = whisper_model(model).transcribe(str(wavs[0]), language="en")
+        # Decode with soundfile and pass an array: faster-whisper's own PyAV
+        # decoder passes a metadata_errors kwarg current PyAV builds reject.
+        import numpy as np
+        import soundfile as sf
+
+        audio, sr = sf.read(str(wavs[0]), dtype="float32", always_2d=False)
+        if getattr(audio, "ndim", 1) > 1:
+            audio = audio.mean(axis=1)
+        if sr != 16000:
+            n = int(round(len(audio) * 16000 / sr))
+            audio = np.interp(np.linspace(0, len(audio) - 1, n),
+                              np.arange(len(audio)), audio).astype("float32")
+        segments, _info = whisper_model(model).transcribe(np.ascontiguousarray(audio), language="en")
         return " ".join(s.text.strip() for s in segments).strip()
     finally:
         for w in wavs:
