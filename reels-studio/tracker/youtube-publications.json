@@ -1944,9 +1944,13 @@
       "youtube_id": "UFOaoGjrzp4"
     },
     "tool-opentune-01": {
+      "asset_digest": "sha256:4fdd63b922e7606c33b2ae93df96d853ff744a88be368ac6494dcb2ab0777c5e",
       "attempts": 0,
       "category": "tool",
-      "state": "queued",
+      "final_chunk_submitted": false,
+      "state": "session_start_uncertain",
+      "tracking_tag": "hypeless-ref-ad3fe280365444371304",
+      "updated_at": "2026-12-01T22:01:33Z",
       "video_id": "tool-opentune-01"
     },
     "tool-rgbmocap-01": {
