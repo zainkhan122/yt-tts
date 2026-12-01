@@ -1,0 +1,275 @@
+{
+  "id": "tool-opentune-01",
+  "capture": "captures/tool-opentune-01",
+  "title": "OpenTune: Music Without The Noise",
+  "niche": "Android music apps",
+  "lang": "en-us",
+  "style": "explainer",
+  "status": "draft",
+  "production_category": "repo",
+  "keywords": [
+    "OpenTune"
+  ],
+  "facts": {
+    "method": "tool's own README and repo page, read on the day of the plan",
+    "limits": "OpenTune is not Spotify importing Spotify playlists requires your own Spotify account and does not bypass any Spotify restrictions."
+  },
+  "sources": [
+    "https://github.com/justshivv/Opentune",
+    "https://justshivv.github.io/Opentune/",
+    "https://justshivv.github.io/Opentune/",
+    "https://github.com/justshivv/Opentune",
+    "https://github.com/justshivv/Opentune"
+  ],
+  "lexicon": {
+    "GitHub": "git hub",
+    "Kokoro": "ko-ko-ro",
+    "Claude": "clawed",
+    "GPT": "G P T",
+    "MCP": "M C P",
+    "LLM": "L L M",
+    "API": "A P I",
+    "UI": "U I",
+    "unslop": "un-slop",
+    "UNSLOP": "un-slop",
+    "Unslop": "un-slop"
+  },
+  "verify_before_render": [
+    "Every point cites its source in the plan (tool-opentune-01/plan.json).",
+    "Kit images are drawn from the plan's own visual spec only."
+  ],
+  "scenes": [
+    {
+      "id": "opening",
+      "type": "flow",
+      "say": "Music apps don't need ads, tracking, or subscriptions. Meet OpenTune, a free, open-source Android music player.",
+      "heading": "OpenTune: No Ads. No Tracking.",
+      "sub": "Free open-source Android music player",
+      "hold": 0
+    },
+    {
+      "id": "lyrics",
+      "type": "flow",
+      "spoken": "Its standout feature? Lyrics that sync with the song, following every line as you listen.",
+      "hold": 6.0
+    },
+    {
+      "id": "background",
+      "type": "flow",
+      "spoken": "Music keeps playing in the background,",
+      "hold": 3.0
+    },
+    {
+      "id": "customization",
+      "type": "flow",
+      "spoken": "while themes, fonts, and artwork colours let you customize the experience.",
+      "hold": 5.0
+    },
+    {
+      "id": "spotify",
+      "type": "flow",
+      "spoken": "You can even import Spotify playlists and listen along with friends.",
+      "hold": 6.0
+    },
+    {
+      "id": "honesty",
+      "type": "flow",
+      "spoken": "No subscription-heavy experience.",
+      "hold": 2.0
+    },
+    {
+      "id": "endcard",
+      "type": "endcard",
+      "say": "Just music, with fewer distractions. Comment OPEN follow Hypeless.",
+      "spoken": "Just music, with fewer distractions. Comment OPEN follow Hypeless.",
+      "hold": 4.0
+    }
+  ],
+  "seo": {
+    "keyword": "opentune android music player",
+    "onscreen_first3s": "OPENTUNE: NO ADS",
+    "youtube": {
+      "title": "OpenTune Android Music Player Free Open Source",
+      "description": "OpenTune Android Music Player is a free open source Android music player with no ads no tracking and no subscriptions. Synced lyrics follow every line background playback keeps the music going and you can customize themes fonts and artwork colours. Import Spotify playlists and listen together with friends. #Shorts",
+      "tags": [
+        "opentune",
+        "android music player",
+        "open source music",
+        "synced lyrics",
+        "background playback"
+      ],
+      "hashtags": [
+        "#Shorts",
+        "#OpenTune",
+        "#AndroidMusic",
+        "#OpenSource",
+        "#MusicPlayer"
+      ]
+    },
+    "tiktok": {
+      "caption": "OpenTune Android Music Player free open source with synced lyrics background playback and no ads. Import Spotify playlists and listen with friends.",
+      "hashtags": [
+        "#OpenTune",
+        "#AndroidMusic",
+        "#OpenSource",
+        "#MusicPlayer",
+        "#SyncedLyrics"
+      ]
+    },
+    "instagram": {
+      "caption": "OpenTune Android Music Player is the free open source Android music player with no ads no tracking and no subscriptions.",
+      "hashtags": [
+        "#OpenTune",
+        "#AndroidMusic",
+        "#OpenSource",
+        "#MusicPlayer",
+        "#SyncedLyrics"
+      ]
+    },
+    "facebook": {
+      "caption": "OpenTune Android Music Player free open source Android music player with synced lyrics background playback and no ads or subscriptions.",
+      "hashtags": [
+        "#OpenTune",
+        "#AndroidMusic",
+        "#OpenSource",
+        "#MusicPlayer",
+        "#SyncedLyrics"
+      ]
+    },
+    "x": {
+      "text": "OpenTune Android Music Player free open source Android music player. Synced lyrics background playback themes Spotify import listen together. No ads no tracking no subscription.",
+      "hashtags": [
+        "#OpenTune",
+        "#OpenSource"
+      ]
+    }
+  },
+  "post": {
+    "cta": "Which music app should go ad free next comment OPEN and I will pin the repo",
+    "hashtags": [
+      "#Shorts"
+    ]
+  },
+  "research_basis": [
+    "videos/tool-opentune-01/plan.json"
+  ],
+  "viewer": {
+    "who": "Android users tired of ad heavy subscription based music apps",
+    "problem": "Most music apps lock features behind subscriptions or fill the interface with ads",
+    "job": "Discover OpenTune as a free open source alternative with synced lyrics and background playback"
+  },
+  "idea": "OpenTune is a free open source Android music player with no ads no tracking no subscriptions. Synced lyrics follow every line background playback customizable themes Spotify import and listen together rooms.",
+  "claims": [
+    {
+      "id": "c1",
+      "text": "OpenTune is free, open-source, no ads, no tracking, no subscription, no account required.",
+      "source": "https://github.com/justshivv/Opentune"
+    },
+    {
+      "id": "c2",
+      "text": "Lyrics sync with the song, following every line as you listen.",
+      "source": "https://justshivv.github.io/Opentune/"
+    },
+    {
+      "id": "c3",
+      "text": "Music keeps playing in the background while you use other apps.",
+      "source": "https://justshivv.github.io/Opentune/"
+    },
+    {
+      "id": "c4",
+      "text": "Import Spotify playlists and listen together with friends in a shared room.",
+      "source": "https://github.com/justshivv/Opentune"
+    },
+    {
+      "id": "c5",
+      "text": "No subscription heavy experience. Just music with fewer distractions.",
+      "source": "https://github.com/justshivv/Opentune"
+    }
+  ],
+  "proof_plan": [
+    {
+      "claim": "c1",
+      "evidence": "source:https://github.com/justshivv/Opentune",
+      "how_shown": "ad banners fade out over the player, sharp cut to clean interface, MUSIC. WITHOUT THE NOISE. headline"
+    },
+    {
+      "claim": "c2",
+      "evidence": "source:https://justshivv.github.io/Opentune/",
+      "how_shown": "lyrics panel with highlight bar moving line-by-line, previous next lines dimmed synced to playback"
+    },
+    {
+      "claim": "c3",
+      "evidence": "source:https://justshivv.github.io/Opentune/",
+      "how_shown": "crossfade player to home screen persistent Now Playing OpenTune notification pill"
+    },
+    {
+      "claim": "c4",
+      "evidence": "source:https://github.com/justshivv/Opentune",
+      "how_shown": "together screen with pulsing room code friend avatars fade in"
+    },
+    {
+      "claim": "c5",
+      "evidence": "source:https://github.com/justshivv/Opentune",
+      "how_shown": "return to lyrics screen JUST MUSIC. FEWER DISTRACTIONS. headline"
+    }
+  ],
+  "treatment": {
+    "audience": "Android users tired of ad heavy subscription based music apps",
+    "viewer_job": "Discover OpenTune as a free open source alternative with synced lyrics and background playback",
+    "intent": "search",
+    "hook_mechanic": "viewer outcome demonstrated first",
+    "open_loop": {
+      "plant": "Music apps load ads tracking subscriptions before you hear a note?",
+      "payoff_scene": "point1"
+    },
+    "proof_moment": "point1",
+    "selected_cover": 0,
+    "archetype": "spotlight",
+    "cover_concepts": [
+      {
+        "layout": "bleed",
+        "text": "MUSIC WITHOUT THE NOISE",
+        "media": {
+          "kind": "tool_media",
+          "file": "01-player.jpg"
+        }
+      },
+      {
+        "layout": "window",
+        "text": "LYRICS THAT FOLLOW THE SONG",
+        "media": {
+          "kind": "tool_media",
+          "file": "02-lyrics.jpg"
+        }
+      },
+      {
+        "layout": "split",
+        "text": "NO ADS NO TRACKING",
+        "media": {
+          "kind": "tool_media",
+          "file": "03-explore.jpg"
+        }
+      }
+    ]
+  },
+  "review": {
+    "reviewed_at": "2026-12-01",
+    "expires_at": null,
+    "reviewer": "agent: plan written from the maker's README and repo page",
+    "notes": "Topic approved by owner (config/topic-approvals.json). Plan and copy await owner review at the cover gate."
+  },
+  "motion_standard": 2,
+  "qa_gates": true,
+  "renderer": "graphics",
+  "graphics": {
+    "dir": "briefs/graphics/tool-opentune-01",
+    "template": "musike",
+    "category": "general"
+  },
+  "inspiration": {
+    "platform": "tiktok",
+    "source": "@github.signals",
+    "post_id": "7713644206538984724",
+    "note": "Reference = lead only. Their delivery: clean player UI, synced lyrics highlight, background playback pill, theme cycling, together room code. Their footage and wording stay theirs. Full-video teardown: justshivv/Opentune repo + website."
+  }
+}
