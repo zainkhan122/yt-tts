@@ -1,0 +1,82 @@
+{
+  "tool": "musike",
+  "handle": "@hypeless",
+  "template": "musike",
+  "script_sha256": "sha256:cf9a6ffa0e27fea09bcd9d957cf0a936a56f54fc9ebdd871cce8a27ba626533e",
+  "scenes": [
+    {
+      "scene_id": "opening",
+      "phrase": 0,
+      "archetype": "player_hook",
+      "depicts": "OpenTune clean player no ads tracking subscriptions",
+      "headline": "OpenTune. No ads. No tracking.",
+      "sub": "Free open-source Android music player",
+      "payload": {},
+      "feature_id": null
+    },
+    {
+      "scene_id": "lyrics",
+      "phrase": 1,
+      "archetype": "av_toggle",
+      "depicts": "lyrics sync following every line song",
+      "headline": "Synced lyrics",
+      "sub": "Every line lights up as you listen",
+      "payload": {},
+      "feature_id": null
+    },
+    {
+      "scene_id": "background",
+      "phrase": 2,
+      "archetype": "library_file",
+      "depicts": "music keeps playing background now playing pill",
+      "headline": "Background playback",
+      "sub": "Music keeps playing while you use other apps",
+      "payload": {},
+      "feature_id": null
+    },
+    {
+      "scene_id": "customization",
+      "phrase": 3,
+      "archetype": "server_stream",
+      "depicts": "themes fonts artwork colours customize experience",
+      "headline": "Themes, fonts, artwork colours",
+      "sub": "Customize the experience to match the song",
+      "payload": {},
+      "feature_id": null
+    },
+    {
+      "scene_id": "spotify",
+      "phrase": 4,
+      "archetype": "platform_grid",
+      "depicts": "import Spotify playlists listen along friends room code",
+      "headline": "Import Spotify playlists",
+      "sub": "Listen together in a shared room",
+      "payload": {},
+      "feature_id": "f5"
+    },
+    {
+      "scene_id": "honesty",
+      "phrase": 5,
+      "archetype": "honesty_card",
+      "depicts": "no subscription heavy experience just music fewer distractions",
+      "headline": "No subscription. Just music.",
+      "sub": "Fewer distractions, no paywall",
+      "payload": {},
+      "feature_id": null
+    },
+    {
+      "scene_id": "endcard",
+      "phrase": 6,
+      "archetype": "endcard",
+      "depicts": "comment open follow hypeless just music fewer distractions",
+      "headline": "JUST MUSIC. FEWER DISTRACTIONS.",
+      "sub": "OpenTune — free, open-source, no ads",
+      "payload": {
+        "keyword": "hypeless",
+        "follow": "Follow",
+        "prompt": "Comment OPEN to get the repo"
+      },
+      "feature_id": null
+    }
+  ]
+}
