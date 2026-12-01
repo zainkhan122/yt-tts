@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "batch_id": "2026-11-06-opentune-01",
+  "created_at": "2026-12-01T20:22:05Z",
+  "briefs": {
+    "tool-opentune-01": {
+      "brief_sha256": "286ccb22af5f787f9215a66bab79f325d77a0f94341260b220460dad48d574c5",
+      "brief_identity_sha256": "0a085a4012a46ddcaf632995be1a544bd7603009a9960c2ae6f7b63041537168",
+      "stages": {
+        "script": {
+          "status": "complete",
+          "script_sha256": "8c5679f60719af652f6b5164e6c459ef794f6f53f6bdf3f125b06190309d0597",
+          "word_count": 71
+        },
+        "assets": {
+          "capture_id": "tool-opentune-01",
+          "manifest_sha256": "e4eb30f2858aae8e2aa716c154df7b9ef3515bb217213e8d1e5755c91c326878",
+          "files": [
+            {
+              "path": "01-player.jpg",
+              "sha256": "c5a115e7cc3b36f366e6b196fe5d5e515d8141e37b3449f8b95967533c7e3b72"
+            },
+            {
+              "path": "02-lyrics.jpg",
+              "sha256": "96dbc284187c86631290f7ff00ca27d0619b443708e8d8b869d34b5237f4a093"
+            },
+            {
+              "path": "03-explore.jpg",
+              "sha256": "c6a29216371567d6109e953c99eec03ff2186210e35f4b8e705ae72147d6f550"
+            }
+          ],
+          "cover_sha256": "8911d1023bfead99f4671779ffb1398c717d18a0d07de830b0e6ddc4f654baa6",
+          "status": "complete",
+          "evidence": [
+            "reels-studio/captures/tool-opentune-01/manifest.json"
+          ]
+        }
+      }
+    }
+  }
+}
