@@ -1,0 +1,21 @@
+{
+  "contract": "hypeless-narrated-outro-v1",
+  "video_id": "tool-opentune-01",
+  "video_sha256": "sha256:4fdd63b922e7606c33b2ae93df96d853ff744a88be368ac6494dcb2ab0777c5e",
+  "verdict": "PASS",
+  "review_kind": "finished-video audiovisual inspection",
+  "reviewer": "owner",
+  "reviewed_at": "2026-12-01T21:30:00.000000+00:00",
+  "keyword": "OPEN",
+  "outro_duration_seconds": 6.0,
+  "checks": {
+    "house_layout": true,
+    "logo": true,
+    "follow_and_comment": true,
+    "animated_cursor": true,
+    "voiced_cta": true,
+    "caption_sync": true,
+    "ending_not_truncated": true
+  },
+  "note": "Reviewer attests to layout, logo, CTA, cursor motion, narrated CTA, synced captions, and complete ending after watching and listening. Automated decode only verifies technical readability."
+}
