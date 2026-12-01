@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-26T21:55:45Z",
+  "updated_at": "2026-12-01T03:10:41Z",
   "videos": {
     "claude-motion-rebuild": {
       "snapshots": [],
@@ -2012,6 +2012,30 @@
       "title": null,
       "youtube_id": "Mt8Yn9ShBmM"
     },
+    "tool-ai-director-01": {
+      "snapshots": [
+        {
+          "age_hours": 27.92,
+          "analytics": {
+            "unavailable": "no rows returned (video may be younger than Analytics freshness)"
+          },
+          "comments": 0,
+          "engagement_rate": 0.0,
+          "likes": 0,
+          "published_at": "2026-11-29T23:15:17Z",
+          "taken_at": "2026-12-01T03:10:41Z",
+          "views": 17,
+          "window": "24h"
+        }
+      ],
+      "title": null,
+      "youtube_id": "OoJ1QfmVlLI"
+    },
+    "tool-flydrones-01": {
+      "snapshots": [],
+      "title": null,
+      "youtube_id": "0tw1N45kfl4"
+    },
     "tool-fx0-01": {
       "snapshots": [
         {
@@ -2139,6 +2163,11 @@
       ],
       "title": null,
       "youtube_id": "tCnRrRcfdPM"
+    },
+    "tool-mroffice-01": {
+      "snapshots": [],
+      "title": null,
+      "youtube_id": "UFOaoGjrzp4"
     },
     "tool-muse-01": {
       "snapshots": [
@@ -2318,6 +2347,11 @@
       ],
       "title": null,
       "youtube_id": "Rw3IUZoKJiI"
+    },
+    "tool-rgbmocap-01": {
+      "snapshots": [],
+      "title": null,
+      "youtube_id": "tfFPqiEYEUw"
     },
     "tool-scrawl-01": {
       "snapshots": [
