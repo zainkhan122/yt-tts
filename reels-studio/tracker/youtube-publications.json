@@ -105,9 +105,11 @@
     "tool-opentune-01": {
       "attempts": 0,
       "created_at": "2026-12-01T21:17:04Z",
+      "error_code": "VALIDATION",
+      "last_error": "house outro: final-video audit receipt missing or unreadable",
       "pins": "ac00244cf966f34a46054e38d9cf8d2867c02469312d77634f93fe4c7f266718",
       "publish_at": "2026-12-03T01:00:00Z",
-      "state": "pending",
+      "state": "needs_review",
       "video_id": "tool-opentune-01"
     },
     "tool-rgbmocap-01": {
