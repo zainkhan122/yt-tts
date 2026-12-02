@@ -6307,9 +6307,11 @@
     },
     "tool-opentune-01:instagram": {
       "attempts": 1,
+      "buffer_post_id": "6b0fc0de587c7033f5a12594",
       "category": "tool",
       "channel_id": "6ac8fe316a5c39ccb66231cb",
-      "due_at": "2026-12-02T23:19:00Z",
+      "due_at": "2026-12-02T23:19:00.000Z",
+      "external_url": null,
       "media_ref": {
         "asset_digest": "sha256:4fdd63b922e7606c33b2ae93df96d853ff744a88be368ac6494dcb2ab0777c5e",
         "asset_id": 819293065,
@@ -6324,10 +6326,11 @@
       "notify_subscribers": false,
       "payload_sha256": "e8c0114898430f40436d4d5dcd5b29b14b90bf93b4fa68d8f4431ad3a914f85f",
       "platform": "instagram",
-      "state": "submitting",
+      "sent_at": null,
+      "state": "scheduled",
       "text": "OpenTune Android Music Player is the free open source Android music player with no ads no tracking and no subscriptions.\n\n#OpenTune #AndroidMusic #OpenSource #MusicPlayer #SyncedLyrics",
       "title": "OpenTune: Music Without The Noise",
-      "updated_at": "2026-12-02T06:55:24Z",
+      "updated_at": "2026-12-02T06:55:26Z",
       "video_id": "tool-opentune-01"
     },
     "tool-pika-flex-01:facebook": {
