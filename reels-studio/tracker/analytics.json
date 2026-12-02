@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-01T03:10:41Z",
+  "updated_at": "2026-12-02T03:32:43Z",
   "videos": {
     "claude-motion-rebuild": {
       "snapshots": [],
@@ -21,6 +21,26 @@
           "taken_at": "2026-11-25T22:00:49Z",
           "views": 40,
           "window": "24h"
+        },
+        {
+          "age_hours": 174.41,
+          "analytics": {
+            "avg_view_duration_s": 11.0,
+            "avg_view_percentage": 33.22,
+            "engaged_views": 7,
+            "estimated_minutes_watched": 2.0,
+            "shares": 0,
+            "subscribers_gained": 0,
+            "thumbnail_impressions_ctr": "unavailable: requires separate Reporting API reach report or Studio export",
+            "views": 62
+          },
+          "comments": 0,
+          "engagement_rate": 0.0,
+          "likes": 0,
+          "published_at": "2026-11-24T21:08:24Z",
+          "taken_at": "2026-12-02T03:32:43Z",
+          "views": 63,
+          "window": "7d"
         }
       ],
       "title": null,
@@ -40,6 +60,26 @@
           "taken_at": "2026-11-25T22:00:49Z",
           "views": 40,
           "window": "24h"
+        },
+        {
+          "age_hours": 174.41,
+          "analytics": {
+            "avg_view_duration_s": 11.0,
+            "avg_view_percentage": 33.22,
+            "engaged_views": 7,
+            "estimated_minutes_watched": 2.0,
+            "shares": 0,
+            "subscribers_gained": 0,
+            "thumbnail_impressions_ctr": "unavailable: requires separate Reporting API reach report or Studio export",
+            "views": 62
+          },
+          "comments": 0,
+          "engagement_rate": 0.0,
+          "likes": 0,
+          "published_at": "2026-11-24T21:08:24Z",
+          "taken_at": "2026-12-02T03:32:43Z",
+          "views": 63,
+          "window": "7d"
         }
       ],
       "title": null,
@@ -59,6 +99,26 @@
           "taken_at": "2026-11-25T22:00:49Z",
           "views": 40,
           "window": "24h"
+        },
+        {
+          "age_hours": 174.41,
+          "analytics": {
+            "avg_view_duration_s": 11.0,
+            "avg_view_percentage": 33.22,
+            "engaged_views": 7,
+            "estimated_minutes_watched": 2.0,
+            "shares": 0,
+            "subscribers_gained": 0,
+            "thumbnail_impressions_ctr": "unavailable: requires separate Reporting API reach report or Studio export",
+            "views": 62
+          },
+          "comments": 0,
+          "engagement_rate": 0.0,
+          "likes": 0,
+          "published_at": "2026-11-24T21:08:24Z",
+          "taken_at": "2026-12-02T03:32:43Z",
+          "views": 63,
+          "window": "7d"
         }
       ],
       "title": null,
@@ -2032,7 +2092,21 @@
       "youtube_id": "OoJ1QfmVlLI"
     },
     "tool-flydrones-01": {
-      "snapshots": [],
+      "snapshots": [
+        {
+          "age_hours": 28.29,
+          "analytics": {
+            "unavailable": "no rows returned (video may be younger than Analytics freshness)"
+          },
+          "comments": 0,
+          "engagement_rate": 0.0,
+          "likes": 0,
+          "published_at": "2026-11-30T23:15:15Z",
+          "taken_at": "2026-12-02T03:32:43Z",
+          "views": 33,
+          "window": "24h"
+        }
+      ],
       "title": null,
       "youtube_id": "0tw1N45kfl4"
     },
