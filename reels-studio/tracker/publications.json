@@ -6279,9 +6279,11 @@
     },
     "tool-opentune-01:facebook": {
       "attempts": 1,
+      "buffer_post_id": "6b0fc0db43b88a018ed22c28",
       "category": "tool",
       "channel_id": "6ac8fe8d6a5c39ccb6623485",
-      "due_at": "2026-12-02T23:19:00Z",
+      "due_at": "2026-12-02T23:19:00.000Z",
+      "external_url": null,
       "media_ref": {
         "asset_digest": "sha256:4fdd63b922e7606c33b2ae93df96d853ff744a88be368ac6494dcb2ab0777c5e",
         "asset_id": 819293065,
@@ -6296,10 +6298,11 @@
       "notify_subscribers": false,
       "payload_sha256": "ecf8003213cbabc9f285cdffbeaf9d7e6d66163667e750c8269391a8921ff998",
       "platform": "facebook",
-      "state": "submitting",
+      "sent_at": null,
+      "state": "scheduled",
       "text": "OpenTune Android Music Player free open source Android music player with synced lyrics background playback and no ads or subscriptions.\n\nAI-generated narration.\n\n#OpenTune #AndroidMusic #OpenSource #MusicPlayer #SyncedLyrics",
       "title": "OpenTune: Music Without The Noise",
-      "updated_at": "2026-12-02T06:55:19Z",
+      "updated_at": "2026-12-02T06:55:23Z",
       "video_id": "tool-opentune-01"
     },
     "tool-pika-flex-01:facebook": {
