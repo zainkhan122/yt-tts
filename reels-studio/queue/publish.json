@@ -1204,40 +1204,6 @@
       "youtube_ai_generated": true
     },
     {
-      "added_at": "2026-11-30T12:41:15Z",
-      "approval": "approved",
-      "asset_digest": "sha256:e3c70653155fd46ba53a066db1b3235e86480fa36c1510dd125ae0f0864a6921",
-      "asset_id": 812639882,
-      "asset_size": 5590115,
-      "brief_sha256": "dec63732a197d944f47cf23526cd8cdad8f2d6179835f3158b9fd8dde893dad3",
-      "category": "tool",
-      "cover_reviewed_at": "2026-11-30T12:41:15Z",
-      "cover_sha256": "sha256:cea7600be0ac47dd876c17b5e4ba14f8d96bfd0453d6030cefd21acf579e515c",
-      "expires_at": "2026-12-07T00:15:00Z",
-      "kit_asset_id": 812640389,
-      "kit_digest": "sha256:cea7600be0ac47dd876c17b5e4ba14f8d96bfd0453d6030cefd21acf579e515c",
-      "media_path": "media/812639882/fastanything-demo.mp4",
-      "note": "fast-anything Short v2 - ready for Buffer + YouTube scheduling at NY 7:15 PM Nov 30",
-      "platforms": [
-        "youtube",
-        "instagram",
-        "facebook"
-      ],
-      "priority": 30,
-      "public_approved": true,
-      "release_tag": "renders-fastanything-20261130",
-      "review": {
-        "cover_sha256": "sha256:cea7600be0ac47dd876c17b5e4ba14f8d96bfd0453d6030cefd21acf579e515c",
-        "mp4_bytes": 5590115,
-        "mp4_sha256": "e3c70653155fd46ba53a066db1b3235e86480fa36c1510dd125ae0f0864a6921",
-        "run_id": null,
-        "source": "release-digest"
-      },
-      "reviewed_at": "2026-11-30T12:41:15Z",
-      "title": "Make Your Python App 116x Faster Without Rewriting Everything",
-      "video_id": "tool-fastanything-01"
-    },
-    {
       "added_at": "2026-11-06T00:00:00Z",
       "approval": "approved",
       "approved_cover_sha": "sha256:8911d1023bfead99f4671779ffb1398c717d18a0d07de830b0e6ddc4f654baa6",
