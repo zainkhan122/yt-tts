@@ -81,6 +81,9 @@ def main():
                 "youtube_ai_generated": bool(b.get("contains_synthetic_media", False))}
         if b.get("contains_synthetic_media"):
             item["facebook_disclosure"] = "AI-generated narration and example imagery."
+        # Pin the purpose-made cover for every platform so dedicated-cover review is reproducible.
+        cover_receipt = load_json(ROOT / "research" / "production" / "cover-receipts" / (args.video_id + ".json"))
+        item["cover_sha256"] = cover_receipt.get("cover_sha256")
         # Automatic review (STATE.md): the release asset digest pins the exact bytes at enqueue.
         item["review"] = ship.release_review(a.get("digest"), a.get("size"))
         read_kit(cfg, item)

@@ -107,6 +107,129 @@
   /* ---------- per-archetype builders and updaters ---------- */
   var ARCH = {};
 
+  /* LumReels story: make the product's actual premise visible — enter a prompt, pick a style,
+   * then watch a generated scene resolve. This is a clearly illustrative workflow visualization,
+   * not a claim that this exact demo UI is the product interface. */
+  ARCH.workflow_story = {
+    build: function (root, s) {
+      var r = { root: hEl("div", "wf-board", root) };
+      r.chrome = hEl("div", "wf-chrome", r.root);
+      hEl("span", "wf-dot", r.chrome); hEl("span", "wf-dot", r.chrome); hEl("span", "wf-dot", r.chrome);
+      hEl("div", "wf-brand", r.chrome, "LUMREELS  /  NEW VIDEO");
+      r.prompt = hEl("div", "wf-prompt", r.root);
+      hEl("div", "wf-label", r.prompt, "YOUR IDEA");
+      r.promptText = hEl("div", "wf-prompt-text", r.prompt, "A paper city blooms at sunrise");
+      r.cursor = hEl("span", "wf-cursor", r.promptText, "▍");
+      r.row = hEl("div", "wf-row", r.root);
+      r.stylePanel = hEl("div", "wf-style-panel", r.row);
+      hEl("div", "wf-label", r.stylePanel, "CHOOSE A STYLE");
+      r.styles = [];
+      [["PAPER CUT","paper"],["CINEMATIC","cinema"],["NEON","neon"]].forEach(function (v, i) {
+        var tile = hEl("div", "wf-style wf-style-" + v[1], r.stylePanel);
+        var art = hEl("div", "wf-art", tile);
+        hEl("span", "wf-art-sun", art); hEl("span", "wf-art-hill", art); hEl("span", "wf-art-city", art);
+        hEl("div", "wf-style-name", tile, v[0]);
+        r.styles.push(tile);
+      });
+      r.arrow = hEl("div", "wf-arrow", r.row, "→");
+      r.output = hEl("div", "wf-output", r.row);
+      hEl("div", "wf-label", r.output, "GENERATED SCENE");
+      r.sceneArt = hEl("div", "wf-scene-art", r.output);
+      r.sun = hEl("span", "wf-scene-sun", r.sceneArt); r.hill = hEl("span", "wf-scene-hill", r.sceneArt);
+      r.city = hEl("span", "wf-scene-city", r.sceneArt);
+      r.play = hEl("div", "wf-play", r.sceneArt, "▶");
+      r.timeline = hEl("div", "wf-timeline", r.output);
+      hEl("span", "wf-time", r.timeline, "00:00");
+      r.track = hEl("span", "wf-track", r.timeline);
+      r.progress = hEl("span", "wf-progress", r.track);
+      hEl("span", "wf-time", r.timeline, "00:08");
+      r.status = hEl("div", "wf-status", r.root, "PROMPT  →  STYLE  →  SCENE");
+      r.tech = hEl("div", "wf-tech", r.root);
+      hEl("div", "wf-label", r.tech, "SCENE CODE → LIVE OUTPUT");
+      r.codePane = hEl("div", "wf-code-pane", r.tech);
+      hEl("div", "wf-code-line", r.codePane, "<svg viewBox=\"0 0 360 180\">" );
+      hEl("div", "wf-code-line", r.codePane, "  <path d=\"M20 140 Q180 10 340 140\" />");
+      hEl("div", "wf-code-line", r.codePane, "  animate(scene, beatTime)");
+      r.techOut = hEl("div", "wf-tech-out", r.tech);
+      r.techSun = hEl("span", "wf-tech-sun", r.techOut);
+      r.techWave = hEl("span", "wf-tech-wave", r.techOut);
+      r.techCaption = hEl("div", "wf-tech-caption", r.tech, "SVG PATHS  ·  CANVAS LAYERS  ·  WEBGL DEPTH");
+      r.quality = hEl("div", "wf-quality", r.root);
+      hEl("div", "wf-label", r.quality, "16-FRAME PREVIEW  /  CHECK  /  REFINE");
+      r.frames = hEl("div", "wf-frames", r.quality);
+      for (var fi=0; fi<16; fi++) { var fr=hEl("div", "wf-frame", r.frames); hEl("span","wf-frame-sun",fr); hEl("span","wf-frame-hill",fr); }
+      r.qualityMeta = hEl("div", "wf-quality-meta", r.quality);
+      hEl("div", "wf-font-sample", r.qualityMeta, "Aa");
+      hEl("div", "wf-check-list", r.qualityMeta, "✓  FONT CHECKED     ✓  SCENE REVIEWED     ↻  REFINE");
+      r.mix = hEl("div", "wf-mix", r.root);
+      hEl("div", "wf-label", r.mix, "RENDER TIMELINE  /  AUDIO MIX");
+      r.mixRows = [];
+      [["VIDEO", "video"],["MUSIC", "music"],["SFX", "sfx"],["VOICE", "voice"]].forEach(function(x){
+        var row=hEl("div","wf-mix-row",r.mix);hEl("span","wf-mix-name",row,x[0]);var lane=hEl("div","wf-mix-lane",row);var clip=hEl("span","wf-mix-clip wf-mix-"+x[1],lane);r.mixRows.push(clip);
+      });
+      r.mixPlayhead = hEl("div", "wf-mix-playhead", r.mix, "");
+      r.wait = hEl("div", "wf-wait", r.root);
+      hEl("div", "wf-wait-icon", r.wait, "Ⅱ");
+      hEl("div", "wf-wait-title", r.wait, "AGENT MODE");
+      hEl("div", "wf-wait-copy", r.wait, "Waiting for a scene submission");
+      r.waitNode = hEl("div", "wf-wait-node", r.wait, "OUTSIDE WRITER → SUBMIT SCENE");
+      return r;
+    },
+    update: function (r, s, u, d) {
+      var mode = (s.payload && s.payload.mode) || "sequence";
+      var p = ramp(u, 0.2, Math.min(d - 0.2, 1.15));
+      var baseMode = ["sequence","select","generate"].indexOf(mode) >= 0;
+      /* The written prompt is shown only once in the opening beat. Later beats advance to
+       * style selection and scene generation without re-printing the same prompt copy. */
+      r.prompt.style.display = mode === "sequence" ? "block" : "none";
+      r.row.style.display = baseMode ? "grid" : "none";
+      r.status.style.display = baseMode ? "block" : "none";
+      r.tech.style.display = mode === "tech" ? "grid" : "none";
+      r.quality.style.display = mode === "quality" ? "block" : "none";
+      r.mix.style.display = mode === "mix" ? "block" : "none";
+      r.wait.style.display = mode === "wait" ? "flex" : "none";
+      r.root.style.opacity = fmt(ramp(u, 0.05, 0.28));
+      r.prompt.style.transform = "translateY(" + fmt((1 - easeOutCubic(ramp(u,0.12,0.42))) * 25) + "px)";
+      r.promptText.style.opacity = fmt(ramp(u,0.2,0.55));
+      var fullPrompt = "A paper city blooms at sunrise";
+      var typed = Math.floor(fullPrompt.length * ramp(u,0.34,1.55));
+      if (r.promptText.firstChild && r.promptText.firstChild.nodeType === 3) r.promptText.firstChild.textContent = fullPrompt.slice(0, typed);
+      r.styles.forEach(function (tile, i) {
+        var chosen = mode === "sequence" ? (u > 1.7 && i === 0) : mode === "select" ? (u > 0.75 && i === 0) : i === 0;
+        tile.classList.toggle("wf-selected", chosen);
+        tile.style.opacity = fmt(ramp(u,0.04 + i*0.04,0.16 + i*0.04));
+        tile.style.transform = "translateY(" + fmt((1-easeOutBack(ramp(u,0.04+i*0.04,0.2+i*0.04)))*18) + "px) scale(" + (chosen ? "1.04" : "1") + ")";
+      });
+      /* Resolve the key workflow visuals early in each narrated beat. Sparse panel frames were
+       * caused by long reveal delays: a sampled frame near the start showed an empty interface. */
+      var gen = mode === "generate" ? ramp(u,0.05,0.45) : mode === "sequence" ? ramp(u,0.7,1.1) : ramp(u,0.35,0.75);
+      r.output.style.opacity = fmt(gen);
+      r.output.style.transform = "translateY(" + fmt((1-easeOutCubic(gen))*28) + "px)";
+      /* One-way timeline progress keyed to the spoken beat; never wrap/restart inside a scene. */
+      r.progress.style.width = fmt(18 + 82 * gen,1) + "%";
+      r.sceneArt.style.backgroundPosition = fmt(42 + 38 * easeOutCubic(gen),1) + "% 50%";
+      r.sun.style.transform = "translateY(" + fmt((1-easeOutCubic(gen))*20) + "px) scale(" + fmt(0.88+0.12*gen,2) + ")";
+      r.hill.style.transform = "translateX(" + fmt(Math.sin(u*0.8)*5,1) + "px)";
+      r.city.style.transform = "translateX(" + fmt(Math.sin(u*1.15)*3,1) + "px)";
+      r.status.textContent = gen < 0.7 ? "PROMPT  →  STYLE  →  BUILDING SCENE" : "PROMPT  →  STYLE  →  SCENE READY";
+      r.cursor.style.opacity = (Math.floor(u*2)%2) ? "0" : "1";
+      r.techSun.style.transform = "translateY(" + fmt(Math.sin(u*1.8)*9,1) + "px)";
+      r.techWave.style.transform = "translateX(" + fmt((u*32)%45,1) + "px)";
+      r.frames.querySelectorAll(".wf-frame").forEach(function(fr,idx){ fr.style.opacity = fmt(ramp(u,0.02+idx*0.015,0.14+idx*0.015)); fr.style.transform="translateY("+fmt((1-easeOutBack(ramp(u,0.02+idx*0.015,0.18+idx*0.015)))*12)+"px)"; });
+      r.qualityMeta.style.opacity = fmt(ramp(u,0.65,1.1));
+      r.mixRows.forEach(function(clip,idx){clip.style.width=fmt(68+8*Math.sin(u*1.2+idx),1)+"%";clip.style.opacity=fmt(ramp(u,0.2+idx*0.14,0.65+idx*0.14));});
+      r.mixPlayhead.style.left=(8+((u*11)%84))+"%";
+      r.waitNode.style.opacity=fmt(0.55+0.45*ramp(u,0,d*0.8));
+    }
+  };
+  ARCH.prompt_story = ARCH.workflow_story;
+  ARCH.style_story = ARCH.workflow_story;
+  ARCH.render_story = ARCH.workflow_story;
+  ARCH.tech_story = ARCH.workflow_story;
+  ARCH.quality_story = ARCH.workflow_story;
+  ARCH.mix_story = ARCH.workflow_story;
+  ARCH.wait_story = ARCH.workflow_story;
+
   /* concept_card: the statement, set in the house voice. The emphasis word is an italic serif.
    * The statement IS the headline band (buildHead), exactly like the reference reels: a line of
    * sentence-case type with one italic accent word, and the picture underneath it. */
@@ -489,7 +612,7 @@
       var arrive = easeOutCubic(ramp(u, pr - 0.6, pr));
       var leave = ramp(u, pr + 0.55, pr + 0.85);
       r.cur.style.opacity = fmt(ramp(u, pr - 0.62, pr - 0.42) * (1 - leave));
-      r.cur.style.transform = "translate(" + fmt((1 - arrive) * 210, 1) + "px," + fmt((1 - arrive) * 250, 1) + "px) scale(1)";
+      r.cur.style.transform = "translate(" + fmt((1 - arrive) * 210, 1) + "px," + fmt((1 - arrive) * 150, 1) + "px) scale(1)";
 
       var down = ramp(u, pr - 0.12, pr - 0.02) * (1 - ramp(u, pr + 0.02, pr + 0.2));
       var back = easeOutBack(ramp(u, pr + 0.04, pr + 0.26));
@@ -540,11 +663,20 @@
       wrap.style.display = "none";
       var head = hEl("div", "headline house-display", wrap);
       var visual = hEl("div", "visual arch-" + s.archetype, wrap);
+      var evidenceShot = null;
+      if (s.evidence_data) {
+        evidenceShot = hEl("div", "evidence-shot", visual);
+        var evidenceImg = document.createElement("img");
+        evidenceImg.src = s.evidence_data;
+        evidenceImg.alt = s.evidence_label || "Captured LumReels source image";
+        evidenceShot.appendChild(evidenceImg);
+      }
       var fn = ARCH[s.archetype];
       s._wrap = wrap; s._head = head; s._visual = visual;
       /* An archetype may own the headline band (the statement lives there) AND the stage. Both
        * halves are built and their refs merged, so one update() drives the whole scene. */
       var refs = {};
+      if (evidenceShot) refs.evidenceShot = evidenceShot;
       if (fn && fn.buildHead) {
         var hr = fn.buildHead(head, s);
         for (var hk in hr) refs[hk] = hr[hk];
@@ -605,6 +737,11 @@
     s._head.style.transform = "translateY(" + fmt((1 - easeOutCubic(ramp(u, 0, 0.3))) * 30) + "px)";
     s._visual.style.opacity = fmt(fade);
     s._visual.style.transform = "scale(" + fmt(0.96 + 0.04 * easeOutCubic(ramp(u, 0, 0.3)) + 0.03 * (u / d), 4) + ")";
+    if (s._refs.evidenceShot) {
+      var ep = ramp(u, 0.12, 0.42);
+      s._refs.evidenceShot.style.opacity = fmt(ep);
+      s._refs.evidenceShot.style.transform = "translateY(" + fmt((1 - easeOutCubic(ep)) * 34) + "px) scale(" + fmt(0.94 + 0.08 * easeOutCubic(ep) + 0.018 * (u / d), 3) + ")";
+    }
     if (ARCH[s.archetype]) ARCH[s.archetype].update(s._refs, s, u, d);
     drawCaption(s, t);
 

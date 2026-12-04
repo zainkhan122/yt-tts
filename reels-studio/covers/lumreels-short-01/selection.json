@@ -1,0 +1,69 @@
+{
+  "brief": "lumreels-short-01",
+  "selected": 1,
+  "text": "100 PLUS STYLE RECIPES",
+  "layout": "window",
+  "source": "captures/lumreels-short-01/lumreels-style-frame.jpg",
+  "file": "cover-selected.jpg",
+  "sha256": "f7eaa8a2e598bee22538f13e60502c945338a11fd90f073588f91385802da924",
+  "archetype": "workflow",
+  "concepts": [
+    {
+      "concept": 0,
+      "text": "TEXT BECOMES A SCENE",
+      "layout": "bleed",
+      "luma_std": 67.8,
+      "source": "captures/lumreels-short-01/lumreels-prompt-frame.jpg",
+      "file": "cover-1.jpg",
+      "sha256": "9409fa1d3fba8fb5ce9b08fb8a5aa7e785e313c3e657f958b34361b057758855",
+      "words": 4,
+      "contrast_white": 19.87,
+      "contrast_accent": 10.67,
+      "text_box": [
+        54,
+        924,
+        1026,
+        1608
+      ]
+    },
+    {
+      "concept": 1,
+      "text": "100 PLUS STYLE RECIPES",
+      "layout": "window",
+      "luma_std": 67.8,
+      "source": "captures/lumreels-short-01/lumreels-style-frame.jpg",
+      "file": "cover-2.jpg",
+      "sha256": "f7eaa8a2e598bee22538f13e60502c945338a11fd90f073588f91385802da924",
+      "words": 4,
+      "contrast_white": 19.65,
+      "contrast_accent": 10.56,
+      "text_box": [
+        54,
+        445,
+        1026,
+        1129
+      ]
+    },
+    {
+      "concept": 2,
+      "text": "CODE YOUR VIDEO SCENES",
+      "layout": "split",
+      "luma_std": 74.0,
+      "source": "captures/lumreels-short-01/lumreels-generated-frame.jpg",
+      "file": "cover-3.jpg",
+      "sha256": "6df8c5a1bc0b5d76cc7f85dbfa59cbc3229fa5187fcbd931a3439e84a1dcd3ab",
+      "words": 4,
+      "contrast_white": 19.65,
+      "contrast_accent": 10.56,
+      "text_box": [
+        54,
+        846,
+        1026,
+        1530
+      ]
+    }
+  ],
+  "purpose_made_art": "cover-selected.jpg",
+  "art_sha256": "sha256:f7eaa8a2e598bee22538f13e60502c945338a11fd90f073588f91385802da924",
+  "art_origin": "purpose-made-for-this-video"
+}

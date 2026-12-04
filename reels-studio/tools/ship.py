@@ -121,10 +121,18 @@ def panel_sha(video_id: str, root: Path) -> str | None:
 def latest_receipt_pin(video_id: str, root: Path):
     """(receipt name, brief_identity_sha256) from the latest receipt that pins this brief."""
     pinned = None
-    for rp in sorted((root / "research" / "production" / "receipts").glob("*.json")):
+    receipts = (root / "research" / "production" / "receipts").glob("*.json")
+    # Order by the receipt's recorded build time, not its batch label; labels can be stale/future.
+    def receipt_order(path):
+        try:
+            created = str(_load(path).get("created_at") or "")
+        except Exception:
+            created = ""
+        return (created, path.stat().st_mtime_ns)
+    for rp in sorted(receipts, key=receipt_order):
         entry = (_load(rp).get("briefs") or {}).get(video_id)
         if entry:
-            pinned = (rp.name, entry.get("brief_identity_sha256"))  # latest by name governs
+            pinned = (rp.name, entry.get("brief_identity_sha256"))  # latest written receipt governs
     return pinned
 
 

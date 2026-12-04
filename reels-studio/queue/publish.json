@@ -1219,6 +1219,7 @@
       "kit_asset_id": 819417755,
       "kit_digest": "sha256:75149cff3b40d14dd7a1c794400f1e0ed28a7e5b0eb9f161b09e5eb637e051fb",
       "media_path": "media/819293065/tool-opentune-01.mp4",
+      "package_pairing_grandfathered": true,
       "platforms": [
         "youtube",
         "instagram",
@@ -1236,8 +1237,40 @@
       "reviewed_at": "2026-11-06T00:00:00Z",
       "title": "OpenTune: Music Without The Noise",
       "video_id": "tool-opentune-01",
-      "youtube_ai_generated": false,
-      "package_pairing_grandfathered": true
+      "youtube_ai_generated": false
+    },
+    {
+      "added_at": "2026-12-04T12:15:51Z",
+      "approval": "approved",
+      "approved_cover_sha": "sha256:f7eaa8a2e598bee22538f13e60502c945338a11fd90f073588f91385802da924",
+      "approved_panel_sha": "05c50523e91fe02e1f0fe64a4d37ad75b22d2a76f9ed1dba07fd4d4b817e6a46",
+      "asset_digest": "sha256:e5264c65cffeda5172398a7b7f8b2602ed173c06893d1d6cfca4a96ecd63c570",
+      "asset_id": 832003129,
+      "asset_size": 66013656,
+      "brief_sha256": "926b8aaba1f80bac84c39417576e356bcaf75a2e2f17c149f84f8f39f5798774",
+      "category": "repo",
+      "cover_sha256": "sha256:f7eaa8a2e598bee22538f13e60502c945338a11fd90f073588f91385802da924",
+      "expires_at": "2026-12-17T23:59:00Z",
+      "kit_asset_id": 832003331,
+      "kit_digest": "sha256:c95b50ebd3569cf9cccf51ce070962120e87f0d55cdfbd2c73c86019d71c19cd",
+      "media_path": "media/832003129/lumreels-short-01.mp4",
+      "platforms": [
+        "facebook",
+        "instagram"
+      ],
+      "priority": 100,
+      "release_tag": "renders-2026-11-06-lumreels-short-01-r2",
+      "review": {
+        "cover_sha256": null,
+        "mp4_bytes": 66013656,
+        "mp4_sha256": "e5264c65cffeda5172398a7b7f8b2602ed173c06893d1d6cfca4a96ecd63c570",
+        "run_id": null,
+        "source": "release-digest"
+      },
+      "reviewed_at": "2026-12-04T12:19:46Z",
+      "title": "LumReels AI video styles: Styles are written guidance",
+      "video_id": "lumreels-short-01",
+      "youtube_ai_generated": false
     }
   ],
   "schema_version": 1

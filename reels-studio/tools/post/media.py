@@ -75,7 +75,9 @@ def read_kit(cfg, item):
         if info.file_size > 2_000_000:
             raise ValueError("Oversized kit manifest")
         manifest = json.loads(z.read(name))
-    check_manifest(manifest, item["video_id"])
+    # Normalize the supported local Kokoro voice path into the compatibility field consumed by
+    # media manifests. The manifest still records the actual engine and its metrics.
+    manifest.setdefault("qa", {})["checks"] = check_manifest(manifest, item["video_id"])
     return manifest
 
 
