@@ -1797,8 +1797,10 @@
       "asset_digest": "sha256:65259569d460fd6f2fbc9a9eec98e93252b097bd98128e06bd2e480b6f6cd638",
       "attempts": 0,
       "category": "repo",
+      "confirmed_bytes": 0,
       "final_chunk_submitted": false,
-      "state": "session_start_uncertain",
+      "session_ciphertext": "Ry88hDgt5+pWWmh6ZmAa/v9Pw0OQ22+k9Bqt9+H5pC42N3fQYTkoHdUgmgOIXlUro6ekMROd14E0ngENpbxAIyVvSqtaIMzhVLWo945gzsBpCIlZWWR32i4JdRgwvdIw113fPiPTUdSW9Axf990/pzApcSxKT1QaNksB+uPbNz+jwXtwar6t1cdsS7MNxzgYl47flq2xDpehWiIkp8Vtn+QpN2ZttxRx1dUyHPAbTIdsPO9Ec5+b4DKHGMHhib6FF23ov026E9r0oxs68GZ/kRDD9JEC98g26OM3jpfU9iUOtsy5nYnSYa7lBNNz+KuLJblWKSRkmVOJWLdXib8IOIYFaQ0fPHdEHpzVPir6Kz6uRpaIg7s9zyJMnog2WbbLVKrCb5a7CC7offfpBcurv8wBN9PjtbR1cvT08PuhuCZj+4X9TBKvdXPaRqeA6a7v67Jot/AO+YwdyBc+P4XWVl7/z4KprVTo17N6/lFzjoOFdjrRMvi2QXn/4Xfhz6WksahEHoHZ8y4KSbX5JKXrjuaNpe3jiBxgxmB6E0LArr9zv4llZa4hSk1QHshh83s4k9ufZu0ZuA==",
+      "state": "uploading",
       "tracking_tag": "hypeless-ref-1f7535ac323c11372d2d",
       "updated_at": "2026-12-04T18:59:00Z",
       "video_id": "cicada"
