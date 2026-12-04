@@ -1789,10 +1789,16 @@
   },
   "quota": {
     "day_pacific": "2026-12-04",
-    "general_units": 558,
+    "general_units": 559,
     "upload_starts": 1
   },
   "records": {
+    "cicada": {
+      "attempts": 0,
+      "category": "repo",
+      "state": "queued",
+      "video_id": "cicada"
+    },
     "claude-motion-rebuild": {
       "asset_digest": "sha256:47e7d498f683ec38616a804b013fbe6fff7711b30b07dd5132558d3884bd7b4a",
       "attempts": 0,
