@@ -83,7 +83,9 @@ def check_manifest(manifest, video_id):
     voice = stages.get("voice") if isinstance(stages, dict) else next((s for s in stages if s.get("stage") == "voice" or s.get("name") == "voice"), None)
     audio = stages.get("audio", {}) if isinstance(stages, dict) else {}
     engine = str((voice or {}).get("engine", "")).lower()
-    is_option3 = all(v in engine for v in ("chatterbox", "exag0.7", "cfg0.4", "michael-ref.wav", "flow"))
+    voice_record = json.dumps(voice or {}).lower()
+    # Some audited cloud kits store the Option 3 parameters in `profile`, not `engine`.
+    is_option3 = all(v in voice_record for v in ("chatterbox", "exag0.7", "cfg0.4", "michael-ref.wav", "flow"))
     vq = manifest.get("voice_quality") or {}
     is_local_kokoro = (
         "kokoro" in engine and "local" in engine and
