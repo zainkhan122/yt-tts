@@ -1249,6 +1249,7 @@
       "asset_size": 66013656,
       "brief_sha256": "926b8aaba1f80bac84c39417576e356bcaf75a2e2f17c149f84f8f39f5798774",
       "category": "repo",
+      "cover_reviewed_at": "2026-12-04T12:31:04Z",
       "cover_sha256": "sha256:f7eaa8a2e598bee22538f13e60502c945338a11fd90f073588f91385802da924",
       "expires_at": "2026-12-17T23:59:00Z",
       "kit_asset_id": 832003331,
@@ -1256,7 +1257,8 @@
       "media_path": "media/832003129/lumreels-short-01.mp4",
       "platforms": [
         "facebook",
-        "instagram"
+        "instagram",
+        "youtube"
       ],
       "priority": 100,
       "release_tag": "renders-2026-11-06-lumreels-short-01-r2",
@@ -1267,7 +1269,7 @@
         "run_id": null,
         "source": "release-digest"
       },
-      "reviewed_at": "2026-12-04T12:19:46Z",
+      "reviewed_at": "2026-12-04T12:31:18Z",
       "title": "LumReels AI video styles: Styles are written guidance",
       "video_id": "lumreels-short-01",
       "youtube_ai_generated": false
