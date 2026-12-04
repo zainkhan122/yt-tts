@@ -38,11 +38,28 @@ PANEL_SHA = re.compile(r"^Video sha256:\s*([0-9a-f]{64})\b", re.MULTILINE)
 
 
 def sha256_file(path: Path) -> str:
+    """Digest of the file's raw bytes (binary assets: MP4, cover images)."""
     h = hashlib.sha256()
     with path.open("rb") as fh:
         for chunk in iter(lambda: fh.read(1 << 20), b""):
             h.update(chunk)
     return h.hexdigest()
+
+
+def sha256_text_file(path: Path) -> str:
+    """Digest of a text file's git-canonical bytes (CRLF and LF hash the same).
+
+    The repository stores LF. A Windows checkout with `core.autocrlf=true`
+    rewrites text files to CRLF, which made every pinned panel/brief digest
+    disagree with the committed blob - 29 approved items reported "panel file
+    changed after approval" and each new approval had to be re-pinned after a
+    hold/approve dance. Hashing the canonical LF form makes a pin mean the
+    same thing on every machine.
+    """
+    raw = Path(path).read_bytes()
+    if b"\r\n" in raw:
+        raw = raw.replace(b"\r\n", b"\n")
+    return hashlib.sha256(raw).hexdigest()
 
 
 def _load(path: Path):
@@ -115,20 +132,32 @@ def live_asset_digest(tag: str, name: str) -> str | None:
 
 def panel_sha(video_id: str, root: Path) -> str | None:
     f = panel_file(video_id, root)
-    return sha256_file(f) if f else None
+    return sha256_text_file(f) if f else None
 
 
 def latest_receipt_pin(video_id: str, root: Path):
-    """(receipt name, brief_identity_sha256) from the latest receipt that pins this brief."""
+    """(receipt name, brief_identity_sha256) from the latest receipt that pins this brief.
+
+    Ordering is deterministic and content-derived: the receipt's own recorded
+    build time, then the ISO date in the file name when the receipt does not
+    record one, then the file name. File mtime is never used - a workspace
+    restore or a checkout rewrites mtimes without changing content, which made
+    an *older* receipt govern the pin.
+    """
     pinned = None
     receipts = (root / "research" / "production" / "receipts").glob("*.json")
-    # Order by the receipt's recorded build time, not its batch label; labels can be stale/future.
+
     def receipt_order(path):
         try:
             created = str(_load(path).get("created_at") or "")
         except Exception:
             created = ""
-        return (created, path.stat().st_mtime_ns)
+        date_from_name = ""
+        match = re.match(r"(\d{4}-\d{2}-\d{2})", path.name)
+        if match:
+            date_from_name = match.group(1)
+        return (created, date_from_name, path.name)
+
     for rp in sorted(receipts, key=receipt_order):
         entry = (_load(rp).get("briefs") or {}).get(video_id)
         if entry:

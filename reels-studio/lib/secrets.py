@@ -53,12 +53,47 @@ def gh_token():
 
 
 def buffer_token():
-    token = os.environ.get("BUFFER_API_KEY", "").strip()
-    if token:
-        return token
+    """The Buffer API key.
+
+    Two environment names are accepted because both are in use in this
+    workspace: `BUFFER_API_KEY` (the documented name, and the repo secret in
+    Actions) and `BUFFER_API_KEY_HL` (the local operator's key). Accepting only
+    the documented name made a healthy local setup look like a 401 mid-publish,
+    which cost a failed create and a re-plan.
+    """
+    for name in ("BUFFER_API_KEY", "BUFFER_API_KEY_HL"):
+        token = os.environ.get(name, "").strip()
+        if token:
+            return token
     if BUFFER_PATH.exists():
         return BUFFER_PATH.read_text().strip() or None
     return None
+
+
+def missing(names):
+    """Which of the named credentials are unavailable, by NAME only.
+
+    Values are never returned or printed. Used by the publish preflight so a
+    missing key is reported before a platform is touched, not after.
+    """
+    providers = {
+        "GH_TOKEN": gh_token,
+        "BUFFER_API_KEY": buffer_token,
+        "YOUTUBE_OAUTH_JSON": youtube_credentials,
+        "YOUTUBE_STATE_KEY": youtube_state_key,
+    }
+    out = []
+    for name in names:
+        getter = providers.get(name)
+        if getter is None:
+            out.append(name)
+            continue
+        try:
+            if not getter():
+                out.append(name)
+        except Exception:
+            out.append(name)
+    return out
 
 
 def openrouter_token():

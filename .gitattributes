@@ -6,3 +6,38 @@ reels-studio/briefs/*.json text eol=lf
 reels-studio/briefs/graphics/*/*.json text eol=lf
 reels-studio/research/production/receipts/*.json text eol=lf
 reels-studio/videos/*/plan.json text eol=lf
+
+# The viewer panels are pinned the same way (tools/ship.py records approved_panel_sha),
+# and they were NOT covered by the rules above: on a Windows checkout every panel was
+# rewritten to CRLF, so 29 approved items reported "panel file changed after approval"
+# and each new approval needed a hold/approve re-pin dance after the bytes were
+# normalised. The publishing gates now hash text by its canonical LF form, so the
+# pin means the same thing on every machine - and the checkout matches it too.
+reels-studio/research/production/viewer-panel-*.md text eol=lf
+reels-studio/research/production/cover-receipts/*.json text eol=lf
+reels-studio/research/production/outro-receipts/*.json text eol=lf
+reels-studio/queue/*.json text eol=lf
+reels-studio/STATUS.md text eol=lf
+
+# Everything else that is text is stored with LF as well, so a checkout never
+# disagrees with the committed bytes.
+* text=auto eol=lf
+
+*.jpg binary
+*.jpeg binary
+*.png binary
+*.gif binary
+*.webp binary
+*.mp4 binary
+*.mov binary
+*.webm binary
+*.mp3 binary
+*.wav binary
+*.m4a binary
+*.zip binary
+*.gz binary
+*.pdf binary
+*.ttf binary
+*.otf binary
+*.woff binary
+*.woff2 binary

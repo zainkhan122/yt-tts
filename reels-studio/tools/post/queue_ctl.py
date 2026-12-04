@@ -45,12 +45,20 @@ def main():
     p.add_argument("--tag", required=True)
     p.add_argument("--category", required=True, choices=["news", "tool", "repo"])
     p.add_argument("--priority", type=int, default=100)
+    p.add_argument("--platforms", nargs="+", choices=["youtube", "instagram", "facebook"],
+                   help="publish plan for this Short (default: the enabled Buffer channels). "
+                        "Pass 'youtube' alone when Facebook/Instagram are scheduled separately, "
+                        "so the Buffer publisher can never duplicate those posts.")
     p = sub.add_parser("approve")
     p.add_argument("video_ids", nargs="+", type=valid_id)
     p.add_argument("--reviewed-until", required=True, help="UTC/offset ISO timestamp, after rechecking facts/copy")
     p.add_argument("--platforms", nargs="+", choices=["youtube", "instagram", "facebook"])
     p = sub.add_parser("hold")
     p.add_argument("video_ids", nargs="+", type=valid_id)
+    p = sub.add_parser("set-platforms")
+    p.add_argument("video_ids", nargs="+", type=valid_id)
+    p.add_argument("--platforms", nargs="+", required=True, choices=["youtube", "instagram", "facebook"])
+    p.add_argument("--confirm", required=True, choices=["OWNER_APPROVED_PUBLISH_PLAN_CHANGE"])
     p = sub.add_parser("enable")
     p.add_argument("--confirm", required=True, choices=["OWNER_APPROVED_LIVE_POSTING"])
     sub.add_parser("disable")
@@ -73,7 +81,7 @@ def main():
         assets = {a["name"]: a for a in r.json()["assets"]}
         a, kit = assets[args.video_id + ".mp4"], assets[args.video_id + "-kit.zip"]
         item = {"video_id": args.video_id, "category": args.category, "priority": args.priority, "approval": "held",
-                "platforms": [p for p, c in cfg["buffer"]["channels"].items() if c["enabled"]],
+                "platforms": args.platforms or [p for p, c in cfg["buffer"]["channels"].items() if c["enabled"]],
                 "release_tag": args.tag, "asset_id": a["id"], "asset_size": a["size"], "asset_digest": a.get("digest"),
                 "kit_asset_id": kit["id"], "kit_digest": kit.get("digest"),
                 "media_path": f"media/{a['id']}/{args.video_id}.mp4", "title": b["seo"]["youtube"]["title"],
@@ -116,6 +124,23 @@ def main():
                 raise SystemExit("Ship guard refused approval:\n" + "\n".join(
                     f"  {v}:\n    - " + "\n    - ".join(e) for v, e in drift.items()))
             missing = [v for v in args.video_ids if not panel_passed(v)]
+            # The publish plan is decided at enqueue time. Changing it at approval time
+            # used to happen silently (approve --platforms youtube) and could either
+            # duplicate an already-scheduled Facebook/Instagram post or drop a platform
+            # nobody scheduled. A change must now be declared.
+            if args.platforms:
+                changed = []
+                for i in data["items"]:
+                    if i["video_id"] not in args.video_ids:
+                        continue
+                    if sorted(i.get("platforms") or []) != sorted(args.platforms):
+                        changed.append(f"{i['video_id']}: {i.get('platforms')} -> {args.platforms}")
+                if changed:
+                    raise SystemExit(
+                        "Approval would change the publish plan of an already-queued item:\n  "
+                        + "\n  ".join(changed)
+                        + "\nThe plan is chosen at enqueue time (enqueue --platforms ...). "
+                          "To change it, run: queue_ctl set-platforms <id> --platforms ... --confirm OWNER_APPROVED_PUBLISH_PLAN_CHANGE")
             # Lesson 21 (1 Nov): a YouTube Short's cover is reviewed before queueing, not after the send.
             platforms_now = args.platforms or [pl for i in data["items"] if i["video_id"] in args.video_ids for pl in i.get("platforms", [])]
             no_cover = [i["video_id"] for i in data["items"] if i["video_id"] in args.video_ids
@@ -141,6 +166,26 @@ def main():
                 i.update(reviewed_at=iso(now), expires_at=iso(expiry))
                 if args.platforms:
                     i["platforms"] = args.platforms
+    elif args.cmd == "set-platforms":
+        have = {i["video_id"] for i in data["items"]}
+        if set(args.video_ids) - have:
+            raise SystemExit("Not all IDs are queued")
+        for i in data["items"]:
+            if i["video_id"] not in args.video_ids:
+                continue
+            before = list(i.get("platforms") or [])
+            if sorted(before) == sorted(args.platforms):
+                continue
+            i["platforms"] = list(args.platforms)
+            # Approval pins depend on the plan (a YouTube Short needs an approved cover),
+            # so a plan change re-opens the item instead of keeping a stale approval.
+            if i.get("approval") == "approved":
+                i["approval"] = "held"
+                i.pop("approved_panel_sha", None)
+                i.pop("approved_cover_sha", None)
+                i.pop("reviewed_at", None)
+                i.pop("expires_at", None)
+            print(f"{i['video_id']}: platforms {before} -> {i['platforms']}; approval reset to held")
     elif args.cmd in {"enable", "disable"}:
         cfg["enabled"] = args.cmd == "enable"
         save_json(ROOT / "config/publishing.json", cfg)
