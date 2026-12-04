@@ -1853,9 +1853,13 @@
       "youtube_id": "IhBEBpz3SQQ"
     },
     "lumreels-short-01": {
+      "asset_digest": "sha256:e5264c65cffeda5172398a7b7f8b2602ed173c06893d1d6cfca4a96ecd63c570",
       "attempts": 0,
       "category": "repo",
-      "state": "queued",
+      "final_chunk_submitted": false,
+      "state": "session_start_uncertain",
+      "tracking_tag": "hypeless-ref-1ef12b9f2613a3f5583d",
+      "updated_at": "2026-12-04T12:32:24Z",
       "video_id": "lumreels-short-01"
     },
     "repo-gta6-clipper-01": {
