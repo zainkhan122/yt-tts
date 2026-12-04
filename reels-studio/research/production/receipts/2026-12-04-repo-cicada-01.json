@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "batch_id": "2026-12-04-repo-cicada-01",
+  "created_at": "2026-12-04T18:22:34Z",
+  "briefs": {
+    "cicada": {
+      "brief_sha256": "82ae43f617baa1659f251936cbdb8f6a99e8fbf9cca3508328c71f3919a2f0ce",
+      "brief_identity_sha256": "82ae43f617baa1659f251936cbdb8f6a99e8fbf9cca3508328c71f3919a2f0ce",
+      "stages": {
+        "topic": {
+          "status": "complete",
+          "source": "https://github.com/wquguru/cicada",
+          "note": "Cicada (wquguru/cicada): live interpreting for calls, from the repository README."
+        },
+        "script": {
+          "status": "complete",
+          "script_sha256": "91cb9387281e9b8e64834effee5768aceedf6ccb66aea53dae4b93f1505cad5c",
+          "word_count": 121,
+          "spoken_catch": "Subtitles, translation and interpreting work without an AI service key; the written notes need one, as do Windows, Linux and Intel Macs."
+        },
+        "voice": {
+          "status": "complete",
+          "engine": "kokoro local am_michael x1.33 (en-us)",
+          "approved_by": "owner 2026-12-04 (Kokoro am_michael is the approved channel voice)",
+          "qa": {
+            "whisper_char_match": "99.2%",
+            "wpm": 189,
+            "melody_st": 99.0
+          }
+        },
+        "assets": {
+          "status": "complete",
+          "capture_id": "cicada",
+          "manifest_sha256": "3d032eef1f9a57d747b6990d4a67c6fcbea6ee092263bb80af7b96225640d30c",
+          "files": [
+            {
+              "path": "cicada.mp4",
+              "sha256": "65259569d460fd6f2fbc9a9eec98e93252b097bd98128e06bd2e480b6f6cd638",
+              "bytes": 13566040
+            },
+            {
+              "path": "cover.jpg",
+              "sha256": "8dba2e2d95694d3671b82af057da9f1be8174a1d8de4ef3c9661e7bb97dd76ba"
+            },
+            {
+              "path": "captions.srt",
+              "sha256": "1dbffeea04ec16a9f68e66d78628b4b67a36120f2b4fd31ac42a506c6d566e0c"
+            }
+          ],
+          "release_tag": "renders-2026-12-04-cicada-r2"
+        },
+        "render": {
+          "status": "complete",
+          "duration_seconds": 38.2,
+          "resolution": "h264 1080x1920 30/1",
+          "audio": "aac 48000Hz 2ch",
+          "loudness_lufs": -14.1,
+          "peak_dbfs": -2.3,
+          "qa_checks_passed": 10,
+          "qa_checks_total": 10
+        },
+        "cover": {
+          "status": "complete",
+          "headline": "LIVE INTERPRETER FOR CALLS",
+          "cover_sha256": "8dba2e2d95694d3671b82af057da9f1be8174a1d8de4ef3c9661e7bb97dd76ba",
+          "art_sha256": "8c325da4c1f8abf0a7186e6a751f5954bb873000c48f01907b0ba183fac9bb32",
+          "frame_zero_mean_abs_rgb_error": 0.99
+        },
+        "review": {
+          "status": "complete",
+          "viewer_panel": "reels-studio/research/production/viewer-panel-cicada-2026-12-04.md",
+          "verdict": "PASS",
+          "house_outro_receipt": "reels-studio/research/production/outro-receipts/cicada.json",
+          "dedicated_cover_receipt": "reels-studio/research/production/cover-receipts/cicada.json"
+        },
+        "publish": {
+          "status": "complete",
+          "buffer": {
+            "facebook_post_id": "6b12fecf88def3dc6eb67dc3",
+            "instagram_post_id": "6b12fed19220c29b36e69efa",
+            "due_at": "2026-12-05T01:15:00.000Z",
+            "status": "scheduled",
+            "media": "https://github.com/zainkhan122/yt-tts/releases/download/renders-2026-12-04-cicada/cicada.mp4"
+          },
+          "youtube": {
+            "path": "direct Shorts production workflow (native upload, never Buffer)",
+            "publish_at": "2026-12-05T01:15:00Z"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,351 @@
+{
+  "id": "cicada",
+  "capture": "captures/cicada",
+  "title": "Cicada: live interpreting for every call",
+  "niche": "live interpreting and bilingual meeting notes for calls",
+  "lang": "en-us",
+  "style": "explainer",
+  "status": "draft",
+  "production_category": "repo",
+  "keywords": [
+    "cicada",
+    "live interpreter",
+    "live subtitles",
+    "simultaneous interpreting",
+    "meeting notes"
+  ],
+  "facts": {
+    "method": "tool's own README and repo page, read on the day of the plan",
+    "limits": "The catch: subtitles and interpreting work free. The written notes need an AI service key, and so do Windows, Linux and Intel Macs."
+  },
+  "sources": [
+    "https://github.com/wquguru/cicada/blob/main/README.md",
+    "https://github.com/wquguru/cicada/blob/main/README.md",
+    "https://github.com/wquguru/cicada/blob/main/README.md",
+    "https://github.com/wquguru/cicada/blob/main/README.md"
+  ],
+  "lexicon": {
+    "GitHub": "git hub",
+    "Kokoro": "ko-ko-ro",
+    "Claude": "clawed",
+    "GPT": "G P T",
+    "MCP": "M C P",
+    "LLM": "L L M",
+    "API": "A P I",
+    "UI": "U I",
+    "AI": "A I"
+  },
+  "verify_before_render": [
+    "Every point cites its source in the plan (cicada/plan.json).",
+    "Kit images are drawn from the plan's own visual spec only."
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "steps",
+      "heading": "CICADA: LIVE INTERPRETER",
+      "steps": [
+        "Your call, another language",
+        "Cicada listens in",
+        "You are answered live"
+      ],
+      "nodes": [
+        "Your call, another language",
+        "Cicada listens in",
+        "You are answered live"
+      ],
+      "say": "Need a translator on every call? Cicada interprets you live."
+    },
+    {
+      "id": "point1",
+      "type": "steps",
+      "heading": "NO BOT IN THE ROOM",
+      "steps": [
+        "Call runs as usual",
+        "System audio read directly",
+        "No bot joins the meeting"
+      ],
+      "nodes": [
+        "Call runs as usual",
+        "System audio read directly",
+        "No bot joins the meeting"
+      ],
+      "say": "Open your call as usual. Cicada listens to system audio, so no bot joins the meeting."
+    },
+    {
+      "id": "point2",
+      "type": "steps",
+      "heading": "LIVE SUBTITLES IN SECONDS",
+      "steps": [
+        "Detect the spoken language",
+        "Write it on screen",
+        "Your client follows along"
+      ],
+      "nodes": [
+        "Detect the spoken language",
+        "Write it on screen",
+        "Your client follows along"
+      ],
+      "say": "It detects the spoken language and puts it on screen in English. A client abroad follows along."
+    },
+    {
+      "id": "point3",
+      "type": "steps",
+      "heading": "HOLD ONE KEY TO ANSWER",
+      "steps": [
+        "Hold the talk key",
+        "Speak in English",
+        "Let go",
+        "They hear your voice"
+      ],
+      "nodes": [
+        "Hold the talk key",
+        "Speak in English",
+        "Let go",
+        "They hear your voice"
+      ],
+      "say": "To answer, hold one key, speak English, then let go. The other side hears your translated voice."
+    },
+    {
+      "id": "point4",
+      "type": "steps",
+      "heading": "NOTES YOU CAN JUMP BACK TO",
+      "steps": [
+        "Call ends",
+        "Notes written",
+        "Summary and to-dos",
+        "Jump back to the line"
+      ],
+      "nodes": [
+        "Call ends",
+        "Notes written",
+        "Summary and to-dos",
+        "Jump back to the line"
+      ],
+      "say": "After the call, notes are written, with a summary and to-dos you can jump back to."
+    },
+    {
+      "id": "catch",
+      "type": "steps",
+      "heading": "THE CATCH",
+      "steps": [
+        "Subtitles and interpreting are free",
+        "Written notes need a key",
+        "Windows, Linux and Intel Macs need a key"
+      ],
+      "nodes": [
+        "Subtitles and interpreting are free",
+        "Written notes need a key",
+        "Windows, Linux and Intel Macs need a key"
+      ],
+      "say": "The catch: subtitles and interpreting work free. The written notes need an AI service key, and so do Windows, Linux and Intel Macs."
+    },
+    {
+      "id": "cta",
+      "type": "endcard",
+      "keyword": "CICADA",
+      "say": "Speak your language, they hear theirs. Which client would you try first? Comment CICADA and I will pin the link. Follow Hypeless."
+    }
+  ],
+  "seo": {
+    "keyword": "cicada",
+    "aliases": [
+      "live interpreter",
+      "live subtitles",
+      "simultaneous interpreting",
+      "ai meeting notes"
+    ],
+    "onscreen_first3s": "CICADA: LIVE INTERPRETER",
+    "youtube": {
+      "title": "Cicada: live interpreting for every call",
+      "description": "Cicada listens to your call's system audio and writes live bilingual subtitles on screen, with no bot in the meeting. Hold one key and your reply comes back translated inside the call, and notes with a summary and to-dos are written for you. The written notes need an AI service key. Get the app and the code: https://github.com/wquguru/cicada #shorts #cicada #liveinterpreter #livesubtitles #simultaneousinterpreting",
+      "hashtags": [
+        "#shorts",
+        "#cicada",
+        "#liveinterpreter",
+        "#livesubtitles",
+        "#simultaneousinterpreting"
+      ],
+      "tags": [
+        "cicada",
+        "live interpreter",
+        "live subtitles",
+        "simultaneous interpreting",
+        "ai meeting notes",
+        "bilingual subtitles",
+        "live translating app"
+      ]
+    },
+    "tiktok": {
+      "caption": "Need a translator on every call? Cicada listens to the system audio, puts live subtitles on screen, and translates your reply when you hold one key. The written notes need an AI service key. Which client would you try first?",
+      "hashtags": [
+        "#cicada",
+        "#liveinterpreter",
+        "#livesubtitles",
+        "#simultaneousinterpreting",
+        "#meetingnotes"
+      ]
+    },
+    "instagram": {
+      "caption": "Cicada turns one call into two languages. Live subtitles land on screen while it listens, and when it is your turn you hold one key and speak: the other side hears your translated voice. Notes and to-dos are written for you. The written notes need an AI service key.",
+      "hashtags": [
+        "#cicada",
+        "#liveinterpreter",
+        "#livesubtitles",
+        "#bilingualsubtitles",
+        "#simultaneousinterpreting"
+      ]
+    },
+    "facebook": {
+      "caption": "Cicada listens to your call's system audio, so there is no bot in the meeting and nobody notices. Live subtitles appear on screen, and when it is your turn you hold one key and speak; the other side hears your translated voice. Notes and to-dos are written for you afterwards. The written notes need an AI service key.",
+      "hashtags": [
+        "#cicada",
+        "#liveinterpreter",
+        "#livesubtitles",
+        "#bilingualsubtitles",
+        "#meetingnotes"
+      ]
+    },
+    "x": {
+      "text": "Cicada: live subtitles on every call, and hold one key to answer in the other side's language. Notes are written while you talk, and the written notes need an AI service key.",
+      "hashtags": [
+        "#cicada"
+      ]
+    }
+  },
+  "post": {
+    "cta": "Speak your language, they hear theirs. Which client would you try first? Comment CICADA and I will pin the link. Follow Hypeless.",
+    "hashtags": [
+      "#shorts",
+      "#cicada",
+      "#liveinterpreter",
+      "#livesubtitles",
+      "#simultaneousinterpreting"
+    ]
+  },
+  "research_basis": [
+    "videos/cicada/plan.json"
+  ],
+  "viewer": {
+    "who": "people who take calls across languages",
+    "problem": "they cannot follow or answer a call in the other side's language",
+    "job": "see whether a live interpreter can be used on a real call today"
+  },
+  "idea": "One short, one job: show a live call being interpreted in both directions, then be honest that the written notes are the part that needs an AI service key.",
+  "claims": [
+    {
+      "id": "c1",
+      "text": "Cicada listens to system audio directly and never sends a bot into the meeting, so nobody else notices.",
+      "source": "https://github.com/wquguru/cicada/blob/main/README.md"
+    },
+    {
+      "id": "c2",
+      "text": "Cicada detects the spoken language within seconds and translates it into your system language, live on screen.",
+      "source": "https://github.com/wquguru/cicada/blob/main/README.md"
+    },
+    {
+      "id": "c3",
+      "text": "Holding the talk key while you speak puts your translated voice straight into the call.",
+      "source": "https://github.com/wquguru/cicada/blob/main/README.md"
+    },
+    {
+      "id": "c4",
+      "text": "Cicada writes a summary, conclusions and to-dos, and clicking a to-do jumps back to the original lines.",
+      "source": "https://github.com/wquguru/cicada/blob/main/README.md"
+    }
+  ],
+  "proof_plan": [
+    {
+      "claim": "c1",
+      "evidence": "source:https://github.com/wquguru/cicada/blob/main/README.md",
+      "how_shown": "the call window with the system audio read directly and no bot inside it"
+    },
+    {
+      "claim": "c2",
+      "evidence": "source:https://github.com/wquguru/cicada/blob/main/README.md",
+      "how_shown": "the language is detected and the translation lands on screen while they speak"
+    },
+    {
+      "claim": "c3",
+      "evidence": "source:https://github.com/wquguru/cicada/blob/main/README.md",
+      "how_shown": "hold one key, speak, let go, and the translated voice reaches the call"
+    },
+    {
+      "claim": "c4",
+      "evidence": "source:https://github.com/wquguru/cicada/blob/main/README.md",
+      "how_shown": "the written notes with a summary and to-dos that link back to the original line"
+    }
+  ],
+  "treatment": {
+    "audience": "people who take calls across languages",
+    "viewer_job": "see whether a live interpreter can be used on a real call today",
+    "intent": "search",
+    "hook_mechanic": "the viewer's problem is named in the first six words, then the tool answers it in the same breath",
+    "open_loop": {
+      "plant": "Need a translator on every call? Cicada interprets you live.",
+      "payoff_scene": "point1"
+    },
+    "proof_moment": "point1",
+    "selected_cover": 0,
+    "archetype": "spotlight",
+    "cover_concepts": [
+      {
+        "text": "LIVE INTERPRETER FOR CALLS",
+        "layout": "bleed",
+        "media": {
+          "kind": "designed",
+          "file": "cover-call.jpg",
+          "design": "Drawn call window with a live subtitle line and a level meter, showing the live bilingual subtitle bar over a call in progress."
+        }
+      },
+      {
+        "text": "SPEAK, AND BE HEARD",
+        "layout": "window",
+        "media": {
+          "kind": "designed",
+          "file": "cover-talkkey.jpg",
+          "design": "Drawn hold-one-key answer flow: a voice waveform on the left, the talk key in the middle, the translated waveform on the right."
+        }
+      },
+      {
+        "text": "NOTES THAT JUMP BACK",
+        "layout": "split",
+        "media": {
+          "kind": "designed",
+          "file": "cover-notes.jpg",
+          "design": "Drawn notes panel with a summary and a to-do line, and an arrow jumping from the to-do back to the original transcript line."
+        }
+      }
+    ]
+  },
+  "review": {
+    "reviewed_at": "2026-12-04",
+    "expires_at": null,
+    "reviewer": "agent: plan written from the maker's README and repo page",
+    "notes": "Topic approved by owner (config/topic-approvals.json). Plan and copy await owner review at the cover gate."
+  },
+  "motion_standard": 2,
+  "qa_gates": true,
+  "script_standard": "viewer-first-v1",
+  "script_review": {
+    "viewer_outcome": "The viewer sees one live call interpreted in both directions - the other side's words on screen, and their own reply translated back into the call - and learns which part still costs a key.",
+    "hook_reason": "The viewer's assumption is that a call in another language needs a human interpreter or a bot in the room. The hook names the pain in six words and answers it with the tool's name in the next four, so the promise is concrete before any detail.",
+    "demonstration": "Every scene is drawn motion graphics built from the maker's own README: a call window with system audio read directly, the subtitle path, the hold-one-key answer, the notes that jump back to the original line, and the two-tone verdict that separates what is free from what needs a key.",
+    "payoff": "By the catch the viewer knows exactly what Cicada does in a call, in which direction each half works, and that the written notes are the part that needs an AI service key.",
+    "caveat": "Live notes and one-step voice translation need a Ling key of your own, and Intel Macs, Windows and Linux run speech recognition in the cloud and need an AI service key.",
+    "reviewer": "agent: plan written from the maker's README and repo page; owner approval pending at the cover gate"
+  },
+  "speed": 1.33,
+  "lead_in": 0.2,
+  "renderer": "graphics",
+  "graphics": {
+    "dir": "briefs/graphics/cicada",
+    "category": "audio"
+  },
+  "cover_provenance": {
+    "purpose_made_art": "covers/cicada/cover-selected.jpg",
+    "art_sha256": "sha256:8dba2e2d95694d3671b82af057da9f1be8174a1d8de4ef3c9661e7bb97dd76ba",
+    "art_origin": "purpose-made-for-this-video",
+    "brief": "covers/cicada/selection.json"
+  }
+}

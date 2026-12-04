@@ -1273,6 +1273,39 @@
       "title": "LumReels AI video styles: Styles are written guidance",
       "video_id": "lumreels-short-01",
       "youtube_ai_generated": false
+    },
+    {
+      "added_at": "2026-12-04T18:29:09Z",
+      "approval": "approved",
+      "approved_cover_sha": "sha256:8dba2e2d95694d3671b82af057da9f1be8174a1d8de4ef3c9661e7bb97dd76ba",
+      "approved_panel_sha": "c9f45b5d7d6b4f3f9bcb88a4adf2246ba2bd6a32d6f27ca746f4809d84384b91",
+      "asset_digest": "sha256:65259569d460fd6f2fbc9a9eec98e93252b097bd98128e06bd2e480b6f6cd638",
+      "asset_id": 833374803,
+      "asset_size": 13566040,
+      "brief_sha256": "82ae43f617baa1659f251936cbdb8f6a99e8fbf9cca3508328c71f3919a2f0ce",
+      "category": "repo",
+      "cover_reviewed_at": "2026-12-04T18:48:22Z",
+      "cover_sha256": "sha256:8dba2e2d95694d3671b82af057da9f1be8174a1d8de4ef3c9661e7bb97dd76ba",
+      "expires_at": "2026-12-11T05:00:00Z",
+      "kit_asset_id": 833376822,
+      "kit_digest": "sha256:0349a274ba46b3c3a32c48a8d2c01fc484179acc4d09def9f1924106863d942e",
+      "media_path": "media/833374803/cicada.mp4",
+      "platforms": [
+        "youtube"
+      ],
+      "priority": 100,
+      "release_tag": "renders-2026-12-04-cicada-r2",
+      "review": {
+        "cover_sha256": null,
+        "mp4_bytes": 13566040,
+        "mp4_sha256": "65259569d460fd6f2fbc9a9eec98e93252b097bd98128e06bd2e480b6f6cd638",
+        "run_id": null,
+        "source": "release-digest"
+      },
+      "reviewed_at": "2026-12-04T18:54:06Z",
+      "title": "Cicada: live interpreting for every call",
+      "video_id": "cicada",
+      "youtube_ai_generated": false
     }
   ],
   "schema_version": 1
