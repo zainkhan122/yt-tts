@@ -351,9 +351,11 @@
     },
     "lumreels-short-01:instagram": {
       "attempts": 1,
+      "buffer_post_id": "6b12b1eba014d37ad09942ce",
       "category": "repo",
       "channel_id": "6ac8fe316a5c39ccb66231cb",
-      "due_at": "2026-12-04T23:09:00Z",
+      "due_at": "2026-12-04T23:09:00.000Z",
+      "external_url": null,
       "media_ref": {
         "asset_digest": "sha256:e5264c65cffeda5172398a7b7f8b2602ed173c06893d1d6cfca4a96ecd63c570",
         "asset_id": 832003129,
@@ -368,10 +370,11 @@
       "notify_subscribers": false,
       "payload_sha256": "ccfe0372cd99f4a9c9bcfade360e7e1da6b97fa6d673a914b16354bdbb71f215",
       "platform": "instagram",
-      "state": "submitting",
+      "sent_at": null,
+      "state": "scheduled",
       "text": "LumReels AI video styles: Styles are written guidance covering palette, fonts. Styles are written guidance covering palette, fonts, layout, and beat timing. Without an AI scene writer, a job waits for an outside agent to submit its scene. Would you let AI code your next video? Comment SCENE and follow Hypeless.\n\n#LumReelsAIVideoStyles #LumReels #AIVideoGeneration #HTMLScenes #HyperFrames",
       "title": "LumReels AI video styles: Styles are written guidance",
-      "updated_at": "2026-12-04T12:28:25Z",
+      "updated_at": "2026-12-04T12:28:27Z",
       "video_id": "lumreels-short-01"
     },
     "meta-hackathon-credits-01:facebook": {
