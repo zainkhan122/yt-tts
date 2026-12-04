@@ -1794,9 +1794,13 @@
   },
   "records": {
     "cicada": {
+      "asset_digest": "sha256:65259569d460fd6f2fbc9a9eec98e93252b097bd98128e06bd2e480b6f6cd638",
       "attempts": 0,
       "category": "repo",
-      "state": "queued",
+      "final_chunk_submitted": false,
+      "state": "session_start_uncertain",
+      "tracking_tag": "hypeless-ref-1f7535ac323c11372d2d",
+      "updated_at": "2026-12-04T18:59:00Z",
       "video_id": "cicada"
     },
     "claude-motion-rebuild": {
