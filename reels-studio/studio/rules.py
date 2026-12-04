@@ -198,7 +198,10 @@ def check_copy(brief, *, disclosure=DISCLOSURE_TEXT):
     out = []
     bid = brief.get("id", "<no id>")
     copy = brief.get("seo") or {}
-    voice = brief.get("voice") or {}
+    voice_value = brief.get("voice") or {}
+    # Production briefs may name a voice asset/profile as a string; only inspect the disclosure
+    # flag when the optional structured voice metadata object is actually present.
+    voice = voice_value if isinstance(voice_value, dict) else {}
     synthetic = voice.get("synthetic", True)  # narration is synthetic unless the brief says otherwise
     finals = {}
 
