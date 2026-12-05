@@ -6939,9 +6939,11 @@
     },
     "weftcut-short-01:instagram": {
       "attempts": 1,
+      "buffer_post_id": "6b13ff9ef3705dcc30db9324",
       "category": "tool",
       "channel_id": "6ac8fe316a5c39ccb66231cb",
-      "due_at": "2026-12-05T23:06:00Z",
+      "due_at": "2026-12-05T23:06:00.000Z",
+      "external_url": null,
       "media_ref": {
         "asset_digest": "sha256:1cfcdd7044c0990b818156cb3df51f71e64b18bbe44b27ab093cd4e94941f071",
         "asset_id": 836546748,
@@ -6956,10 +6958,11 @@
       "notify_subscribers": false,
       "payload_sha256": "dabef07a4f9c930f852ac0926f580383f30b81bcb32c7acfcaaf11585df12b0d",
       "platform": "instagram",
-      "state": "submitting",
+      "sent_at": null,
+      "state": "scheduled",
       "text": "AI video editor WeftCut lets an agent edit inside the real timeline: trims, keyframes, captions and audio changes land during playback. Checkpoints and Changes let you inspect, approve or revert the batch. It is still pre-v1.\n\n#WeftCut #AIVideoEditor #VideoEditing #MCP #OpenSource",
       "title": "WeftCut: Checkpoints, Diffs, and Reverts",
-      "updated_at": "2026-12-05T12:12:11Z",
+      "updated_at": "2026-12-05T12:12:15Z",
       "video_id": "weftcut-short-01"
     }
   },
