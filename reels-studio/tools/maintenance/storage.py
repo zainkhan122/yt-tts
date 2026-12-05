@@ -152,13 +152,143 @@ def prune_capture(pack, apply=False):
     return result
 
 
+def render_folders():
+    """Render folders in the studio tree, oldest first.
+
+    A directory under `renders/` is a render folder only when it actually holds a render
+    (a `manifest.json` or an `<id>.mp4`). Helper folders such as `renders/covers/` are
+    never render ids and are never candidates for deletion.
+    """
+    root = ROOT / "renders"
+    if not root.is_dir():
+        return []
+    folders = []
+    for p in root.iterdir():
+        if not p.is_dir():
+            continue
+        has_manifest = (p / "manifest.json").is_file()
+        has_mp4 = any(p.glob("*.mp4"))
+        if has_manifest or has_mp4:
+            folders.append(p)
+    return sorted(folders, key=lambda p: (p.stat().st_mtime, p.name))
+
+
+def _render_data_paths(render_id):
+    """Every local data path that belongs to one render id."""
+    rel = [
+        f"renders/{render_id}",
+        f"briefs/graphics/{render_id}",
+        f"videos/{render_id}",
+        f"covers/{render_id}",
+        f"captures/{render_id}",
+        f"research/production/cover-receipts/{render_id}.json",
+        f"research/production/outro-receipts/{render_id}.json",
+    ]
+    briefs = ROOT / "briefs"
+    if briefs.is_dir():
+        for b in sorted(briefs.glob(f"{render_id}*.json")):
+            rel.append(f"briefs/{b.name}")
+    archive = ROOT / "briefs" / "archive"
+    if archive.is_dir():
+        for b in sorted(archive.glob(f"{render_id}*.json")):
+            rel.append(f"briefs/archive/{b.name}")
+    return rel
+
+
+def _receipt_paths_for(render_id):
+    """Production receipts that reference exactly this id and no other kept id."""
+    receipts = ROOT / "research" / "production" / "receipts"
+    if not receipts.is_dir():
+        return []
+    hits = []
+    for r in sorted(receipts.glob("*.json")):
+        try:
+            data = json.loads(r.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        ids = data.get("briefs")
+        if isinstance(ids, dict):
+            keys = set(ids)
+        elif isinstance(ids, list):
+            keys = set(ids)
+        else:
+            single = data.get("id") or data.get("brief_id") or data.get("topic_id")
+            keys = {single} if single else set()
+        if keys and render_id in keys and len(keys) == 1:
+            hits.append(f"research/production/receipts/{r.name}")
+    return hits
+
+
+def prune_renders(keep=2, apply=False):
+    """Keep only the newest `keep` render folders; delete every older folder together with its
+    per-id data (brief, graphics package, videos, covers, captures, receipts, archive).
+
+    Read-only unless `apply` is passed. Never touches tracker/, research/audits/ or any path
+    outside this studio root. The kept ids are never deleted.
+    """
+    keep = max(1, int(keep))
+    folders = render_folders()
+    kept = [p.name for p in folders[-keep:]]
+    old = [p.name for p in folders[:-keep]] if len(folders) > keep else []
+    plan = {"keep": kept, "removed_ids": old, "deleted": [], "freed_bytes": 0,
+            "skipped": [], "applied": bool(apply)}
+    if not old:
+        plan["ok"] = True
+        return plan
+    targets = []
+    for rid in old:
+        targets.extend(_render_data_paths(rid))
+        targets.extend(_receipt_paths_for(rid))
+    for rel in targets:
+        path = ROOT / rel
+        try:
+            resolved = path.resolve()
+            resolved.relative_to(ROOT.resolve())
+        except Exception:
+            plan["skipped"].append({"path": rel, "reason": "outside studio root"})
+            continue
+        if not path.exists():
+            continue
+        size = 0
+        if path.is_dir():
+            for f in path.rglob("*"):
+                if f.is_file():
+                    try:
+                        size += f.stat().st_size
+                    except OSError:
+                        pass
+            if apply:
+                shutil.rmtree(path, ignore_errors=False)
+        else:
+            try:
+                size = path.stat().st_size
+            except OSError:
+                size = 0
+            if apply:
+                path.unlink()
+        plan["deleted"].append(rel)
+        plan["freed_bytes"] += size
+    plan["ok"] = True
+    return plan
+
+
 def main():
     ap=argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("command",choices=["audit","prune-capture","prune-all"])
+    ap.add_argument("command",choices=["audit","prune-capture","prune-all","prune-renders"])
     ap.add_argument("pack",nargs="?")
+    ap.add_argument("--keep",type=int,default=2)
     ap.add_argument("--apply",action="store_true")
     ap.add_argument("--report")
     a=ap.parse_args()
+    if a.command == "prune-renders":
+        result = prune_renders(a.keep, a.apply)
+        if a.report:
+            save_json(a.report, result)
+        print(json.dumps(result, indent=2))
+        mode = "deleted" if a.apply else "would delete"
+        print(f"prune-renders: keep {result['keep']}; {mode} {len(result['deleted'])} path(s), "
+              f"{result['freed_bytes']/1e6:.1f} MB")
+        return 0 if result.get("ok", True) else 1
     result = (audit() if a.command == "audit" else
               prune_all(a.apply) if a.command == "prune-all" else prune_capture(a.pack, a.apply))
     if a.report:save_json(a.report,result)

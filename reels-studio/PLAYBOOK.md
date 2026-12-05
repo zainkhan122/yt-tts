@@ -255,6 +255,30 @@ The house look, the archetype library and the per-category visual language are d
 `graphics/HOUSE-STYLE.md`. A scene that cannot be drawn as a house archetype must be re-planned —
 it is not a reason to reach for a capture.
 
+### 7.1 Render retention (owner rule — keep only the last two)
+
+The studio keeps **exactly the two most recent** render folders under `renders/` for reference.
+Every older render folder is deleted **together with its per-id data**:
+
+- `renders/<id>/`
+- `briefs/<id>*.json`, `briefs/graphics/<id>/`, `briefs/archive/<id>*.json`
+- `videos/<id>/`, `covers/<id>/`, `captures/<id>/`
+- `research/production/receipts/*.json` that reference only that id,
+  `research/production/cover-receipts/<id>.json`, `research/production/outro-receipts/<id>.json`
+
+Never deleted by this pruning: the two kept ids and their data, GitHub release assets and tags,
+and every tracker record — `tracker/topics-covered.json` (the duplicate-prevention gate is never
+trimmed), `tracker/publications.json`, `tracker/youtube-publications.json`,
+`tracker/content-tracker.csv`.
+
+```powershell
+python tools/maintenance/storage.py prune-renders --keep 2          # dry run, prints the plan
+python tools/maintenance/storage.py prune-renders --keep 2 --apply  # deletes folders + per-id data
+```
+
+The command is read-only without `--apply`, never touches the kept ids, and never reaches outside
+the studio root. Pruning is housekeeping; it is never a way to make a gate pass.
+
 ## 8. QA gates (automatic + agent review)
 
 - lint 0 errors;
