@@ -68,8 +68,14 @@ RULES = {
     "BL102": ("warning", "no licence/legal term in on-screen headline text"),
     "BL112": ("warning", "brief cites the current research it applied (research_basis)"),
     "BL113": ("error", "research_basis cites a file that does not exist"),
+    "BL120": ("error", "contract_version is a version this studio implements"),
+    "BL121": ("error", "contract_version 2 brief carries the AIO/GEO/LLMO answer pack"),
+    "BL122": ("error", "contract_version 2 proof_plan entries carry action + outcome"),
     "BL900": ("error", "brief file readable as JSON"),
 }
+
+#: The brief/plan contract version this studio implements (owner 2026-12-05).
+CONTRACT_VERSION = 2
 
 
 def spoken(say):
@@ -222,6 +228,31 @@ def check(brief_path):
     yt = seo.get("youtube") or {}
     if not yt.get("description"):
         add("BL090", "seo.youtube.description missing")
+
+    # --- contract version 2 (owner 2026-12-05) ---------------------------------------------
+    # A brief that declares the contract promises two things: the per-beat proof contract (every
+    # feature beat shows an action and its outcome) and the AIO/GEO/LLMO answer pack. The brief
+    # lint checks the brief-level half; the beat-level half is checked where the beats are
+    # (graphics lint B14/B15/B16 + the layout gate / kit preflight cross-check).
+    try:
+        contract = int(brief.get("contract_version") or 0)
+    except (TypeError, ValueError):
+        contract = -1
+    if brief.get("contract_version") is not None and contract != CONTRACT_VERSION:
+        add("BL120", f"contract_version {brief.get('contract_version')!r} is not implemented; "
+                     f"supported version is {CONTRACT_VERSION}")
+    if contract == CONTRACT_VERSION:
+        pack = seo.get("answer_pack")
+        if not isinstance(pack, dict) or not pack:
+            add("BL121", "this brief declares contract_version 2 but has no seo.answer_pack - the "
+                         "AIO/GEO/LLMO answer pack (answer, entity, 3 facts, summary) is required")
+        for i, entry in enumerate(brief.get("proof_plan") or [], 1):
+            if not str(entry.get("action") or "").strip():
+                add("BL122", f"proof_plan entry {i} has no 'action' - the contract requires the "
+                             "action the viewer sees")
+            if not str(entry.get("outcome") or "").strip():
+                add("BL122", f"proof_plan entry {i} has no 'outcome' - the contract requires the "
+                             "result the viewer sees")
     return bid, errors, warns, findings
 
 

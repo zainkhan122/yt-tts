@@ -10,6 +10,30 @@ import re
 from pathlib import Path
 
 from .features import Violation, feature_index
+# The proof contract (owner 2026-12-05): every feature beat shows an ACTION and its OUTCOME.
+#
+# Why this exists: the house style allowed a feature point to be carried by a text label. A label
+# states a claim; it does not show the workflow or its result, so the Short talked about a tool
+# instead of demonstrating it. Under the contract, a beat that carries a feature must declare what
+# the viewer sees happening (`action`) and what result they see (`outcome`), and it may not use a
+# text-only archetype. Text and footage remain support - never the carrier.
+#
+# It is opt-in per beat plan (`"proof_contract": 2`) so briefs, receipts, approvals and published
+# Shorts that predate it are untouched. Once a brief declares the contract, the gates that can see
+# the brief (the layout gate, the kit preflight, the renderer) require the beat plan to declare it
+# too, so it cannot be silently dropped.
+PROOF_CONTRACT = 2
+
+#: Archetypes that can only carry words. They may support a feature beat, never carry one.
+TEXT_ONLY_ARCHETYPES = {"concept_card", "quote_block"}
+
+#: Words too common to count as shared meaning between a beat's depiction and its outcome.
+_STOPWORDS = {
+    "the", "a", "an", "of", "to", "in", "on", "at", "and", "or", "is", "are", "it", "its", "that",
+    "this", "with", "for", "from", "by", "as", "be", "so", "you", "your", "they", "them", "we",
+    "viewer", "sees", "see", "shows", "show", "shown", "into", "onto", "up", "down", "out", "then",
+}
+
 
 # archetype -> required payload keys and their types
 ARCHETYPES: dict[str, dict] = {
@@ -199,8 +223,9 @@ def _says_number(phrase: str, value) -> bool:
     return str(value) in text
 
 
-def _tokens(s: str) -> set[str]:
-    return {t for t in re.findall(r"[a-z0-9]+", s.lower()) if t not in _STOP and len(t) > 1}
+def _tokens(s) -> set[str]:
+    return {t for t in re.findall(r"[a-z0-9]+", str(s or "").lower())
+            if t not in _STOP and len(t) > 1}
 
 
 def _texts(payload) -> list[str]:
@@ -373,7 +398,54 @@ def lint_beats(beats: dict, phrases: list[dict], sheet: dict, script_fp: str | N
                     continue
                 v.append(Violation("B13", f"{tag}: chart value {num!r} is neither spoken in this phrase "
                                           f"nor listed on feature {fid!r}"))
+        # B14/B15/B16 the proof contract (owner 2026-12-05): a feature beat shows an action and its
+        # outcome. A text label is support, never the carrier of the feature.
+        if _contract_active(beats):
+            if s.get("feature_id") is not None:
+                if not str(s.get("action") or "").strip():
+                    v.append(Violation("B14", f"{tag}: feature beat must declare 'action' - what the "
+                                              f"viewer sees happening"))
+                if not str(s.get("outcome") or "").strip():
+                    v.append(Violation("B14", f"{tag}: feature beat must declare 'outcome' - the "
+                                              f"result the viewer sees"))
+                if arch in TEXT_ONLY_ARCHETYPES:
+                    v.append(Violation("B15", f"{tag}: {arch} is a text-only archetype; a feature beat "
+                                              f"must show the workflow or its result, not a label"))
+                # B16 the outcome is grounded in what the beat depicts (B4 already ties that to the
+                # spoken phrase), so an outcome cannot be invented away from the scene.
+                outcome_tok = {w for w in _tokens(s.get("outcome", "")) if w not in _STOPWORDS}
+                depicts_tok = {w for w in _tokens(s.get("depicts", "")) if w not in _STOPWORDS}
+                if outcome_tok and depicts_tok and not (outcome_tok & depicts_tok):
+                    v.append(Violation("B16", f"{tag}: outcome shares no word with 'depicts' - the "
+                                              f"result must be what this scene actually shows"))
     return v
+
+
+def _contract_active(beats: dict) -> bool:
+    """True when this beat plan opts into the proof contract."""
+    try:
+        return int(beats.get("proof_contract") or 0) >= PROOF_CONTRACT
+    except (TypeError, ValueError):
+        return False
+
+
+def proof_contract_errors(brief: dict, beats: dict) -> list[str]:
+    """Cross-check the brief's contract against the beat plan's.
+
+    The beat lint runs on the beat plan alone, so it cannot know whether the brief promised the
+    contract. Every gate that holds BOTH (the layout gate, the kit preflight) calls this, so a
+    brief that declares the contract cannot be rendered with a beat plan that quietly omits it.
+    """
+    try:
+        declared = int(brief.get("contract_version") or 0)
+    except (TypeError, ValueError):
+        declared = 0
+    if declared < PROOF_CONTRACT:
+        return []
+    if not _contract_active(beats):
+        return ["brief declares contract_version "
+                f"{declared} but the beat plan does not declare 'proof_contract': {PROOF_CONTRACT}"]
+    return []
 
 
 def scene_list(beats: dict, phrases: list[dict]) -> list[dict]:

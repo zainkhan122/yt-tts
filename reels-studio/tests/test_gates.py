@@ -56,8 +56,13 @@ class GateReportTests(unittest.TestCase):
         # BL140 is expected here: this fixture is a 3-scene smoke brief (7 spoken words), not a
         # real script. The rule itself is correct — approved scripts run 105-118 words.
         self.assertEqual([f["id"] for f in report["lint"]], ["BL020", "BL140"])
-        self.assertEqual(report["rollup"]["by_id"], {"BL020": 1, "BL140": 1})  # + 7-word smoke script
-        self.assertIn("0 error(s), 2 warning(s)", gates.summary_lines(report)[0])
+        # SP120: the fixture packages tiktok + x, and this system has no publish path for them
+        # (Buffer is Facebook + Instagram, YouTube is native) - the status is reported, not posted.
+        # SP200: this fixture predates the contract, so it only warns that it carries no
+        # AIO/GEO/LLMO answer pack. It stays a warning: an older brief is not blocked.
+        self.assertEqual(report["rollup"]["by_id"],
+                         {"BL020": 1, "BL140": 1, "SP120": 1, "SP200": 1})
+        self.assertIn("0 error(s), 4 warning(s)", gates.summary_lines(report)[0])
 
     def test_findings_carry_rule_ids_and_roll_up_by_id(self):
         brief = json.loads(json.dumps(BRIEF))
@@ -105,7 +110,7 @@ class ManifestRecordTests(unittest.TestCase):
         change = stored["changed_since_last_run"]
         self.assertEqual(change["after"]["BL031"], 1)
         self.assertIsNone(change["before"].get("BL031"))
-        self.assertEqual(change["before"], {"BL020": 1, "BL140": 1})  # missing pack + short smoke script
+        self.assertEqual(change["before"], {"BL020": 1, "BL140": 1, "SP120": 1, "SP200": 1})  # missing pack + short smoke script + packaged-only platforms + no answer pack
 
     def test_unchanged_run_adds_no_change_note(self):
         with tempfile.TemporaryDirectory() as tmp:

@@ -110,6 +110,30 @@ def _clip_span(vid, name, limit: float = 14.0) -> tuple[float, float]:
     return 0.0, round(min(limit, dur), 2) if dur > 0 else limit
 
 
+def _proof_plan(plan):
+    """The brief's proof plan: one entry per feature point.
+
+    Under the proof contract (contract_version 2) every entry carries the ACTION the viewer sees
+    (`action`, copied from the plan's visual.intent) and the OUTCOME they see (`outcome`, copied
+    from the plan's visual.outcome). Legacy plans keep the older three-field entry unchanged, so
+    an existing brief is not rewritten with new keys.
+    """
+    entries = []
+    for p in plan["points"]:
+        entry = {"claim": f"c{p['n']}", "evidence": "source:" + p["source"],
+                 "how_shown": p["visual"]["intent"]}
+        try:
+            contract = int(plan.get("contract_version") or 0)
+        except (TypeError, ValueError):
+            contract = 0
+        if contract >= 2:
+            vis = p.get("visual") or {}
+            entry["action"] = str(vis.get("intent") or "").strip()
+            entry["outcome"] = str(vis.get("outcome") or "").strip()
+        entries.append(entry)
+    return entries
+
+
 def build(plan_path):
     plan = json.loads(Path(plan_path).read_text(encoding="utf-8"))
     vid = plan["id"]
@@ -183,8 +207,7 @@ def build(plan_path):
         "viewer": meta["viewer"],
         "idea": meta["idea"],
         "claims": [{"id": f"c{p['n']}", "text": p["claim"], "source": p["source"]} for p in plan["points"]],
-        "proof_plan": [{"claim": f"c{p['n']}", "evidence": "source:" + p["source"],
-                        "how_shown": p["visual"]["intent"]} for p in plan["points"]],
+        "proof_plan": _proof_plan(plan),
         "treatment": {
             "audience": meta["viewer"]["who"],
             "viewer_job": meta["viewer"]["job"],
@@ -211,6 +234,11 @@ def build(plan_path):
     if plan.get("hook") is not None:
         brief["script_standard"] = "viewer-first-v1"
         brief["script_review"] = dict(plan.get("script_review") or {})
+    # The contract version travels with the brief (owner 2026-12-05): version 2 means the brief
+    # promises the per-beat proof contract and the AIO/GEO/LLMO answer pack. It is copied only
+    # when the plan declares it, so legacy briefs keep their bytes.
+    if plan.get("contract_version") is not None:
+        brief["contract_version"] = int(plan["contract_version"])
     # The visual system. "graphics" is the house renderer: every scene is generated motion graphics
     # built from the tool's own features (see reels-studio/graphics/README.md). It is chosen in the
     # plan, not by hand-editing the brief, so a batch can never end up half on one renderer.

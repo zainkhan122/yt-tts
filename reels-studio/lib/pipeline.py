@@ -1615,6 +1615,19 @@ class Job:
         from graphics.stage import GraphicsError, render_for_pipeline
         gdir = root / self.brief["graphics"]["dir"]
         mp4 = self.work / "video.mp4"
+        # The proof contract cross-check (owner 2026-12-05): the render is the last gate before a
+        # frame exists. If the brief declares contract_version 2 but the beat plan does not declare
+        # the proof contract, stop here - fail closed, nothing is encoded.
+        try:
+            from graphics.beats import proof_contract_errors
+            beats_path = gdir / "beats.json"
+            if beats_path.exists():
+                beats = json.loads(beats_path.read_text(encoding="utf-8"))
+                for msg in proof_contract_errors(self.brief, beats):
+                    raise SystemExit(f"graphics proof contract failed (fail-closed, nothing "
+                                     f"rendered): {msg}")
+        except ImportError:
+            pass
         try:
             # The final mix (voice + music + sfx, loudness-normalized by audio()) is the soundtrack, not the bare voice.
             mix = self.proj / "assets" / "mix.wav"

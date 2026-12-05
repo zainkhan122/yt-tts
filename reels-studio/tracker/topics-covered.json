@@ -1,6 +1,6 @@
 {
- "built_at": "2026-11-19T12:02:07Z",
- "count": 124,
+ "built_at": "2026-12-05T00:19:51Z",
+ "count": 136,
  "schema": 1,
  "topics": {
   "agentautoloop": {
@@ -43,6 +43,20 @@
    "status": "covered",
    "videos": [
     "repo-ahsilence-01"
+   ]
+  },
+  "aidirector": {
+   "keys": [],
+   "names": [
+    "ai-director-01"
+   ],
+   "sources": [
+    "briefs/tool-ai-director-01.json",
+    "tracker/publications.json"
+   ],
+   "status": "covered",
+   "videos": [
+    "tool-ai-director-01"
    ]
   },
   "ainewtab": {
@@ -131,6 +145,19 @@
     "repo-blender-mcp-01"
    ]
   },
+  "cicada": {
+   "keys": [],
+   "names": [
+    "cicada"
+   ],
+   "sources": [
+    "briefs/cicada.json"
+   ],
+   "status": "covered",
+   "videos": [
+    "cicada"
+   ]
+  },
   "claudecode": {
    "keys": [],
    "names": [
@@ -161,6 +188,20 @@
     "repo-claude-mem-01"
    ]
   },
+  "claudemotionrebuild": {
+   "keys": [],
+   "names": [
+    "claude-motion-rebuild"
+   ],
+   "sources": [
+    "briefs/claude-motion-rebuild.json",
+    "tracker/publications.json"
+   ],
+   "status": "covered",
+   "videos": [
+    "claude-motion-rebuild"
+   ]
+  },
   "claudetokens": {
    "keys": [],
    "names": [
@@ -186,6 +227,26 @@
    "status": "covered",
    "videos": [
     "tool-claude-tokens-01"
+   ]
+  },
+  "claudevideoeffects": {
+   "keys": [],
+   "names": [
+    "claude-video-effects-01",
+    "claude-video-effects-02",
+    "claude-video-effects-03"
+   ],
+   "sources": [
+    "briefs/claude-video-effects-01.json",
+    "briefs/claude-video-effects-02.json",
+    "briefs/claude-video-effects-03.json",
+    "tracker/publications.json"
+   ],
+   "status": "covered",
+   "videos": [
+    "claude-video-effects-01",
+    "claude-video-effects-02",
+    "claude-video-effects-03"
    ]
   },
   "cleanyourtv": {
@@ -435,6 +496,36 @@
     "explainer-negative-01"
    ]
   },
+  "fastanything": {
+   "keys": [],
+   "names": [
+    "fastanything-01",
+    "fast-anything"
+   ],
+   "sources": [
+    "briefs/tool-fastanything-01.json",
+    "tracker/publications.json"
+   ],
+   "status": "covered",
+   "videos": [
+    "tool-fastanything-01"
+   ]
+  },
+  "flydrones": {
+   "keys": [],
+   "names": [
+    "flydrones-01",
+    "FlyDrones"
+   ],
+   "sources": [
+    "briefs/tool-flydrones-01.json",
+    "tracker/publications.json"
+   ],
+   "status": "covered",
+   "videos": [
+    "tool-flydrones-01"
+   ]
+  },
   "fx001": {
    "keys": [],
    "names": [
@@ -517,6 +608,20 @@
    "status": "covered",
    "videos": [
     "repo-graphicle-01"
+   ]
+  },
+  "gta6clipper": {
+   "keys": [],
+   "names": [
+    "gta6-clipper-01",
+    "GTA6 Clipper"
+   ],
+   "sources": [
+    "briefs/repo-gta6-clipper-01.json"
+   ],
+   "status": "covered",
+   "videos": [
+    "repo-gta6-clipper-01"
    ]
   },
   "hallmark": {
@@ -819,6 +924,20 @@
     "tool-ltx25-01"
    ]
   },
+  "lumreelsshort": {
+   "keys": [],
+   "names": [
+    "lumreels-short-01"
+   ],
+   "sources": [
+    "briefs/lumreels-short-01.json",
+    "tracker/publications.json"
+   ],
+   "status": "covered",
+   "videos": [
+    "lumreels-short-01"
+   ]
+  },
   "manimgx": {
    "keys": [],
    "names": [
@@ -981,7 +1100,9 @@
     "MoneyPrinterTurbo"
    ],
    "sources": [
-    "briefs/repo-moneyprinterturbo-01.json"
+    "briefs/repo-moneyprinterturbo-01.json",
+    "tracker/publications.json",
+    "tracker/render-attempts.json"
    ],
    "status": "covered",
    "videos": [
@@ -1013,6 +1134,21 @@
    "status": "rendered",
    "videos": [
     "repo-motion2code-01"
+   ]
+  },
+  "mroffice": {
+   "keys": [],
+   "names": [
+    "mroffice-01",
+    "MR Office"
+   ],
+   "sources": [
+    "briefs/tool-mroffice-01.json",
+    "tracker/publications.json"
+   ],
+   "status": "covered",
+   "videos": [
+    "tool-mroffice-01"
    ]
   },
   "muse01": {
@@ -1256,6 +1392,21 @@
     "tool-openmontage-01"
    ]
   },
+  "opentune": {
+   "keys": [],
+   "names": [
+    "opentune-01",
+    "OpenTune"
+   ],
+   "sources": [
+    "briefs/tool-opentune-01.json",
+    "tracker/publications.json"
+   ],
+   "status": "covered",
+   "videos": [
+    "tool-opentune-01"
+   ]
+  },
   "paperorchestra": {
    "keys": [],
    "names": [
@@ -1269,6 +1420,21 @@
    "status": "covered",
    "videos": [
     "repo-paper-orchestra-01"
+   ]
+  },
+  "phonebox": {
+   "keys": [],
+   "names": [
+    "phonebox-01",
+    "PhoneBox"
+   ],
+   "sources": [
+    "briefs/repo-phonebox-01.json",
+    "tracker/publications.json"
+   ],
+   "status": "covered",
+   "videos": [
+    "repo-phonebox-01"
    ]
   },
   "pikaflex": {
@@ -1460,6 +1626,21 @@
    "status": "covered",
    "videos": [
     "repo-removemacai-01"
+   ]
+  },
+  "rgbmocap": {
+   "keys": [],
+   "names": [
+    "rgbmocap-01",
+    "RGB MoCap"
+   ],
+   "sources": [
+    "briefs/tool-rgbmocap-01.json",
+    "tracker/publications.json"
+   ],
+   "status": "covered",
+   "videos": [
+    "tool-rgbmocap-01"
    ]
   },
   "sand3d": {

@@ -63,6 +63,21 @@ def sha256_file(path: Path) -> str:
     import hashlib
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
+
+#: The honest note about Buffer thumbnails. Buffer's post state exposes no thumbnail or image
+#: field at all (`assets` is a list of `{mimeType, source}`), so the cover reaches Facebook and
+#: Instagram only because the cover is decoded frame zero of the ingested video and Buffer
+#: derives its own thumbnail from it. The verifiable assertion is therefore the media digest
+#: plus the frame-zero contract - not a thumbnail field that does not exist.
+THUMBNAIL_SOURCE_NOTE = ("Buffer derives the thumbnail; the API exposes no thumbnail field. "
+                          "The approved cover is verified as decoded frame 0 of the ingested "
+                          "release asset.")
+
+#: The frame-zero contract: the cover must be decoded frame 0, and the decoded frame must be
+#: within this mean absolute RGB error of the cover art. The error is not zero because frame.jpg
+#: is a lossy re-encode of the cover; ~1/255 is the expected value.
+FRAME0_MAX_RGB_ERROR = 5.0
+
 CONFIRM = "OWNER_APPROVED_PUBLISH"
 LEAD_HOURS = 3  # the direct-Short admission gate: never schedule closer than this
 SLOT_GAP_MINUTES = 30
@@ -139,6 +154,81 @@ def release_url(plan: dict, name: str) -> str:
             f"{plan['release_tag']}/{name}")
 
 
+# ------------------------------------------------------- media / cover verification
+def fetch_release_digest(url: str) -> str:
+    """sha256 of the bytes at a public URL - the bytes Buffer actually ingests.
+
+    Buffer has no media-upload mutation: it fetches the release asset URL when the post is
+    created, and a scheduled post keeps the bytes it ingested. Fetching the same URL here and
+    hashing it proves that the asset on the release is the approved master, byte for byte.
+    """
+    import hashlib
+    import urllib.request
+    request = urllib.request.Request(url, headers={"User-Agent": "hypeless-publish/1"})
+    token = gh_token()
+    if token:
+        request.add_header("Authorization", "Bearer " + token)
+    digest = hashlib.sha256()
+    with urllib.request.urlopen(request, timeout=180) as response:
+        while True:
+            chunk = response.read(1024 * 1024)
+            if not chunk:
+                break
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def frame0_contract(manifest: dict) -> list[str]:
+    """Problems with the manifest's frame-zero/cover contract. Empty list = the contract holds.
+
+    The approved cover must be decoded frame zero of the master (the purpose-made cover, not a
+    frame grab), the render QA must say so, and the decoded frame must be within the lossy
+    re-encode tolerance of the cover art.
+    """
+    problems: list[str] = []
+    cover = manifest.get("cover") or {}
+    frame0 = cover.get("frame0") or {}
+    if frame0.get("cover_frame") != 0:
+        problems.append(f"cover frame0: {frame0.get('cover_frame')!r} (the approved cover must be "
+                        "decoded frame zero)")
+    error = frame0.get("decoded_mean_abs_rgb_error")
+    try:
+        error = float(error)
+    except (TypeError, ValueError):
+        problems.append(f"cover frame0: decoded_mean_abs_rgb_error is {error!r} (not a number)")
+    else:
+        if error > FRAME0_MAX_RGB_ERROR:
+            problems.append(f"cover frame0: decoded_mean_abs_rgb_error {error} > "
+                            f"{FRAME0_MAX_RGB_ERROR} (the decoded frame 0 is not the approved cover)")
+    checks = (manifest.get("qa") or {}).get("checks") or {}
+    if checks.get("dedicated_cover_frame0") is not True:
+        problems.append("qa.checks.dedicated_cover_frame0 is not true")
+    if checks.get("frame0_visible") is not True:
+        problems.append("qa.checks.frame0_visible is not true")
+    if not cover.get("sha256"):
+        problems.append("cover.sha256 is missing from the manifest")
+    return problems
+
+
+def check_kit_cover(kit: Path, manifest: dict) -> tuple[list[str], str | None]:
+    """The frame-zero contract plus the cover file's own digest.
+
+    -> (problems, cover digest). The digest is the approved cover art's sha256, which is what
+    the YouTube thumbnail read-back compares against.
+    """
+    problems = frame0_contract(manifest)
+    cover = kit / "cover.jpg"
+    digest = None
+    if not cover.exists():
+        problems.append(f"cover missing: {cover}")
+        return problems, None
+    digest = "sha256:" + sha256_file(cover)
+    stated = (manifest.get("cover") or {}).get("sha256")
+    if stated and stated != digest:
+        problems.append(f"cover digest: manifest says {stated} but cover.jpg is {digest}")
+    return problems, digest
+
+
 # --------------------------------------------------------------------------- gates
 def preflight(video_id: str, plan: dict) -> list[str]:
     """Every gate that must pass before a platform is touched. Returns problems."""
@@ -181,6 +271,15 @@ def preflight(video_id: str, plan: dict) -> list[str]:
             check_manifest(load_json(manifest_path), video_id)
         except Exception as exc:
             problems.append(f"kit manifest gate: {exc}")
+        # 4b. the frame-zero cover contract: the approved cover must be decoded frame zero.
+        # This is the assertion that covers Facebook/Instagram too - their thumbnail is derived
+        # from the ingested video, whose frame zero IS the approved cover.
+        try:
+            manifest = load_json(manifest_path)
+            cover_problems, _digest = check_kit_cover(kit, manifest)
+            problems += cover_problems
+        except Exception as exc:
+            problems.append(f"cover/frame0 check failed to run: {exc}")
 
     # 5. cover + outro evidence
     for kind, rel in (("cover", f"research/production/cover-receipts/{video_id}.json"),
@@ -408,6 +507,11 @@ def step_buffer(plan: dict, video_id: str) -> dict:
         receipts[platform] = post.get("id")
         print(f"[buffer] {platform}: post {post.get('id')} scheduled for {post.get('dueAt')}")
 
+    # The media the posts will show: fetch the release asset ONCE and hash it. Buffer ingests
+    # exactly these bytes when it creates the post, so the digest proves the scheduled post
+    # carries the approved master (and therefore the approved cover as its frame zero).
+    media = verify_release_media(plan, video_id)
+
     # read back: a create response is not proof
     _, posts = client.state()
     by_id = {p["id"]: p for p in posts}
@@ -423,7 +527,45 @@ def step_buffer(plan: dict, video_id: str) -> dict:
         out[platform] = {"buffer_post_id": pid, "status": live.get("status"),
                          "due_at": live.get("dueAt"), "media_url": url}
         print(f"[buffer] {platform}: read-back OK {pid} {live.get('status')} {live.get('dueAt')}")
+    out["media"] = media
     return out
+
+
+def verify_release_media(plan: dict, video_id: str) -> dict:
+    """Prove that the bytes Buffer ingests are the approved master, and that their frame zero
+    is the approved cover.
+
+    -> a dict with `media_digest_verified`, `frame0_is_approved_cover`, `cover_digest` and an
+    honest `thumbnail_source` note. A mismatch raises: a post carrying the wrong bytes is a
+    production failure, not a receipt detail.
+    """
+    kit = Path(plan["kit"])
+    mp4 = kit / f"{video_id}.mp4"
+    if not mp4.exists():
+        raise SystemExit(f"[media] kit has no master MP4: {mp4}")
+    local = sha256_file(mp4)
+    url = release_url(plan, f"{video_id}.mp4")
+    remote = fetch_release_digest(url)
+    verified = local == remote
+    if not verified:
+        raise SystemExit(f"[media] release asset digest mismatch: the local master is {local} but "
+                         f"the asset Buffer ingests is {remote} ({url})")
+
+    manifest_path = kit / "manifest.json"
+    manifest = load_json(manifest_path) if manifest_path.exists() else {}
+    problems, cover_digest = check_kit_cover(kit, manifest)
+    if problems:
+        raise SystemExit("[media] the frame-zero cover contract does not hold: "
+                         + "; ".join(problems))
+    print(f"[media] release asset digest verified ({local[:16]}…); frame 0 is the approved cover")
+    return {
+        "media_digest_verified": True,
+        "media_digest": "sha256:" + local,
+        "media_url": url,
+        "frame0_is_approved_cover": True,
+        "cover_digest": cover_digest,
+        "thumbnail_source": THUMBNAIL_SOURCE_NOTE,
+    }
 
 
 def step_youtube(plan: dict, video_id: str) -> dict:
@@ -458,8 +600,12 @@ def read_journal(video_id: str) -> dict:
         return {"error": str(exc)}
 
 
-def step_verify(plan: dict, video_id: str) -> dict:
-    """Read every platform back and write the local receipt."""
+def step_verify(plan: dict, video_id: str, media: dict | None = None) -> dict:
+    """Read every platform back and write the local receipt.
+
+    `media` is the verification the Buffer step already made (the release-asset digest and the
+    frame-zero cover contract). It is reused so the asset is fetched once per run, not twice.
+    """
     out = {"video_id": video_id, "publish_at": plan["publish_at"], "verified": True}
 
     if plan["buffer_platforms"]:
@@ -481,6 +627,26 @@ def step_verify(plan: dict, video_id: str) -> dict:
                                                      "due_at": p.get("dueAt"), "media_url": url}
                              for p in found}
             print(f"[verify] Buffer: {len(found)} posts scheduled at {plan['publish_at']}")
+        # The media the scheduled posts carry: the release-asset digest must equal the approved
+        # master's digest, and that master's frame zero must be the approved cover. This is the
+        # verifiable form of "Buffer's Facebook/Instagram posts use the cover": Buffer derives
+        # its thumbnail from the ingested video, whose frame zero IS the approved cover.
+        try:
+            media = media or verify_release_media(plan, video_id)
+            out.update(media)
+            for entry in (out.get("buffer") or {}).values():
+                entry.update({
+                    "media_digest_verified": media["media_digest_verified"],
+                    "frame0_is_approved_cover": media["frame0_is_approved_cover"],
+                    "cover_digest": media["cover_digest"],
+                    "thumbnail_source": media["thumbnail_source"],
+                })
+        except SystemExit as exc:
+            out["verified"] = False
+            out["buffer_error"] = str(exc)
+        except Exception as exc:
+            out["verified"] = False
+            out["buffer_error"] = f"release media verification failed: {exc}"
 
     if plan["youtube_native"]:
         journal = read_journal(video_id)
@@ -591,7 +757,10 @@ def main() -> int:
     elif plan["youtube_native"]:
         print("[youtube] already done: run " + str(state["steps"]["youtube"].get("run_id")))
 
-    result = step_verify(plan, args.video_id)
+    # The release-asset verification (media digest + frame-zero cover contract) is made once, in
+    # the Buffer step, and reused here so the asset is not fetched twice.
+    media = ((state.get("steps", {}).get("buffer") or {}).get("posts") or {}).get("media")
+    result = step_verify(plan, args.video_id, media=media)
     if not result.get("verified"):
         raise SystemExit("verification failed: " + json.dumps(result))
     print("\nPUBLISHED AND VERIFIED")

@@ -12,7 +12,18 @@ Brief schema:
           "youtube": {"title": "...", "description": "...", "hashtags": ["#Shorts", ...], "tags": ["...", ...]},
           "tiktok": {"caption": "...", "hashtags": [...]}, "instagram": {"caption": "...", "hashtags": [...]},
           "facebook": {"caption": "...", "hashtags": [...]}, "x": {"text": "...", "hashtags": [...]},
-          "onscreen_first3s": "AI MODS ANY PC GAME"}   # optional (else the hook scene headline)
+          "onscreen_first3s": "AI MODS ANY PC GAME",   # optional (else the hook scene headline)
+          "answer_pack": {"answer": "...", "entity": "...", "facts": ["...", "...", "..."],
+                          "summary": "..."}}            # AIO / GEO / LLMO layer (contract_version 2)
+
+PLATFORM STATUS (owner 2026-12-05): this system publishes **Facebook + Instagram** (Buffer) and
+**YouTube** (native direct-Shorts). TikTok and X are packaged for completeness only - there is no
+publish path for them, so their copy is never posted. SP120 reports that status as a warning.
+
+The answer pack is the metadata layer for answer engines (AIO), generative engines (GEO) and
+language models (LLMO): one direct answer, one entity line, exactly three citable facts and a
+short summary. It is opt-in per brief: a brief with "contract_version": 2 MUST carry it
+(SP200 is an error), an older brief only gets a warning, so nothing already approved changes.
 """
 import json
 import re
@@ -62,10 +73,156 @@ RULE_IDS = {
     "SP102": ("error", "youtube: description first line is a full sentence of 60+ chars that names the keyword"),
     "SP103": ("error", "links: only the YouTube description carries one link (the tool page); no link in any other platform's copy"),
     "SP104": ("error", "hashtags: at least one hashtag built from the keyword (e.g. #aivoicecloning)"),
+    # The answer pack (owner 2026-12-05): the same copy has to work for search, for answer engines
+    # (AIO), for generative engines (GEO) and for language models (LLMO). That needs one more
+    # artifact: a direct answer, an entity line, citable facts and a short summary.
+    "SP200": ("error", "seo.answer_pack present (answer, entity, facts, summary)"),
+    "SP201": ("error", "answer pack: the answer is one sentence of 40-200 chars that names the keyword"),
+    "SP202": ("error", "answer pack: the entity line states what the tool is and names the keyword"),
+    "SP203": ("error", "answer pack: exactly three citable facts"),
+    "SP204": ("error", "answer pack: a fact is a plain attributable statement (no marketing adjectives, no link)"),
+    "SP205": ("warning", "answer pack: a fact carries no number - a specific number makes a fact citable"),
+    "SP206": ("error", "answer pack: the summary is 2-4 sentences, 80-700 chars, no link"),
+    "SP207": ("error", "answer pack: the answer sentence is in the YouTube description's first 200 chars (answer-first)"),
+    "SP208": ("warning", "answer pack: the Instagram/Facebook caption does not carry the answer sentence"),
+    "SP209": ("error", "answer pack: no links, credits or legal terms in the answer pack"),
+    "SP210": ("warning", "answer pack: the answer is not the description's first line"),
+    # Packaging status (owner 2026-12-05): TikTok and X are packaged for completeness. This system
+    # publishes Facebook + Instagram (Buffer) and YouTube (native) only - there is no publish path
+    # for TikTok or X, so their copy is never posted.
+    "SP120": ("warning", "tiktok/x are packaged but this system has no publish path for them (Buffer: Facebook+Instagram, YouTube: native)"),
 }
 
 # Viewer-benefit first (owner rule 2026-10-18, PLAYBOOK §9): legal detail goes below the fold.
 LEGAL = re.compile(r"\b(licen[cs]e[ds]?|mit|apache|gpl|agpl|lgpl|bsd|mpl|openrail)\b", re.I)
+
+# The answer pack (AIO / GEO / LLMO). A fact that carries a marketing adjective is not citable -
+# an answer engine needs a plain, attributable statement.
+MARKETING = re.compile(
+    r"\b(powerful|revolutionary|game[- ]?changing|seamless|cutting[- ]edge|state[- ]of[- ]the[- ]art|"
+    r"best[- ]in[- ]class|effortless|blazing|incredible|amazing|ultimate|perfect|magic(?:al)?|"
+    r"stunning|beautiful|unbeatable|insanely|supercharge|transform(?:s|ative)?|next[- ]gen)\b", re.I)
+
+#: The brief/plan contract version that turns the answer pack from a warning into a gate.
+ANSWER_PACK_CONTRACT = 2
+
+
+def _sentences(text: str) -> list[str]:
+    """Split a copy block into sentences (a final period is optional)."""
+    parts = re.split(r"(?<=[.!?])\s+", (text or "").strip())
+    return [p.strip() for p in parts if p.strip()]
+
+
+def _pack_text(pack: dict) -> str:
+    """Every string in the answer pack, flattened for the link/credit/legal scan."""
+    out = []
+    for key in ("answer", "entity", "summary"):
+        out.append(str(pack.get(key) or ""))
+    facts = pack.get("facts")
+    if isinstance(facts, list):
+        out.extend(str(f) for f in facts)
+    return "\n".join(out)
+
+
+def check_answer_pack(brief: dict, seo: dict, kws: list[str], primary: str, add) -> None:
+    """Validate the answer pack: the AIO / GEO / LLMO metadata layer.
+
+    The pack is opt-in per brief: `"contract_version": 2` in the brief (copied from the plan) makes
+    it mandatory (SP200 is an ERROR); an older brief without the contract only gets a warning, so
+    briefs, receipts and approvals that predate this layer are untouched.
+    """
+    try:
+        contract = int(brief.get("contract_version") or 0)
+    except (TypeError, ValueError):
+        contract = 0
+    pack = seo.get("answer_pack")
+    if not isinstance(pack, dict) or not pack:
+        # Opt-in: a brief that declares contract_version 2 is blocked without the pack; an older
+        # brief only gets a warning, so nothing already approved changes.
+        sev = "error" if contract >= ANSWER_PACK_CONTRACT else "warning"
+        add("SP200", "seo.answer_pack missing - an AIO/GEO/LLMO answer pack "
+                     "(answer, entity, 3 facts, summary) is required when the brief declares "
+                     f"contract_version {ANSWER_PACK_CONTRACT}", sev)
+        return
+
+    answer = str(pack.get("answer") or "").strip()
+    entity = str(pack.get("entity") or "").strip()
+    summary = str(pack.get("summary") or "").strip()
+    facts = pack.get("facts")
+    facts = facts if isinstance(facts, list) else []
+
+    # SP201 the answer: one sentence, 40-200 chars, names the keyword.
+    if not (40 <= len(answer) <= 200):
+        add("SP201", f"answer pack: the answer is {len(answer)} chars; it must be 40-200")
+    if len(_sentences(answer)) != 1:
+        add("SP201", "answer pack: the answer must be ONE sentence")
+    if primary and not has_kw(answer, [primary]):
+        add("SP201", f"answer pack: the answer does not name the keyword '{primary}'")
+
+    # SP202 the entity line: what the tool IS, and it names the keyword.
+    if primary and not has_kw(entity, [primary]):
+        add("SP202", f"answer pack: the entity line does not name the keyword '{primary}'")
+    if not re.search(r"\bis (a|an)\b", entity, re.I):
+        add("SP202", "answer pack: the entity line must state what the tool is ('<keyword> is a ...')")
+
+    # SP203 exactly three citable facts.
+    if len(facts) != 3:
+        add("SP203", f"answer pack: {len(facts)} facts; exactly 3 citable facts are required")
+
+    # SP204/SP205 each fact: plain, attributable, and specific.
+    for i, fact in enumerate(facts, 1):
+        text = str(fact or "").strip()
+        if not text:
+            add("SP204", f"answer pack: fact {i} is empty")
+            continue
+        if not text.endswith((".", "!", "?")):
+            add("SP204", f"answer pack: fact {i} is not a complete statement")
+        if MARKETING.search(text):
+            add("SP204", f"answer pack: fact {i} uses a marketing adjective - an answer engine "
+                         "needs a plain attributable fact")
+        if re.search(r"https?://|\b[\w-]+\.(com|io|dev|ai|org)/", text):
+            add("SP204", f"answer pack: fact {i} contains a link - a citable fact is a statement, "
+                         "not a pointer")
+        if not re.search(r"\d", text):
+            add("SP205", f"answer pack: fact {i} carries no number - a specific number makes a "
+                         "fact citable")
+
+    # SP206 the summary: 2-4 sentences, 80-700 chars, no link.
+    ns = len(_sentences(summary))
+    if not (2 <= ns <= 4):
+        add("SP206", f"answer pack: the summary is {ns} sentences; it must be 2-4")
+    if not (80 <= len(summary) <= 700):
+        add("SP206", f"answer pack: the summary is {len(summary)} chars; it must be 80-700")
+
+    # SP209 nothing in the pack is a link, a credit line or a legal term.
+    whole = _pack_text(pack)
+    if re.search(r"https?://|\b[\w-]+\.(com|io|dev|ai|org)/", whole):
+        add("SP209", "answer pack: contains a link - the answer pack is for engines, not for clicks")
+    if CREDIT_TEXT.search(whole):
+        add("SP209", "answer pack: contains a credit/capture note - credits live in the kit")
+    if LEGAL.search(whole):
+        add("SP209", "answer pack: contains a licence/legal term - keep legal detail out of the "
+                     "answer layer")
+
+    # SP207/SP210 answer-first: the answer sentence is the first thing the description says.
+    yt = (seo.get("youtube") or {})
+    desc = str(yt.get("description") or "")
+    if answer:
+        flat_ans = " ".join(norm(answer).split())
+        flat_desc = " ".join(norm(desc).split())
+        if flat_ans and flat_ans not in flat_desc[:200]:
+            add("SP207", "answer pack: the answer sentence is not in the first 200 chars of the "
+                         "YouTube description (answer-first)")
+        first_line = desc.split("\n")[0]
+        if " ".join(norm(first_line).split()) != flat_ans:
+            add("SP210", "answer pack: the answer is not the description's first line")
+
+    # SP208 the social captions carry the answer too (a caption-only reader still gets it).
+    for plat in ("instagram", "facebook"):
+        cap = str((seo.get(plat) or {}).get("caption") or "")
+        if answer and cap:
+            if " ".join(norm(answer).split()) not in " ".join(norm(cap).split()):
+                add("SP208", f"answer pack: the {plat} caption does not carry the answer sentence")
 
 
 def norm(s):
@@ -106,8 +263,8 @@ def check(brief_path_or_text):
     kws = [k for k in kws if k]
     errors, warns, findings, blocks = [], [], [], []
 
-    def add(code, message):
-        severity = RULE_IDS[code][0]
+    def add(code, message, severity=None):
+        severity = severity or RULE_IDS[code][0]
         (errors if severity == "error" else warns).append(f"[{code}] {message}")
         findings.append({"id": code, "severity": severity, "message": message})
 
@@ -197,6 +354,14 @@ def check(brief_path_or_text):
         p = seo.get(plat) or {}
         if primary and p.get("hashtags") and not kw_tag_ok(p["hashtags"], primary):
             add("SP104", f"hashtags: {plat} has no hashtag built from the keyword")
+    # The AIO/GEO/LLMO answer pack (opt-in per brief via contract_version).
+    check_answer_pack(b, seo, kws, primary, add)
+    # Platform status: TikTok and X are packaged but this system has no publish path for them.
+    packaged_only = [p for p in ("tiktok", "x") if seo.get(p)]
+    if packaged_only:
+        add("SP120", f"packaged but never posted: {', '.join(packaged_only)} - this system "
+                     "publishes Facebook + Instagram (Buffer) and YouTube (native); there is no "
+                     "TikTok or X publish path")
     return bid, errors, warns, findings, b, seo, blocks, spoken5, onscreen
 
 
@@ -206,6 +371,19 @@ def render_report(b, seo, blocks, spoken5, onscreen, errors, warns, findings):
     L = [f"# SEO pack: {b['id']}", "", f"**Primary keyword:** `{seo.get('keyword', '')}` · aliases: {', '.join(seo.get('aliases', [])) or '-'}",
          f"**Triple alignment:** spoken hook \"{spoken5[:90]}…\" · on-screen first 3 s \"{onscreen.strip()}\"", ""]
     names = {"youtube": "YouTube Shorts", "tiktok": "TikTok", "instagram": "Instagram Reels", "facebook": "Facebook Reels", "x": "X"}
+    pack = seo.get("answer_pack")
+    if isinstance(pack, dict) and pack:
+        L += ["## Answer pack (SEO / AIO / GEO / LLMO)", "",
+              "**Direct answer (AIO)**", "```", str(pack.get("answer", "")).strip(), "```", "",
+              "**Entity (GEO)**", "```", str(pack.get("entity", "")).strip(), "```", "",
+              "**Citable facts**", ""]
+        for fact in (pack.get("facts") or []):
+            L.append(f"- {str(fact).strip()}")
+        L += ["", "**Summary (LLMO)**", "```", str(pack.get("summary", "")).strip(), "```", ""]
+    L += ["## Platform status", "",
+          "- Facebook + Instagram: published through Buffer",
+          "- YouTube: published natively (direct Shorts)",
+          "- TikTok / X: packaged only - this system has no publish path for them", ""]
     for plat, p, text, tags in blocks:
         L += [f"## {names[plat]}", ""]
         if plat == "youtube":
