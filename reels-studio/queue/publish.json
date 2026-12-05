@@ -1249,7 +1249,6 @@
       "asset_size": 66013656,
       "brief_sha256": "926b8aaba1f80bac84c39417576e356bcaf75a2e2f17c149f84f8f39f5798774",
       "category": "repo",
-      "cover_reviewed_at": "2026-12-04T12:31:04Z",
       "cover_sha256": "sha256:f7eaa8a2e598bee22538f13e60502c945338a11fd90f073588f91385802da924",
       "expires_at": "2026-12-17T23:59:00Z",
       "kit_asset_id": 832003331,
@@ -1257,8 +1256,7 @@
       "media_path": "media/832003129/lumreels-short-01.mp4",
       "platforms": [
         "facebook",
-        "instagram",
-        "youtube"
+        "instagram"
       ],
       "priority": 100,
       "release_tag": "renders-2026-11-06-lumreels-short-01-r2",
@@ -1269,42 +1267,42 @@
         "run_id": null,
         "source": "release-digest"
       },
-      "reviewed_at": "2026-12-04T12:31:18Z",
+      "reviewed_at": "2026-12-04T12:19:46Z",
       "title": "LumReels AI video styles: Styles are written guidance",
       "video_id": "lumreels-short-01",
       "youtube_ai_generated": false
     },
     {
-      "added_at": "2026-12-04T18:29:09Z",
+      "added_at": "2026-12-05T12:09:17Z",
       "approval": "approved",
-      "approved_cover_sha": "sha256:8dba2e2d95694d3671b82af057da9f1be8174a1d8de4ef3c9661e7bb97dd76ba",
-      "approved_panel_sha": "c9f45b5d7d6b4f3f9bcb88a4adf2246ba2bd6a32d6f27ca746f4809d84384b91",
-      "asset_digest": "sha256:65259569d460fd6f2fbc9a9eec98e93252b097bd98128e06bd2e480b6f6cd638",
-      "asset_id": 833374803,
-      "asset_size": 13566040,
-      "brief_sha256": "82ae43f617baa1659f251936cbdb8f6a99e8fbf9cca3508328c71f3919a2f0ce",
-      "category": "repo",
-      "cover_reviewed_at": "2026-12-04T18:48:22Z",
-      "cover_sha256": "sha256:8dba2e2d95694d3671b82af057da9f1be8174a1d8de4ef3c9661e7bb97dd76ba",
-      "expires_at": "2026-12-11T05:00:00Z",
-      "kit_asset_id": 833376822,
-      "kit_digest": "sha256:0349a274ba46b3c3a32c48a8d2c01fc484179acc4d09def9f1924106863d942e",
-      "media_path": "media/833374803/cicada.mp4",
+      "approved_cover_sha": "sha256:0ce66ef2d1d8ffcdb52cf7f11771e40fb070fb529538cf3cddcd3150164b7c3b",
+      "approved_panel_sha": "11731f02f6fe1b16332ca711ed7085fd429da6678e3f1a4b4d472a744c8d6eed",
+      "asset_digest": "sha256:1cfcdd7044c0990b818156cb3df51f71e64b18bbe44b27ab093cd4e94941f071",
+      "asset_id": 836546748,
+      "asset_size": 9214724,
+      "brief_sha256": "c5c428ca53dee5df76754bb02472ecad28a15b4b26df5d8cc220298b9132cae6",
+      "category": "tool",
+      "cover_sha256": "sha256:0ce66ef2d1d8ffcdb52cf7f11771e40fb070fb529538cf3cddcd3150164b7c3b",
+      "expires_at": "2026-12-12T23:59:00Z",
+      "kit_asset_id": 836546855,
+      "kit_digest": "sha256:ff6a78922a7f384566424bc4ecd06ea50df665bc761df09da73d2be6a67f4be8",
+      "media_path": "media/836546748/weftcut-short-01.mp4",
       "platforms": [
-        "youtube"
+        "facebook",
+        "instagram"
       ],
       "priority": 100,
-      "release_tag": "renders-2026-12-04-cicada-r2",
+      "release_tag": "renders-2026-11-06-r2",
       "review": {
         "cover_sha256": null,
-        "mp4_bytes": 13566040,
-        "mp4_sha256": "65259569d460fd6f2fbc9a9eec98e93252b097bd98128e06bd2e480b6f6cd638",
+        "mp4_bytes": 9214724,
+        "mp4_sha256": "1cfcdd7044c0990b818156cb3df51f71e64b18bbe44b27ab093cd4e94941f071",
         "run_id": null,
         "source": "release-digest"
       },
-      "reviewed_at": "2026-12-04T18:54:06Z",
-      "title": "Cicada: live interpreting for every call",
-      "video_id": "cicada",
+      "reviewed_at": "2026-12-05T12:09:37Z",
+      "title": "WeftCut: Checkpoints, Diffs, and Reverts",
+      "video_id": "weftcut-short-01",
       "youtube_ai_generated": false
     }
   ],
