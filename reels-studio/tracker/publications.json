@@ -1,6 +1,21 @@
 {
   "cooldown_until": null,
   "records": {
+    "cicada:youtube": {
+      "buffer_post_id": "6b1365ea232cb9aabf20a0a6",
+      "channel_id": "6ac904af6a5c39ccb662a01f",
+      "due_at": "2026-12-05T01:15:21.000Z",
+      "external_url": "https://www.youtube.com/shorts/IvF1UqOIFGw",
+      "media_url": "https://zainkhan122.github.io/yt-tts/media/833374803/cicada.mp4",
+      "platform": "youtube",
+      "sent_at": "2026-12-05T01:15:21.000Z",
+      "source": "Buffer history reconciliation; no createPost sent",
+      "state": "sent",
+      "text": "Cicada listens to your call's system audio and writes live bilingual subtitles on screen, with no bot in the meeting. Hold one key and your reply comes back translated inside the call, and notes with a summary and to-dos are written for you. The written notes need an AI service key. Get the app and the code: https://github.com/wquguru/cicada #shorts #cicada #liveinterpreter #livesubtitles #simultaneousinterpreting",
+      "title": "Cicada: live interpreting for every call",
+      "updated_at": "2026-12-05T08:05:19Z",
+      "video_id": "cicada"
+    },
     "claude-motion-rebuild:facebook": {
       "attempts": 1,
       "buffer_post_id": "6b07598db96dd8d351657435",
@@ -327,7 +342,7 @@
       "category": "repo",
       "channel_id": "6ac8fe8d6a5c39ccb6623485",
       "due_at": "2026-12-04T23:09:00.000Z",
-      "external_url": null,
+      "external_url": "https://www.facebook.com/reel/1450294427269153/",
       "media_ref": {
         "asset_digest": "sha256:e5264c65cffeda5172398a7b7f8b2602ed173c06893d1d6cfca4a96ecd63c570",
         "asset_id": 832003129,
@@ -342,11 +357,11 @@
       "notify_subscribers": false,
       "payload_sha256": "fefc2a4ac2700ff8ac15bd9052ce628ab7964e0734912df11f3d9d9e1d7070a2",
       "platform": "facebook",
-      "sent_at": null,
-      "state": "scheduled",
+      "sent_at": "2026-12-04T23:09:26.973Z",
+      "state": "sent",
       "text": "LumReels AI video styles: Styles are written guidance covering palette, fonts. Styles are written guidance covering palette, fonts, layout, and beat timing. Without an AI scene writer, a job waits for an outside agent to submit its scene. Would you let AI code your next video? Comment SCENE and follow Hypeless.\n\nAI-generated narration.\n\n#LumReelsAIVideoStyles #LumReels #AIVideoGeneration #HTMLScenes #HyperFrames",
       "title": "LumReels AI video styles: Styles are written guidance",
-      "updated_at": "2026-12-04T12:28:24Z",
+      "updated_at": "2026-12-05T08:05:19Z",
       "verified_at": "2026-12-04T12:28:30Z",
       "video_id": "lumreels-short-01"
     },
@@ -356,7 +371,7 @@
       "category": "repo",
       "channel_id": "6ac8fe316a5c39ccb66231cb",
       "due_at": "2026-12-04T23:09:00.000Z",
-      "external_url": null,
+      "external_url": "https://www.instagram.com/reel/Dgi2b0zJJ5R/",
       "media_ref": {
         "asset_digest": "sha256:e5264c65cffeda5172398a7b7f8b2602ed173c06893d1d6cfca4a96ecd63c570",
         "asset_id": 832003129,
@@ -371,12 +386,27 @@
       "notify_subscribers": false,
       "payload_sha256": "ccfe0372cd99f4a9c9bcfade360e7e1da6b97fa6d673a914b16354bdbb71f215",
       "platform": "instagram",
-      "sent_at": null,
-      "state": "scheduled",
+      "sent_at": "2026-12-04T23:10:01.508Z",
+      "state": "sent",
       "text": "LumReels AI video styles: Styles are written guidance covering palette, fonts. Styles are written guidance covering palette, fonts, layout, and beat timing. Without an AI scene writer, a job waits for an outside agent to submit its scene. Would you let AI code your next video? Comment SCENE and follow Hypeless.\n\n#LumReelsAIVideoStyles #LumReels #AIVideoGeneration #HTMLScenes #HyperFrames",
       "title": "LumReels AI video styles: Styles are written guidance",
-      "updated_at": "2026-12-04T12:28:27Z",
+      "updated_at": "2026-12-05T08:05:19Z",
       "verified_at": "2026-12-04T12:28:30Z",
+      "video_id": "lumreels-short-01"
+    },
+    "lumreels-short-01:youtube": {
+      "buffer_post_id": "6b134860d0c845bea2097979",
+      "channel_id": "6ac904af6a5c39ccb662a01f",
+      "due_at": "2026-12-04T23:09:20.000Z",
+      "external_url": "https://www.youtube.com/shorts/S8P96FpuLw0",
+      "media_url": "https://zainkhan122.github.io/yt-tts/media/832003129/lumreels-short-01.mp4",
+      "platform": "youtube",
+      "sent_at": "2026-12-04T23:09:20.000Z",
+      "source": "Buffer history reconciliation; no createPost sent",
+      "state": "sent",
+      "text": "LumReels AI video styles: Styles are written guidance covering palette, fonts. Styles are written guidance covering palette, fonts, layout, and beat timing. The generator creates a new HTML scene for the supplied content and style. Without an AI scene writer, a job waits for an outside agent to submit its scene. Would you let AI code your next video? Comment SCENE and follow Hypeless. https://github.com/lumtekvn/lumreels/blob/da4c683292a8bc37acbee4e4faffe7ccd9099bb1/README.md\n\n#Shorts #LumReelsAIVideoStyles #LumReels #AIVideoGeneration #HTMLScenes",
+      "title": "LumReels AI video styles: Styles are written guidance",
+      "updated_at": "2026-12-05T08:05:19Z",
       "video_id": "lumreels-short-01"
     },
     "meta-hackathon-credits-01:facebook": {
