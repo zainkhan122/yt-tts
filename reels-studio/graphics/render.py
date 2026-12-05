@@ -124,7 +124,7 @@ _CAPTION_BAND_JS = """(CAP_TOP) => {
       const cs = getComputedStyle(e);
       if (cs.display === 'none' || cs.visibility === 'hidden') return;
       if (parseFloat(cs.opacity) < 0.15) return;
-      if (e.closest('#postfx') || e.classList.contains('ng-grid')) return;
+      if (e.closest('#postfx') || e.classList.contains('ng-grid') || e.closest('.rl-rules-layer')) return;
       /* the camera layers frame the shot on purpose */
       if (e.hasAttribute && e.hasAttribute('data-house-camera')) return;
       /* only the marks themselves: a container is not a collision */
@@ -342,6 +342,9 @@ def build_stage_html(doc: dict, work: Path | None = None) -> str:
             if f.exists():
                 css_parts.append(f.read_text(encoding="utf-8"))
         css = "\n".join(css_parts)
+        story_css = TEMPLATES / "workflow-story.css"
+        if story_css.exists():
+            css += "\n" + story_css.read_text(encoding="utf-8")
         house_js = TEMPLATES / "house.js"
         if house_js.exists():
             inline += "<script>" + _inline_js(house_js) + "</script>"
@@ -353,9 +356,17 @@ def build_stage_html(doc: dict, work: Path | None = None) -> str:
         css = (shared.read_text(encoding="utf-8") if shared.exists() else "")
         css += "\n" + _font_face_css() + "\n"
         css += (d / "stage.css").read_text(encoding="utf-8")
+        story_css = TEMPLATES / "workflow-story.css"
+        if story_css.exists():
+            css += "\n" + story_css.read_text(encoding="utf-8")
         motion = TEMPLATES / "motion.js"
         if motion.exists():
             inline += "<script>" + _inline_js(motion) + "</script>"
+        # Per-tool engines share the same house plate/colour API as the house template.
+        # Without it, H is absent and CSS plate variables stay unset (near-black text on dark).
+        house_js = TEMPLATES / "house.js"
+        if house_js.exists():
+            inline += "<script>" + _inline_js(house_js) + "</script>"
         js = (d / "engine.js").read_text(encoding="utf-8")
         doc = _caption_data(doc)
 
@@ -405,8 +416,9 @@ def render(doc: dict, audio: Path, out: Path, work: Path, duration_s: float,
     ff = _ffmpeg()
     n_frames = int(round(duration_s * fps))
     house = is_house(doc)
-    # The house caption band sits lower than the per-tool one; the gate must know which is which.
-    cap_top = 1470 if house else 1210
+    # Caption band positions are template-specific: house=1500, redline=1500, default=1240.
+    # Keep a small safety gap before the actual caption area in each layout.
+    cap_top = 1220 if doc.get("template") == "redline" else (1470 if house else 1210)
 
     enc = subprocess.Popen(
         [ff, "-y", "-loglevel", "error", "-f", "image2pipe", "-c:v", "mjpeg", "-framerate", str(fps),

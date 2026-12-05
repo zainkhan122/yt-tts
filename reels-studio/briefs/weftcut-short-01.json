@@ -1,0 +1,341 @@
+{
+  "id": "weftcut-short-01",
+  "capture": "captures/weftcut-short-01",
+  "title": "WeftCut: watch an AI agent edit a real video timeline",
+  "niche": "AI tools and video editing",
+  "lang": "en-us",
+  "style": "explainer",
+  "status": "draft",
+  "production_category": "tool",
+  "keywords": [
+    "AI video editing",
+    "MCP server",
+    "open-source video editor",
+    "timeline editing"
+  ],
+  "facts": {
+    "method": "tool's own README and repo page, read on the day of the plan",
+    "limits": "It is still pre-v1, so features and interface may change."
+  },
+  "sources": [
+    "https://github.com/WeftCut/WeftCut/blob/84e797a03469c8df924013cd225c151f763b6fef/README.md",
+    "https://github.com/WeftCut/WeftCut/blob/84e797a03469c8df924013cd225c151f763b6fef/README.md",
+    "https://github.com/WeftCut/WeftCut/blob/84e797a03469c8df924013cd225c151f763b6fef/README.md"
+  ],
+  "lexicon": {
+    "GitHub": "git hub",
+    "Kokoro": "ko-ko-ro",
+    "Claude": "clawed",
+    "GPT": "G P T",
+    "MCP": "M C P",
+    "LLM": "L L M",
+    "API": "A P I",
+    "UI": "U I",
+    "unslop": "un-slop",
+    "UNSLOP": "un-slop",
+    "Unslop": "un-slop"
+  },
+  "verify_before_render": [
+    "Every point cites its source in the plan (weftcut-short-01/plan.json).",
+    "Kit images are drawn from the plan's own visual spec only."
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "clip",
+      "src": "agent-edit-hook.mp4",
+      "in": 0.0,
+      "out": 2.8,
+      "heading": "WEFTCUT: AI EDITS LIVE",
+      "say": "Watch an AI edit your timeline."
+    },
+    {
+      "id": "point1",
+      "type": "clip",
+      "src": "agent-edit-main.mp4",
+      "in": 0.0,
+      "out": 4.9,
+      "say": "Claude, Codex, or Cursor use local MCP to trim B-roll and restyle a lower third while playback runs."
+    },
+    {
+      "id": "point2",
+      "type": "image",
+      "image": "plan-2.jpg",
+      "heading": "REVIEW BEFORE YOU KEEP IT",
+      "sub": "Inspect the diff, approve it, or roll it back.",
+      "say": "Every agent session starts from a checkpoint. Changes shows what was added, removed, or modified; inspect it, approve it, or revert the batch. That gives you a before-and-after trail, not a black-box change.",
+      "focus": [
+        {
+          "box": [
+            0.0,
+            0.254,
+            1.0,
+            0.492
+          ],
+          "at": 0.0,
+          "pad": 1.0
+        },
+        {
+          "box": [
+            0.0,
+            0.274,
+            1.0,
+            0.452
+          ],
+          "at": 2.2,
+          "pad": 1.0
+        }
+      ],
+      "keep_visible": [
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "keep_band": [
+        0.7,
+        0.95
+      ],
+      "card_bottom": 1440
+    },
+    {
+      "id": "point3",
+      "type": "image",
+      "image": "plan-3.jpg",
+      "heading": "CODE BECOMES A CLIP",
+      "sub": "Write a Motif, then edit it on the timeline.",
+      "say": "It can even write motion graphics as code, then place those Motifs on your timeline as editable layers. You can keep adjusting them after they land.",
+      "focus": [
+        {
+          "box": [
+            0.0,
+            0.279,
+            1.0,
+            0.442
+          ],
+          "at": 0.0,
+          "pad": 1.0
+        },
+        {
+          "box": [
+            0.0,
+            0.299,
+            1.0,
+            0.402
+          ],
+          "at": 2.2,
+          "pad": 1.0
+        }
+      ],
+      "keep_visible": [
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "keep_band": [
+        0.7,
+        0.95
+      ],
+      "card_bottom": 1440
+    },
+    {
+      "id": "catch",
+      "type": "flow",
+      "heading": "THE CATCH",
+      "nodes": [
+        "PRE-V1",
+        "FEATURES MAY CHANGE",
+        "CHECK CURRENT RELEASE NOTES"
+      ],
+      "say": "It is still pre-v1, so features and interface may change."
+    },
+    {
+      "id": "cta",
+      "type": "endcard",
+      "keyword": "EDIT",
+      "say": "Follow Hypeless for practical AI tools. Comment EDIT if you want the official project link pinned."
+    }
+  ],
+  "seo": {
+    "keyword": "AI video editor",
+    "onscreen_first3s": "WEFTCUT: AI EDITS LIVE",
+    "youtube": {
+      "title": "AI Video Editor: WeftCut Lets Agents Edit Live",
+      "description": "AI video editor WeftCut puts an external agent on a real timeline over local MCP. Watch edits land during playback, then review the checkpoint and Changes diff. It is still pre-v1, so features and UI may change. Source: https://github.com/WeftCut/WeftCut #Shorts #VideoEditing #MCP #OpenSource",
+      "tags": [
+        "AI video editing agent",
+        "AI video editor",
+        "MCP video editing",
+        "WeftCut",
+        "open source video editor"
+      ],
+      "hashtags": [
+        "#Shorts",
+        "#WeftCut",
+        "#AIVideoEditor",
+        "#VideoEditing",
+        "#OpenSource"
+      ]
+    },
+    "tiktok": {
+      "caption": "AI video editor WeftCut lets an AI agent edit the timeline while playback runs. Real editing tools run over local MCP; checkpoints and Changes review let you inspect or revert the work. Still pre-v1; features and UI may change.",
+      "hashtags": [
+        "#WeftCut",
+        "#AIVideoEditor",
+        "#VideoEditing",
+        "#MCP",
+        "#OpenSource"
+      ]
+    },
+    "instagram": {
+      "caption": "AI video editor WeftCut lets an agent edit inside the real timeline: trims, keyframes, captions and audio changes land during playback. Checkpoints and Changes let you inspect, approve or revert the batch. It is still pre-v1.",
+      "hashtags": [
+        "#WeftCut",
+        "#AIVideoEditor",
+        "#VideoEditing",
+        "#MCP",
+        "#OpenSource"
+      ]
+    },
+    "facebook": {
+      "caption": "AI video editor WeftCut connects an agent to the real timeline over local MCP. Watch edits land, then review the Changes diff and approve or revert the work. The project is pre-v1, so features and UI may change.",
+      "hashtags": [
+        "#WeftCut",
+        "#AIVideoEditor",
+        "#VideoEditing",
+        "#MCP",
+        "#OpenSource"
+      ]
+    },
+    "x": {
+      "text": "AI video editor WeftCut: an agent edits over local MCP, with a reviewable Changes diff and reversible work. Still pre-v1.",
+      "hashtags": [
+        "#AIVideoEditor",
+        "#VideoEditing"
+      ]
+    }
+  },
+  "post": {
+    "cta": "Follow Hypeless for practical AI tools. Comment EDIT if you want the official project link pinned.",
+    "hashtags": [
+      "#Shorts",
+      "#VideoEditing",
+      "#MCP",
+      "#OpenSource"
+    ]
+  },
+  "research_basis": [
+    "videos/weftcut-short-01/plan.json"
+  ],
+  "viewer": {
+    "who": "Video creators curious about practical AI editing workflows",
+    "problem": "They want AI help with repetitive editing but need to see and control what changes.",
+    "job": "Show actual agent edits landing on the timeline, how to audit/revert them, and the pre-v1 caveat."
+  },
+  "idea": "Demonstrate, using official product media, how WeftCut lets an external agent make visible, reviewable edits inside a real NLE.",
+  "claims": [
+    {
+      "id": "c1",
+      "text": "WeftCut exposes the editor's editing tools to an external AI agent through a local MCP server, and official demo footage shows edits appearing during playback.",
+      "source": "https://github.com/WeftCut/WeftCut/blob/84e797a03469c8df924013cd225c151f763b6fef/README.md"
+    },
+    {
+      "id": "c2",
+      "text": "An agent session starts from a checkpoint; Changes compares additions, removals, and modifications and supports approve-all or revert-all review.",
+      "source": "https://github.com/WeftCut/WeftCut/blob/84e797a03469c8df924013cd225c151f763b6fef/README.md"
+    },
+    {
+      "id": "c3",
+      "text": "WeftCut Motifs are code-authored on-screen elements placed on the timeline as editable layers.",
+      "source": "https://github.com/WeftCut/WeftCut/blob/84e797a03469c8df924013cd225c151f763b6fef/README.md"
+    }
+  ],
+  "proof_plan": [
+    {
+      "claim": "c1",
+      "evidence": "source:https://github.com/WeftCut/WeftCut/blob/84e797a03469c8df924013cd225c151f763b6fef/README.md",
+      "how_shown": "Hero proof: the official MCP edit session in the actual desktop NLE. Reframe for portrait with a controlled crop and clear UI; pace cuts to the spoken edit actions."
+    },
+    {
+      "claim": "c2",
+      "evidence": "source:https://github.com/WeftCut/WeftCut/blob/84e797a03469c8df924013cd225c151f763b6fef/README.md",
+      "how_shown": "Use the official Changes/timeline-diff screenshot as visual evidence. Add a restrained focus move over the listed edits and timeline diff; do not claim an interaction is live footage."
+    },
+    {
+      "claim": "c3",
+      "evidence": "source:https://github.com/WeftCut/WeftCut/blob/84e797a03469c8df924013cd225c151f763b6fef/README.md",
+      "how_shown": "Show the official Motif-in-editor screenshot and make a clean, restrained code-to-layer focus move. Keep actual UI readable and do not present a fabricated code editor."
+    }
+  ],
+  "treatment": {
+    "audience": "Video creators curious about practical AI editing workflows",
+    "viewer_job": "Show actual agent edits landing on the timeline, how to audit/revert them, and the pre-v1 caveat.",
+    "intent": "search",
+    "hook_mechanic": "Show the real editor and the live timeline change before naming the product; pay off the question with official demo footage.",
+    "open_loop": {
+      "plant": "Watch an AI edit your timeline.",
+      "payoff_scene": "point1"
+    },
+    "proof_moment": "point1",
+    "selected_cover": 1,
+    "archetype": "spotlight",
+    "cover_concepts": [
+      {
+        "layout": "bleed",
+        "text": "CAN AI CUT YOUR VIDEO?",
+        "media": {
+          "kind": "tool_media",
+          "file": "agent-edit.gif"
+        }
+      },
+      {
+        "layout": "window",
+        "text": "WATCH AI EDIT LIVE",
+        "media": {
+          "kind": "tool_media",
+          "file": "editor.png"
+        }
+      },
+      {
+        "layout": "split",
+        "text": "ONE CLICK TO REVERT",
+        "media": {
+          "kind": "tool_media",
+          "file": "timeline-review.png"
+        }
+      }
+    ]
+  },
+  "review": {
+    "reviewed_at": "2026-12-05",
+    "expires_at": null,
+    "reviewer": "agent: plan written from the maker's README and repo page",
+    "notes": "Topic approved by owner (config/topic-approvals.json). Plan and copy await owner review at the cover gate."
+  },
+  "motion_standard": 2,
+  "qa_gates": true,
+  "script_standard": "viewer-first-v1",
+  "script_review": {
+    "viewer_outcome": "See how an AI agent can make and expose real edits inside a video editor while the person remains able to inspect and undo them.",
+    "hook_reason": "Opens on the unusual visible outcome—an edit landing in the live timeline—rather than a product announcement.",
+    "demonstration": "Use the official screen recording of an MCP editing session, then the official Changes view and Motif editor screenshots. Animate the real media only to direct attention; do not invent interface elements.",
+    "payoff": "The viewer sees a real edit land, learns how checkpoint and Changes review preserve control, and understands that code-authored Motifs are editable timeline content.",
+    "caveat": "The project is pre-v1 and the interface/features may change. Platform-specific release requirements must be checked against the current release page before publication.",
+    "reviewer": "Agent draft from owner-supplied narration and pinned WeftCut README/docs; owner review pending."
+  },
+  "inspiration": {
+    "platform": "owner-supplied repository",
+    "source": "https://github.com/WeftCut/WeftCut",
+    "note": "User supplied this repo and the core factual claims. Claims cross-checked against the README and setup docs at commit 84e797a03469c8df924013cd225c151f763b6fef (2026-11-06); live main was excluded because the capture was dated after the current date."
+  },
+  "voice": "files",
+  "vo_dir": "vo",
+  "local_tts": "kokoro",
+  "kokoro_voice": "am_michael",
+  "speed": 1.38,
+  "renderer": "graphics",
+  "graphics": {
+    "dir": "briefs/graphics/weftcut-short-01"
+  }
+}

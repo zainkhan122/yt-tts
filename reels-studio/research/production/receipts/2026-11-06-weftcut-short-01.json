@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "batch_id": "2026-11-06-weftcut-short-01",
+  "created_at": "2026-12-05T09:29:03Z",
+  "briefs": {
+    "weftcut-short-01": {
+      "brief_sha256": "a5272c1d05feaeaec38a9fd733e476e08ad95ca93cc9509c71e98c7eb52a8b12",
+      "brief_identity_sha256": "618088d0636c1dfeac1383a92dca9f7acea60f53a61bf335c2d15cbf811f0ef5",
+      "stages": {
+        "script": {
+          "status": "complete",
+          "script_sha256": "08e149c0ad04c19d4bd911dc7697b6fd112d1482e274afa37dc17ec45ca1e85f",
+          "word_count": 109
+        },
+        "assets": {
+          "capture_id": "weftcut-short-01",
+          "manifest_sha256": "4c7bca2074de51e45bb22cb8531f4d8c93ab79897ff2458a7465bdfa37912e1c",
+          "files": [
+            {
+              "path": "agent-edit.gif",
+              "sha256": "4746977b150fea0db5adb00795bb9dba45298bc66cadeb90ca2d1576291126b8"
+            },
+            {
+              "path": "editor.png",
+              "sha256": "61dd207bd1c843477f4e1f954622468e98da0a5d898456b9a283001016bf5f42"
+            },
+            {
+              "path": "timeline-review.png",
+              "sha256": "b04ba6b2973d50d5b78179883569ab06ec139b0b5dc0e5ffef42dcf58875cdc3"
+            },
+            {
+              "path": "agent-edit-hook.mp4",
+              "sha256": "86302cf5b96e3268d0521736f253a344303e33f1d8158906ab2dfcb441309379"
+            },
+            {
+              "path": "agent-edit-main.mp4",
+              "sha256": "022d1731e8b64ee199b87c74093a84fddce5568898f0abb8c121a1045276209c"
+            },
+            {
+              "path": "motif.png",
+              "sha256": "cdc12911d95bdd403c2c6c4a68d84768adbd5fd591aa9e600f5a4d79841e0f55"
+            },
+            {
+              "path": "plan-2.jpg",
+              "sha256": "bcf83ffc4d7b3758bff38fda6051733ce74b7a200af9462c96d453ab094bba90"
+            },
+            {
+              "path": "plan-3.jpg",
+              "sha256": "c4163007234fc11f099bc0a988bc3421b123ae3be9e002dc7dd1ebd9fbdd941f"
+            }
+          ],
+          "cover_sha256": "0ce66ef2d1d8ffcdb52cf7f11771e40fb070fb529538cf3cddcd3150164b7c3b",
+          "status": "complete",
+          "evidence": [
+            "reels-studio/captures/weftcut-short-01/manifest.json"
+          ]
+        }
+      }
+    }
+  }
+}

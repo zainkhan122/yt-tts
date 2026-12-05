@@ -12,7 +12,18 @@
   "card": "#FBF8F2"
  },
  "max_text": 64,
- "archetypes": {
+  "archetypes": {
+  "weftcut_hook": {"req":["mode"],"opt":[],"facts":false,"script_ok":true},
+  "weftcut_agent": {"req":["mode"],"opt":[],"facts":false,"script_ok":true},
+  "weftcut_review": {"req":["mode"],"opt":[],"facts":false,"script_ok":true},
+  "weftcut_motif": {"req":["mode"],"opt":[],"facts":false,"script_ok":true},
+  "weftcut_caveat": {"req":["mode"],"opt":[],"facts":false,"script_ok":true},
+  "evidence_demo": {
+   "req": [],
+   "opt": [],
+   "facts": false,
+   "script_ok": true
+  },
   "doc_title": {
    "req": [
     "kicker",

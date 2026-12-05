@@ -46,6 +46,52 @@ body { font-family: "Inter", "Helvetica Neue", Arial, sans-serif; color: #16150F
 .rl-pnum { position: absolute; right: 78px; top: 202px; font-family: "SF Mono", ui-monospace,
   Menlo, Consolas, monospace; font-size: 24px; letter-spacing: 0.16em; color: #8A8578; }
 
+/* WeftCut: locked camera, product evidence above a real animated workflow. */
+.wc-flow { position:absolute; left:46px; right:46px; top:0; height:1320px; }
+.wc-media { position:absolute; left:34px; right:34px; top:0; height:400px; overflow:hidden;
+  border:3px solid #242735; border-radius:18px; background:#11131B; box-shadow:0 18px 38px rgba(20,20,25,.18); }
+.wc-screen { position:absolute; inset:0; overflow:hidden; }
+.wc-screen-frame { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; background:#11131B; }
+.wc-media-tag { position:absolute; z-index:3; left:16px; top:15px; padding:8px 14px; border-radius:8px;
+  background:#D8341C; color:#fff; font:700 20px/1 ui-monospace,monospace; letter-spacing:.08em; }
+.wc-diagram { position:absolute; left:16px; top:410px; width:calc(100% - 32px); height:620px; overflow:visible; transform:scaleY(.72); transform-origin:top center; }
+.wc-node { fill:#FBF8F2; stroke:#BDB5A6; stroke-width:3; }
+.wc-node-agent { fill:#F0E7D7; stroke:#D8341C; }
+.wc-node-mcp { fill:#E4F2F5; stroke:#2685A3; }
+.wc-node-editor { fill:#E9E9F4; stroke:#5355A0; }
+.wc-node-checkpoint { fill:#F1EBDD; stroke:#9D8861; }
+.wc-node-diff { fill:#F8F5EF; stroke:#D8341C; }
+.wc-node-approve { fill:#E7F2E9; stroke:#2E6B4F; }
+.wc-node-revert { fill:#F8E9E5; stroke:#D8341C; }
+.wc-node-code { fill:#1B202B; stroke:#363E4D; }
+.wc-node-motif { fill:#FFF0CE; stroke:#E59B21; }
+.wc-node-caveat { fill:#FFF5E8; stroke:#D8341C; stroke-width:5; }
+.wc-node-title { fill:#16150F; font:800 34px/1 Arial,sans-serif; letter-spacing:.02em; }
+.wc-node-sub { fill:#6E6A5E; font:600 19px/1 Arial,sans-serif; }
+.wc-label { fill:#16150F; font:700 25px/1 Arial,sans-serif; }
+.wc-code-line { fill:#D9E7FF; font:600 22px/1 ui-monospace,monospace; }
+.wc-code-heading { fill:#fff; font:800 28px/1 Arial,sans-serif; }
+.wc-editor-title { fill:#16150F; font:800 22px/1 Arial,sans-serif; }
+.wc-warning-title { fill:#D8341C; font:900 74px/1 Arial,sans-serif; letter-spacing:.04em; }
+.wc-section-title { fill:#16150F; font:800 29px/1 Arial,sans-serif; letter-spacing:.04em; }
+.wc-footnote { fill:#6E6A5E; font:700 23px/1 ui-monospace,monospace; letter-spacing:.04em; }
+.wc-link { fill:none; stroke:#7D7A70; stroke-width:6; stroke-linecap:round; marker-end:url(#wc-arrow); }
+.wc-track { fill:none; stroke:#BDB5A6; stroke-width:5; }
+.wc-track-label { fill:#6E6A5E; font:700 19px/1 ui-monospace,monospace; letter-spacing:.1em; }
+.wc-row-rule { fill:none; stroke:#D6D0C5; stroke-width:2; }
+.wc-diff-row { fill:#16150F; font:800 28px/1 ui-monospace,monospace; }
+.wc-packet { fill:#D8341C; stroke:#fff; stroke-width:4; filter:drop-shadow(0 3px 5px rgba(0,0,0,.25)); }
+.wc-packet-alt { fill:#2685A3; }
+.wc-clip { fill:#D8341C; }
+.wc-motif { fill:#E8A72B; }
+.wc-audio-bar { fill:#4D8F78; opacity:0; }
+.wc-packet-approve { fill:#2E6B4F; opacity:0; }
+.wc-packet-revert { fill:#D8341C; opacity:0; }
+.wc-cursor { stroke:#D8341C; stroke-width:5; }
+.wc-shape { fill:none; stroke:#E59B21; stroke-width:15; stroke-linecap:round; filter:drop-shadow(0 4px 4px rgba(0,0,0,.18)); }
+.wc-compare { fill:#2E6B4F; }
+.wc-warning-line { stroke:#D8341C; stroke-width:8; }
+
 /* ---------- the sheet is the page of a report ---------- */
 /* The sheet starts at the top of the clip, i.e. right under the pinned label, so the page slides
  * up under it as it is read and nothing is ever hidden behind the label. */
@@ -112,7 +158,7 @@ body { font-family: "Inter", "Helvetica Neue", Arial, sans-serif; color: #16150F
 
 /* The height is capped so the exhibit never reaches the house caption band (y 1250) and never
  * covers the page number: a page number hidden behind its own photo is a bug. */
-.rl-exhibit { position: relative; flex: none; margin-top: 42px; height: 380px; padding: 12px;
+.rl-exhibit { position: relative; flex: none; margin-top: 42px; height: 500px; padding: 12px;
   background: #FBF8F2; border: 1px solid #CFC8B8;
   box-shadow: 12px 14px 0 rgba(22, 21, 15, 0.10); }
 
@@ -149,7 +195,7 @@ body { font-family: "Inter", "Helvetica Neue", Arial, sans-serif; color: #16150F
 .rl-sheet--title .rl-title { font-size: 74px; }
 .rl-sheet--title .rl-rule { margin: 30px 0 24px; }
 .rl-sheet--title .rl-line { padding: 18px 0; font-size: 38px; }
-.rl-sheet--title .rl-exhibit { height: 330px; margin-top: 32px; }
+.rl-sheet--title .rl-exhibit { height: 450px; margin-top: 32px; }
 
 /* ---------- endcard ---------- */
 .rl-end { text-align: left; }
