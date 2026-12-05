@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "batch_id": "2026-11-06-weftcut-short-01",
-  "created_at": "2026-12-05T09:29:03Z",
+  "created_at": "2026-12-05T12:03:52Z",
   "briefs": {
     "weftcut-short-01": {
-      "brief_sha256": "a5272c1d05feaeaec38a9fd733e476e08ad95ca93cc9509c71e98c7eb52a8b12",
-      "brief_identity_sha256": "618088d0636c1dfeac1383a92dca9f7acea60f53a61bf335c2d15cbf811f0ef5",
+      "brief_sha256": "10e19093a105402c54e9fa7ceec7c7493fe83b80ad9c4058bc035febde51e95c",
+      "brief_identity_sha256": "c5c428ca53dee5df76754bb02472ecad28a15b4b26df5d8cc220298b9132cae6",
       "stages": {
         "script": {
           "status": "complete",

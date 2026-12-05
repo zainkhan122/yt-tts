@@ -161,7 +161,7 @@
     "keyword": "AI video editor",
     "onscreen_first3s": "WEFTCUT: AI EDITS LIVE",
     "youtube": {
-      "title": "AI Video Editor: WeftCut Lets Agents Edit Live",
+      "title": "WeftCut: Checkpoints, Diffs, and Reverts",
       "description": "AI video editor WeftCut puts an external agent on a real timeline over local MCP. Watch edits land during playback, then review the checkpoint and Changes diff. It is still pre-v1, so features and UI may change. Source: https://github.com/WeftCut/WeftCut #Shorts #VideoEditing #MCP #OpenSource",
       "tags": [
         "AI video editing agent",
@@ -323,11 +323,6 @@
     "payoff": "The viewer sees a real edit land, learns how checkpoint and Changes review preserve control, and understands that code-authored Motifs are editable timeline content.",
     "caveat": "The project is pre-v1 and the interface/features may change. Platform-specific release requirements must be checked against the current release page before publication.",
     "reviewer": "Agent draft from owner-supplied narration and pinned WeftCut README/docs; owner review pending."
-  },
-  "inspiration": {
-    "platform": "owner-supplied repository",
-    "source": "https://github.com/WeftCut/WeftCut",
-    "note": "User supplied this repo and the core factual claims. Claims cross-checked against the README and setup docs at commit 84e797a03469c8df924013cd225c151f763b6fef (2026-11-06); live main was excluded because the capture was dated after the current date."
   },
   "voice": "files",
   "vo_dir": "vo",

@@ -1,0 +1,21 @@
+{
+  "contract": "hypeless-narrated-outro-v1",
+  "video_id": "weftcut-short-01",
+  "video_sha256": "sha256:1cfcdd7044c0990b818156cb3df51f71e64b18bbe44b27ab093cd4e94941f071",
+  "verdict": "PASS",
+  "review_kind": "finished-video audiovisual inspection",
+  "reviewer": "production-reviewer",
+  "reviewed_at": "2026-12-05T12:08:43.978345+00:00",
+  "keyword": "EDIT",
+  "outro_duration_seconds": 6.2,
+  "checks": {
+    "house_layout": true,
+    "logo": true,
+    "follow_and_comment": true,
+    "animated_cursor": true,
+    "voiced_cta": true,
+    "caption_sync": true,
+    "ending_not_truncated": true
+  },
+  "note": "Reviewer attests to layout, logo, CTA, cursor motion, narrated CTA, synced captions, and complete ending after watching and listening. Automated decode only verifies technical readability."
+}

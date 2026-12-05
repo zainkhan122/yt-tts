@@ -13,23 +13,23 @@ Reviewer: open EVERY frame. Score as the persona, not as the producer.
 - motion: a visual change at least every 5 s; real media cropped or animated to the feature (no full static screenshot held over 1 s); each graphic names a tool-specific element; comparisons and charts use real data only
 
 ## Persona verdicts
-- **Cold scroller:** PASS — product timeline is visible immediately and the cover promise (“WATCH AI EDIT LIVE”) reads in a muted feed.
-- **Niche dev/gamer:** PASS — authentic editor footage plus explicit checkpoint, diff, revert, and Motif-layer diagrams show the workflow rather than generic AI claims.
-- **Curious outsider:** PASS — captions and the agent → local MCP → editor sequence make the benefit understandable, though the first two scenes could name WeftCut earlier.
-- **Saver/searcher:** PASS — concrete inspect/revert/editable-layer takeaways and the pre-v1 caveat are useful to revisit.
-- **Skeptic:** PASS — actual captured interface is present across the workflow scenes; the caveat avoids overstating maturity.
+- **Cold scroller:** PASS — immediate product/timeline proof and a four-word benefit promise read muted.
+- **Niche dev/gamer:** PASS — authentic editor footage plus checkpoint, diff, revert, and Motif-layer details.
+- **Curious outsider:** PASS — agent → local MCP → timeline explains the workflow; title and cover carry distinct wording.
+- **Saver/searcher:** PASS — review/revert, editable layers, and the pre-v1 caveat make the piece useful to revisit.
+- **Skeptic:** PASS — captured interface is present throughout; the pre-v1 warning avoids implying maturity.
 
 ## Scene-by-scene media check
-- [x] every scene has main media (a generated graphic or tool media); no empty stages
-- [x] main media (generated graphics or tool media) covers >= 60% of scenes (6/6 include product capture; 5/6 include workflow graphics)
-- [x] first frame sells the benefit muted, in the first 3 s
-- [x] one-sentence takeaway: WeftCut lets agents make editable timeline changes through a local MCP workflow, with checkpoints and review/revert before keeping changes.
+- [x] every scene has main media; no empty stages
+- [x] main media covers >= 60% of scenes (product capture in 6/6; authored workflow graphics in 5/6)
+- [x] first frame sells the benefit muted, within the first 3 s
+- [x] takeaway: WeftCut lets agents make editable timeline changes through local MCP, with checkpoint and review/revert before changes are kept.
 
 ## Cover
-- [x] cover concepts rendered by Cover Lab and opened (sheet.jpg)
-- [x] selected “WATCH AI EDIT LIVE” concept is readable muted at feed size (four words)
-- [x] selected_cover in the brief matches the reviewed concept and stored hash
-- [x] Yes — the short promise is legible and supported by the product screenshot.
+- [x] Cover Lab concepts rendered and sheet inspected
+- [x] selected “WATCH AI EDIT LIVE” concept reads at feed size
+- [x] selected_cover matches the stored reviewed hash
+- [x] Yes — clear benefit promise, supported by the editor capture.
 
 Video sha256: 1cfcdd7044c0990b818156cb3df51f71e64b18bbe44b27ab093cd4e94941f071
 
