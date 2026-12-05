@@ -1282,6 +1282,7 @@
       "asset_size": 9214724,
       "brief_sha256": "c5c428ca53dee5df76754bb02472ecad28a15b4b26df5d8cc220298b9132cae6",
       "category": "tool",
+      "cover_reviewed_at": "2026-12-05T12:13:13Z",
       "cover_sha256": "sha256:0ce66ef2d1d8ffcdb52cf7f11771e40fb070fb529538cf3cddcd3150164b7c3b",
       "expires_at": "2026-12-12T23:59:00Z",
       "kit_asset_id": 836546855,
@@ -1289,7 +1290,8 @@
       "media_path": "media/836546748/weftcut-short-01.mp4",
       "platforms": [
         "facebook",
-        "instagram"
+        "instagram",
+        "youtube"
       ],
       "priority": 100,
       "release_tag": "renders-2026-11-06-r2",
@@ -1300,7 +1302,7 @@
         "run_id": null,
         "source": "release-digest"
       },
-      "reviewed_at": "2026-12-05T12:09:37Z",
+      "reviewed_at": "2026-12-05T12:12:58Z",
       "title": "WeftCut: Checkpoints, Diffs, and Reverts",
       "video_id": "weftcut-short-01",
       "youtube_ai_generated": false
