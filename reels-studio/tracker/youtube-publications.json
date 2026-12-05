@@ -2133,9 +2133,13 @@
       "youtube_id": "tfFPqiEYEUw"
     },
     "weftcut-short-01": {
+      "asset_digest": "sha256:1cfcdd7044c0990b818156cb3df51f71e64b18bbe44b27ab093cd4e94941f071",
       "attempts": 0,
       "category": "tool",
-      "state": "queued",
+      "final_chunk_submitted": false,
+      "state": "session_start_uncertain",
+      "tracking_tag": "hypeless-ref-9cdd1620d16551556e27",
+      "updated_at": "2026-12-05T12:15:26Z",
       "video_id": "weftcut-short-01"
     }
   },
