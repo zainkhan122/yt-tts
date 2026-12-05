@@ -1,155 +1,7 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T08:26:55Z",
+  "updated_at": "2026-11-18T18:15:57Z",
   "videos": {
-    "cicada": {
-      "snapshots": [],
-      "title": null,
-      "youtube_id": "IvF1UqOIFGw"
-    },
-    "claude-motion-rebuild": {
-      "snapshots": [
-        {
-          "age_hours": 174.25,
-          "analytics": {
-            "avg_view_duration_s": 0.0,
-            "avg_view_percentage": 0.0,
-            "engaged_views": 0,
-            "estimated_minutes_watched": 0.0,
-            "shares": 0,
-            "subscribers_gained": 0,
-            "thumbnail_impressions_ctr": "unavailable: requires separate Reporting API reach report or Studio export",
-            "views": 7
-          },
-          "comments": 0,
-          "engagement_rate": 0.0,
-          "likes": 0,
-          "published_at": "2026-11-26T02:00:06Z",
-          "taken_at": "2026-12-03T08:15:10Z",
-          "views": 20,
-          "window": "7d"
-        }
-      ],
-      "title": null,
-      "youtube_id": "lr5-071x284"
-    },
-    "claude-video-effects-01": {
-      "snapshots": [
-        {
-          "age_hours": 24.87,
-          "analytics": {
-            "unavailable": "no rows returned (video may be younger than Analytics freshness)"
-          },
-          "comments": 0,
-          "engagement_rate": 0.0,
-          "likes": 0,
-          "published_at": "2026-11-24T21:08:24Z",
-          "taken_at": "2026-11-25T22:00:49Z",
-          "views": 40,
-          "window": "24h"
-        },
-        {
-          "age_hours": 174.41,
-          "analytics": {
-            "avg_view_duration_s": 11.0,
-            "avg_view_percentage": 33.22,
-            "engaged_views": 7,
-            "estimated_minutes_watched": 2.0,
-            "shares": 0,
-            "subscribers_gained": 0,
-            "thumbnail_impressions_ctr": "unavailable: requires separate Reporting API reach report or Studio export",
-            "views": 62
-          },
-          "comments": 0,
-          "engagement_rate": 0.0,
-          "likes": 0,
-          "published_at": "2026-11-24T21:08:24Z",
-          "taken_at": "2026-12-02T03:32:43Z",
-          "views": 63,
-          "window": "7d"
-        }
-      ],
-      "title": null,
-      "youtube_id": "IhBEBpz3SQQ"
-    },
-    "claude-video-effects-02": {
-      "snapshots": [
-        {
-          "age_hours": 24.87,
-          "analytics": {
-            "unavailable": "no rows returned (video may be younger than Analytics freshness)"
-          },
-          "comments": 0,
-          "engagement_rate": 0.0,
-          "likes": 0,
-          "published_at": "2026-11-24T21:08:24Z",
-          "taken_at": "2026-11-25T22:00:49Z",
-          "views": 40,
-          "window": "24h"
-        },
-        {
-          "age_hours": 174.41,
-          "analytics": {
-            "avg_view_duration_s": 11.0,
-            "avg_view_percentage": 33.22,
-            "engaged_views": 7,
-            "estimated_minutes_watched": 2.0,
-            "shares": 0,
-            "subscribers_gained": 0,
-            "thumbnail_impressions_ctr": "unavailable: requires separate Reporting API reach report or Studio export",
-            "views": 62
-          },
-          "comments": 0,
-          "engagement_rate": 0.0,
-          "likes": 0,
-          "published_at": "2026-11-24T21:08:24Z",
-          "taken_at": "2026-12-02T03:32:43Z",
-          "views": 63,
-          "window": "7d"
-        }
-      ],
-      "title": null,
-      "youtube_id": "IhBEBpz3SQQ"
-    },
-    "claude-video-effects-03": {
-      "snapshots": [
-        {
-          "age_hours": 24.87,
-          "analytics": {
-            "unavailable": "no rows returned (video may be younger than Analytics freshness)"
-          },
-          "comments": 0,
-          "engagement_rate": 0.0,
-          "likes": 0,
-          "published_at": "2026-11-24T21:08:24Z",
-          "taken_at": "2026-11-25T22:00:49Z",
-          "views": 40,
-          "window": "24h"
-        },
-        {
-          "age_hours": 174.41,
-          "analytics": {
-            "avg_view_duration_s": 11.0,
-            "avg_view_percentage": 33.22,
-            "engaged_views": 7,
-            "estimated_minutes_watched": 2.0,
-            "shares": 0,
-            "subscribers_gained": 0,
-            "thumbnail_impressions_ctr": "unavailable: requires separate Reporting API reach report or Studio export",
-            "views": 62
-          },
-          "comments": 0,
-          "engagement_rate": 0.0,
-          "likes": 0,
-          "published_at": "2026-11-24T21:08:24Z",
-          "taken_at": "2026-12-02T03:32:43Z",
-          "views": 63,
-          "window": "7d"
-        }
-      ],
-      "title": null,
-      "youtube_id": "IhBEBpz3SQQ"
-    },
     "list-free-video-ai-01": {
       "snapshots": [
         {
@@ -181,11 +33,6 @@
       ],
       "title": null,
       "youtube_id": "nA0SBClidO4"
-    },
-    "lumreels-short-01": {
-      "snapshots": [],
-      "title": null,
-      "youtube_id": "S8P96FpuLw0"
     },
     "meta-hackathon-credits-01": {
       "snapshots": [
@@ -730,32 +577,6 @@
       ],
       "title": null,
       "youtube_id": "IP70g5d8_Qc"
-    },
-    "repo-apkstart-01": {
-      "snapshots": [
-        {
-          "age_hours": 178.75,
-          "analytics": {
-            "avg_view_duration_s": 27.0,
-            "avg_view_percentage": 68.03,
-            "engaged_views": 369,
-            "estimated_minutes_watched": 174.0,
-            "shares": 1,
-            "subscribers_gained": 1,
-            "thumbnail_impressions_ctr": "unavailable: requires separate Reporting API reach report or Studio export",
-            "views": 789
-          },
-          "comments": 2,
-          "engagement_rate": 0.00432,
-          "likes": 2,
-          "published_at": "2026-11-18T22:09:22Z",
-          "taken_at": "2026-11-26T08:54:39Z",
-          "views": 926,
-          "window": "7d"
-        }
-      ],
-      "title": null,
-      "youtube_id": "Wy5fdSDCC28"
     },
     "repo-autoloop-01": {
       "snapshots": [
@@ -1353,28 +1174,7 @@
       "youtube_id": "187nv8dhDaQ"
     },
     "repo-kiri-01": {
-      "snapshots": [
-        {
-          "age_hours": 168.61,
-          "analytics": {
-            "avg_view_duration_s": 16.0,
-            "avg_view_percentage": 48.26,
-            "engaged_views": 32,
-            "estimated_minutes_watched": 11.0,
-            "shares": 0,
-            "subscribers_gained": 0,
-            "thumbnail_impressions_ctr": "unavailable: requires separate Reporting API reach report or Studio export",
-            "views": 118
-          },
-          "comments": 0,
-          "engagement_rate": 0.0,
-          "likes": 0,
-          "published_at": "2026-11-17T22:09:29Z",
-          "taken_at": "2026-11-24T22:46:19Z",
-          "views": 125,
-          "window": "7d"
-        }
-      ],
+      "snapshots": [],
       "title": null,
       "youtube_id": "uoaytXa3rhQ"
     },
@@ -1563,45 +1363,6 @@
       ],
       "title": null,
       "youtube_id": "zOGSyBEO2Dc"
-    },
-    "repo-phonebox-01": {
-      "snapshots": [
-        {
-          "age_hours": 24.79,
-          "analytics": {
-            "unavailable": "no rows returned (video may be younger than Analytics freshness)"
-          },
-          "comments": 0,
-          "engagement_rate": 0.00494,
-          "likes": 3,
-          "published_at": "2026-11-25T21:08:33Z",
-          "taken_at": "2026-11-26T21:55:45Z",
-          "views": 607,
-          "window": "24h"
-        },
-        {
-          "age_hours": 179.11,
-          "analytics": {
-            "avg_view_duration_s": 16.0,
-            "avg_view_percentage": 45.79,
-            "engaged_views": 798,
-            "estimated_minutes_watched": 249.0,
-            "shares": 2,
-            "subscribers_gained": 1,
-            "thumbnail_impressions_ctr": "unavailable: requires separate Reporting API reach report or Studio export",
-            "views": 1929
-          },
-          "comments": 0,
-          "engagement_rate": 0.00353,
-          "likes": 9,
-          "published_at": "2026-11-25T21:08:33Z",
-          "taken_at": "2026-12-03T08:15:10Z",
-          "views": 2553,
-          "window": "7d"
-        }
-      ],
-      "title": null,
-      "youtube_id": "iIiLy3jZiXg"
     },
     "repo-poki-01": {
       "snapshots": [
@@ -1827,45 +1588,6 @@
       "title": null,
       "youtube_id": "IXiCmdIXglY"
     },
-    "repo-univer-01": {
-      "snapshots": [
-        {
-          "age_hours": 26.81,
-          "analytics": {
-            "unavailable": "no rows returned (video may be younger than Analytics freshness)"
-          },
-          "comments": 0,
-          "engagement_rate": 0.0,
-          "likes": 0,
-          "published_at": "2026-11-18T18:10:50Z",
-          "taken_at": "2026-11-19T20:59:13Z",
-          "views": 33,
-          "window": "24h"
-        },
-        {
-          "age_hours": 171.83,
-          "analytics": {
-            "avg_view_duration_s": 26.0,
-            "avg_view_percentage": 62.62,
-            "engaged_views": 17,
-            "estimated_minutes_watched": 7.0,
-            "shares": 0,
-            "subscribers_gained": 0,
-            "thumbnail_impressions_ctr": "unavailable: requires separate Reporting API reach report or Studio export",
-            "views": 37
-          },
-          "comments": 0,
-          "engagement_rate": 0.0,
-          "likes": 0,
-          "published_at": "2026-11-18T18:10:50Z",
-          "taken_at": "2026-11-25T22:00:49Z",
-          "views": 38,
-          "window": "7d"
-        }
-      ],
-      "title": null,
-      "youtube_id": "HQlSd6W3smE"
-    },
     "repo-unslop-02": {
       "snapshots": [
         {
@@ -1880,26 +1602,6 @@
           "taken_at": "2026-11-18T18:03:45Z",
           "views": 78,
           "window": "24h"
-        },
-        {
-          "age_hours": 190.75,
-          "analytics": {
-            "avg_view_duration_s": 19.0,
-            "avg_view_percentage": 42.5,
-            "engaged_views": 24,
-            "estimated_minutes_watched": 9.0,
-            "shares": 0,
-            "subscribers_gained": 0,
-            "thumbnail_impressions_ctr": "unavailable: requires separate Reporting API reach report or Studio export",
-            "views": 78
-          },
-          "comments": 0,
-          "engagement_rate": 0.0,
-          "likes": 0,
-          "published_at": "2026-11-11T22:14:25Z",
-          "taken_at": "2026-11-19T20:59:13Z",
-          "views": 78,
-          "window": "7d"
         }
       ],
       "title": null,
@@ -2065,32 +1767,6 @@
       "title": null,
       "youtube_id": "i5STWnaoVaM"
     },
-    "repo-wireless-battery-01": {
-      "snapshots": [
-        {
-          "age_hours": 177.75,
-          "analytics": {
-            "avg_view_duration_s": 21.0,
-            "avg_view_percentage": 63.82,
-            "engaged_views": 218,
-            "estimated_minutes_watched": 82.0,
-            "shares": 1,
-            "subscribers_gained": 1,
-            "thumbnail_impressions_ctr": "unavailable: requires separate Reporting API reach report or Studio export",
-            "views": 487
-          },
-          "comments": 0,
-          "engagement_rate": 0.0058,
-          "likes": 3,
-          "published_at": "2026-11-18T23:09:24Z",
-          "taken_at": "2026-11-26T08:54:39Z",
-          "views": 517,
-          "window": "7d"
-        }
-      ],
-      "title": null,
-      "youtube_id": "377pMF0rRPI"
-    },
     "spotlight-papermorph-01": {
       "snapshots": [
         {
@@ -2122,44 +1798,6 @@
       ],
       "title": null,
       "youtube_id": "Mt8Yn9ShBmM"
-    },
-    "tool-ai-director-01": {
-      "snapshots": [
-        {
-          "age_hours": 27.92,
-          "analytics": {
-            "unavailable": "no rows returned (video may be younger than Analytics freshness)"
-          },
-          "comments": 0,
-          "engagement_rate": 0.0,
-          "likes": 0,
-          "published_at": "2026-11-29T23:15:17Z",
-          "taken_at": "2026-12-01T03:10:41Z",
-          "views": 17,
-          "window": "24h"
-        }
-      ],
-      "title": null,
-      "youtube_id": "OoJ1QfmVlLI"
-    },
-    "tool-flydrones-01": {
-      "snapshots": [
-        {
-          "age_hours": 28.29,
-          "analytics": {
-            "unavailable": "no rows returned (video may be younger than Analytics freshness)"
-          },
-          "comments": 0,
-          "engagement_rate": 0.0,
-          "likes": 0,
-          "published_at": "2026-11-30T23:15:15Z",
-          "taken_at": "2026-12-02T03:32:43Z",
-          "views": 33,
-          "window": "24h"
-        }
-      ],
-      "title": null,
-      "youtube_id": "0tw1N45kfl4"
     },
     "tool-fx0-01": {
       "snapshots": [
@@ -2289,32 +1927,6 @@
       "title": null,
       "youtube_id": "tCnRrRcfdPM"
     },
-    "tool-mroffice-01": {
-      "snapshots": [
-        {
-          "age_hours": 176.44,
-          "analytics": {
-            "avg_view_duration_s": 5.0,
-            "avg_view_percentage": 19.66,
-            "engaged_views": 1,
-            "estimated_minutes_watched": 0.0,
-            "shares": 0,
-            "subscribers_gained": 0,
-            "thumbnail_impressions_ctr": "unavailable: requires separate Reporting API reach report or Studio export",
-            "views": 15
-          },
-          "comments": 0,
-          "engagement_rate": 0.0,
-          "likes": 0,
-          "published_at": "2026-11-28T00:00:26Z",
-          "taken_at": "2026-12-05T08:26:55Z",
-          "views": 33,
-          "window": "7d"
-        }
-      ],
-      "title": null,
-      "youtube_id": "UFOaoGjrzp4"
-    },
     "tool-muse-01": {
       "snapshots": [
         {
@@ -2378,11 +1990,6 @@
       ],
       "title": null,
       "youtube_id": "Rn41X54bIno"
-    },
-    "tool-opentune-01": {
-      "snapshots": [],
-      "title": null,
-      "youtube_id": "Rp-xsrs6P8k"
     },
     "tool-pika-flex-01": {
       "snapshots": [
@@ -2498,11 +2105,6 @@
       ],
       "title": null,
       "youtube_id": "Rw3IUZoKJiI"
-    },
-    "tool-rgbmocap-01": {
-      "snapshots": [],
-      "title": null,
-      "youtube_id": "tfFPqiEYEUw"
     },
     "tool-scrawl-01": {
       "snapshots": [

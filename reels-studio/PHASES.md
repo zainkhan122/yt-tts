@@ -141,7 +141,7 @@ builds a ≤8 KB always-fresh `PACK.md` from the same resume_status source (meas
 (21.6 KB verbose suite → 0.6 KB summary + greppable log). Rules: `CONTEXT-PROTOCOL.md`.
 Also fixed a vaultless-regeneration footgun that silently dropped the recorded Google
 grant expiry (`resume_status.carry_forward_expiry` + tests). Local safety suite:
-**209 passed** (14 new). Audit: `docs/2026-10-11-session-resume-audit.md`, receipt:
+**209 passed** (14 new). Audit record was retired during documentation cleanup; receipt:
 `research/maintenance/2026-10-11-context-audit.json`.
 
 ## 2026-10-11 — five Oct-10 productions scheduled; Shorts covers shipped
@@ -342,4 +342,4 @@ remain immutable). Detailed comparison and scope: `research/maintenance/2026-10-
 
 ## 2026-11-05: graphics renderer
 - Done: engine v2, cue binding to TTS words, fail-closed beat lint, pipeline branch, cloud setup, brief renderer set for `repo-craft-anything-01`.
-- Blocked: cloud dispatch (capture and cover packs missing from `main`, stale receipt, cover needs re-approval). See `HANDOFF-2026-11-05.md`.
+- Blocked: cloud dispatch (capture and cover packs missing from `main`, stale receipt, cover needs re-approval). See `START.md` for the current Short sequence; this dated roadmap is historical reference, not current task state.

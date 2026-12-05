@@ -16,5 +16,5 @@ else
 import imageio_ffmpeg, PIL, playwright, numpy, soundfile
 print('LOCAL REVIEW STACK READY:', imageio_ffmpeg.get_ffmpeg_exe())
 PY
-  echo 'Approved Chatterbox Option-3 voice: use Actions review-voice.yml; local preview is not a production render.'
+  echo 'Local Kokoro render stack ready; Chatterbox remains cloud-render-only.'
 fi

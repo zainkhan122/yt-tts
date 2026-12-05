@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "batch_id": "2026-12-04-anymodelbot-short-01",
+  "created_at": "2026-12-04T18:19:12Z",
+  "briefs": {
+    "anymodelbot-short-01": {
+      "brief_sha256": "732fe27d53fa30df8206c1a5f191cc3a8246cdd228f1a4211ffbbd9351fee144",
+      "brief_identity_sha256": "c2951e19c41f97c23b5adec45f4d00ee043289151560cb0f049a800fe34ea955",
+      "stages": {
+        "script": {
+          "status": "complete",
+          "script_sha256": "cabed2073e80b216efa3c57470b6c0e393761c3fc3c659994359c94f760314bf",
+          "word_count": 122
+        },
+        "assets": {
+          "capture_id": "anymodelbot-short-01",
+          "manifest_sha256": "ec37790e9c6f73659dc8282951a45e86560f6eaefcd227e0e02de69e4a26b68c",
+          "files": [
+            {
+              "path": "desktop-full.jpg",
+              "sha256": "ba1603dbfec7cb9b631f18c7767b285fc93155bb68270e2ded7c53bde3204c6c"
+            },
+            {
+              "path": "desktop-top.jpg",
+              "sha256": "bd342ed1099a1be668df38cc45fa892f1dca9692dafca086c53a2a1d6fffd8ad"
+            },
+            {
+              "path": "mobile-full.jpg",
+              "sha256": "f80253f27a0c66148536845773f5a91f1f0a3ffefbcf5bc7af5ec1a477428e29"
+            },
+            {
+              "path": "agent-dark.webp",
+              "sha256": "7965305a28e31b1e1ae9445a7ff23ccd21365f9ac005e4d39c26754d9b06d1bd"
+            },
+            {
+              "path": "agent-files.mp4",
+              "sha256": "fa4d1af4658a8b681461e77761c4569ed5fccf13adf64df5cd17aa210d11e6a3"
+            },
+            {
+              "path": "agent-light.webp",
+              "sha256": "e5d9c1552692a83ed408a1ae3dcb888eff3f045e2e6b0be707c722cf17d64dad"
+            },
+            {
+              "path": "anymodelbot-modelflare.mp4",
+              "sha256": "fb1ee6dca9930e52709205c9d37eda0b8f3c0433d0eb20a818cb2c520ac1adc5"
+            },
+            {
+              "path": "bots-dark.webp",
+              "sha256": "51b9d8ef00e0f17fc965f94dbd3e07ec48f0d943c80c484fa48f704ce166befe"
+            },
+            {
+              "path": "channels-wechat.mp4",
+              "sha256": "bad179dd191cae6f209225618248b6854693c82fb0857f3f4d07828f33664a31"
+            },
+            {
+              "path": "characters-eyes.mp4",
+              "sha256": "e66252fb9506b1e40c4797b394d869df1f700660b97d52d26eb937d07927b850"
+            },
+            {
+              "path": "chat-dark.webp",
+              "sha256": "5186039aac21eee7f05c7fb2b068d216d85f58ba9a9b56a7adf85c6f1f832959"
+            },
+            {
+              "path": "computer-use.mp4",
+              "sha256": "baaf6fc4ad53ece7d43b8d02e4ff263570cccaceca325bcfc35273c4eb10965b"
+            },
+            {
+              "path": "favicon.svg",
+              "sha256": "6a9577cd4f7fa6b75bde1025af85b944e9dd1388373b55ccba6e9f80ac2eae60"
+            },
+            {
+              "path": "first-run.mp4",
+              "sha256": "5fed5016df46faa5b0314c12fbdb2cc92a00e8ca9259db5f6f1e3c01342ac273"
+            },
+            {
+              "path": "logo-27203746.svg",
+              "sha256": "9882c72a07b034b6e19b3b2c822bf275a7d5567bdcb336794bacb02523a4503c"
+            },
+            {
+              "path": "logo-5a4bf711.svg",
+              "sha256": "7ca425eb4dc5089e612f6d29be937a48a83ec712a01e7fdea088a8e5b61bcc2e"
+            },
+            {
+              "path": "logo-c9c75bd1.svg",
+              "sha256": "41c4d5ce182cce2cd1979fe050b71763003a3798fb70d42d15a3254e8b555191"
+            },
+            {
+              "path": "logo-dfcf0f6e.svg",
+              "sha256": "bb8ef2a0f29875c0fb000ca3fdc64371843d276dd29fb39d80f5bb81e1352702"
+            },
+            {
+              "path": "markdown.webp",
+              "sha256": "30fa745ea846e7e5e487cc8be6bfe3bd9536f6e13872ca7a66721f1e85bde3ca"
+            },
+            {
+              "path": "media-generation.mp4",
+              "sha256": "01657d098e76d93c90a5b17c0d0e957fbf80eabd9c226a68aec21cc8742b5cbe"
+            },
+            {
+              "path": "memory-dark.webp",
+              "sha256": "930c189ce17a2855cc52421dd81a00b1f32c503377ea52ca18711a49e9119e3a"
+            },
+            {
+              "path": "memory-light.webp",
+              "sha256": "bf72fe407531ab548fc8277e4b8dea670e3e092f8b410be0ca6b8e15372081fe"
+            },
+            {
+              "path": "memory.mp4",
+              "sha256": "57e520eb9c88442f170bbd97745f53d4e48665d03862d167521d73308055a230"
+            },
+            {
+              "path": "model-switch.mp4",
+              "sha256": "475439e1a5cb9907058a88eccd8b99be7f4138e0f04a46f03c8feb16367e4d5e"
+            },
+            {
+              "path": "modelflare-7.webp",
+              "sha256": "45f3f2c50acfa3788c1f01c2bdb73a9a432ba40c01b55d7855a92ed8b30d3859"
+            },
+            {
+              "path": "modelflare-modelflare.webp",
+              "sha256": "46adc30b9c4822145069fd7fbc45f5173dda60ac25edadc3760ba9d4c8815548"
+            },
+            {
+              "path": "modelflare.webp",
+              "sha256": "e9c48bdb9482ac828e7fc4b8886e7f2a2a9b59b08a85d3ff39c0489583533c88"
+            },
+            {
+              "path": "models-dark.webp",
+              "sha256": "cc40761e3f4b7cd617ebe9751fb712621fb08a494edc8d3e82c4eb0fc9fdb104"
+            },
+            {
+              "path": "og-image.png",
+              "sha256": "268783ac27a0f94bb20db84c99ccbe9256e7d7ce9afb60647bdab7760759d37a"
+            },
+            {
+              "path": "windows-anymodelbot-modelflare.mp4",
+              "sha256": "b5cae2fea31241cef29077a57e51da556525c51deee44447278137c8fd1f39c0"
+            },
+            {
+              "path": "cover-frame0.jpg",
+              "sha256": "db6713f15be4fec6ada1e1a8104a952baa517b0c244e0bb5d52c2e2e2d10ef74"
+            }
+          ],
+          "cover_sha256": "b5e0dd98b73fd77b84987bcd501095ce11d98d22a743225de7751a1f8c6c1ec5",
+          "status": "complete",
+          "evidence": [
+            "reels-studio/captures/anymodelbot-short-01/manifest.json"
+          ]
+        }
+      }
+    }
+  }
+}

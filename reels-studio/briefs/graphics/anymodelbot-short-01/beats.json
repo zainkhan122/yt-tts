@@ -1,0 +1,109 @@
+{
+  "tool": "AnyModelBot",
+  "handle": "@Hypeless",
+  "template": "default",
+  "script_sha256": "sha256:d965c907d7f235fc5479ae7fdc62bde4f5a87ce178597ab8da22917f990e1020",
+  "scenes": [
+    {
+      "scene_id": "hook",
+      "phrase": 0,
+      "archetype": "agent_team",
+      "headline": "",
+      "depicts": "AnyModelBot puts a task team on your computer while you sleep; animated conceptual workflow and visual output, no fabricated interface",
+      "feature_id": null,
+      "payload": {
+        "kind": "team",
+        "plate": "deep"
+      }
+    },
+    {
+      "scene_id": "point1",
+      "phrase": 1,
+      "archetype": "agent_setup",
+      "headline": "",
+      "depicts": "Install on Windows Mac Linux sign in Modelflare browser; animated conceptual workflow and visual output, no fabricated interface",
+      "feature_id": null,
+      "payload": {
+        "kind": "setup",
+        "plate": "deep"
+      }
+    },
+    {
+      "scene_id": "point2",
+      "phrase": 2,
+      "archetype": "agent_slides",
+      "headline": "",
+      "depicts": "Give a bot a job PPT Master turns documents into editable slides; animated conceptual workflow and visual output, no fabricated interface",
+      "feature_id": null,
+      "payload": {
+        "kind": "slides",
+        "plate": "paper"
+      }
+    },
+    {
+      "scene_id": "point3",
+      "phrase": 3,
+      "archetype": "agent_approval",
+      "headline": "",
+      "depicts": "Watch each step before writing outside its workspace approval; animated conceptual workflow and visual output, no fabricated interface",
+      "feature_id": null,
+      "payload": {
+        "kind": "approval",
+        "plate": "deep"
+      }
+    },
+    {
+      "scene_id": "point4",
+      "phrase": 4,
+      "archetype": "agent_memory",
+      "headline": "",
+      "depicts": "Share About me once each bot still keeps separate memory; animated conceptual workflow and visual output, no fabricated interface",
+      "feature_id": null,
+      "payload": {
+        "kind": "memory",
+        "plate": "paper"
+      }
+    },
+    {
+      "scene_id": "point5",
+      "phrase": 5,
+      "archetype": "agent_chat",
+      "headline": "",
+      "depicts": "Send a Telegram background task bot works on your computer returns result to that chat; animated conceptual workflow and visual output, no fabricated interface",
+      "feature_id": null,
+      "payload": {
+        "kind": "telegram",
+        "plate": "deep"
+      }
+    },
+    {
+      "scene_id": "catch",
+      "phrase": 6,
+      "archetype": "agent_cost",
+      "headline": "",
+      "depicts": "No app subscription model calls cost per use computer must stay on; animated conceptual workflow and visual output, no fabricated interface",
+      "feature_id": null,
+      "payload": {
+        "kind": "cost",
+        "plate": "paper"
+      }
+    },
+    {
+      "scene_id": "cta",
+      "phrase": 7,
+      "archetype": "endcard",
+      "headline": "",
+      "depicts": "Hypeless follow, comment keyword, and decision question",
+      "feature_id": null,
+      "payload": {
+        "keyword": "BOTS",
+        "follow": "FOLLOW HYPELESS",
+        "lines": [
+          "Would you trust it overnight?",
+          "Comment BOTS for the link."
+        ],
+        "plate": "deep"
+      }
+    }
+  ]
+}

@@ -1,0 +1,247 @@
+{
+  "id": "tool-claude-skills-01",
+  "tool": "Claude Skill Finder",
+  "author": "agent",
+  "hook": "You are wasting hours searching Claude skills when one command installs the best one automatically",
+  "script_review": {
+    "viewer_outcome": "Viewer learns about a built-in Claude skill finder that auto-installs the best skill for their project",
+    "hook_reason": "States a clear pain point about wasted time searching for Claude skills",
+    "demonstration": "Screen recording shows the skill finder installing a skill with one command",
+    "payoff": "Viewer can comment SKILLS to get the link and setup guide",
+    "caveat": "Not every skill installs automatically; some need manual setup",
+    "reviewer": "agent"
+  },
+  "inspiration": {
+    "platform": "instagram",
+    "source": "@thealexyorgov",
+    "post_id": "Df-OXYTNPko",
+    "note": "Reference = lead only. Their delivery: clean terminal UI, skill finder demo, comment-bait CTA. Their footage and wording stay theirs. Source: https://www.instagram.com/reel/Df-OXYTNPko/"
+  },
+  "hook_visual": {
+    "kind": "steps",
+    "steps": [
+      "CLAUDE SKILL FINDER",
+      "INSTALLS THE BEST ONE",
+      "COMMENT SKILLS FOR LINK"
+    ],
+    "intent": "clean terminal interface showing skill finder in action, sharp cut to install confirmation, bold headline on screen"
+  },
+  "points": [
+    {
+      "n": 1,
+      "claim": "Claude has a built-in skill finder that installs the best tool for your project automatically",
+      "spoken": "Claude has a built in skill finder that searches every skill and installs the right tool for your project automatically without manual searching",
+      "source": "https://www.instagram.com/reel/Df-OXYTNPko/",
+      "source_note": "Instagram reel by @thealexyorgov: Claude skill finder searches every skill and installs the best one",
+      "visual": {
+        "kind": "steps",
+        "intent": "terminal interface showing skill finder scanning and installing, clean UI with bold text"
+      },
+      "title": "FIND THE BEST CLAUDE SKILL",
+      "sub": "One command finds and installs the right skill.",
+      "steps": [
+        "Skill finder opens",
+        "Searches every skill",
+        "Installs the best match"
+      ]
+    },
+    {
+      "n": 2,
+      "claim": "Millions of developers trust it with install counts growing every day",
+      "spoken": "The install count is in the millions and growing every single day as more developers discover and trust it",
+      "source": "https://www.instagram.com/reel/Df-OXYTNPko/",
+      "source_note": "Instagram reel by @thealexyorgov: four point four million installs for the Claude skill finder",
+      "visual": {
+        "kind": "steps",
+        "intent": "skill finder scanning available skills with progress indicator, match highlighted"
+      },
+      "title": "MILLIONS TRUST IT",
+      "sub": "Developers rely on it for every project.",
+      "steps": [
+        "Project analyzed",
+        "Skills scanned",
+        "Best match installed"
+      ]
+    },
+    {
+      "n": 3,
+      "claim": "It searches every available skill and picks the one that matches your work",
+      "spoken": "It searches every skill out there for whatever you are working on and installs the best one for your specific needs",
+      "source": "https://www.instagram.com/reel/Df-OXYTNPko/",
+      "source_note": "Instagram reel by @thealexyorgov: searches every skill out there for whatever you are working on",
+      "visual": {
+        "kind": "chart",
+        "intent": "split screen left project code right skill being installed and applied clean terminal"
+      },
+      "asset": "captures/tool-claude-skills-01/03-match.jpg",
+      "title": "MATCHES YOUR PROJECT",
+      "sub": "Finds the best skill for what you are building.",
+      "steps": [
+        "Claude Code connected",
+        "Skill applied",
+        "Project runs"
+      ]
+    },
+    {
+      "n": 4,
+      "claim": "Works with Claude Code and AI agents so your workflow never breaks",
+      "spoken": "Works with Claude Code and AI agents so your workflow never breaks no matter what you are building",
+      "source": "https://www.instagram.com/reel/Df-OXYTNPko/",
+      "source_note": "Instagram reel by @thealexyorgov: built for Claude Code works with AI agents",
+      "visual": {
+        "kind": "steps",
+        "intent": "terminal install confirmation clean bold text success state"
+      },
+      "title": "CLAUDE CODE READY",
+      "sub": "Agent friendly workflow never breaks.",
+      "steps": [
+        "Terminal shows install",
+        "Confirmation appears",
+        "Ready to use"
+      ]
+    },
+    {
+      "n": 5,
+      "claim": "Comment skills to get the link and the full setup guide",
+      "spoken": "Comment skills and get the link plus the full setup guide sent straight to your messages",
+      "source": "https://www.instagram.com/reel/Df-OXYTNPko/",
+      "source_note": "Instagram reel by @thealexyorgov: comment SKILLS and I will send you the link plus how to set it up",
+      "visual": {
+        "kind": "steps",
+        "intent": "comment box with SKILLS typed arrow pointing to DM link setup guide preview"
+      },
+      "title": "COMMENT SKILLS NOW",
+      "sub": "Get the link plus setup guide.",
+      "steps": [
+        "Type skills in comments",
+        "Link sent",
+        "Setup complete"
+      ]
+    }
+  ],
+  "catch": "Not every skill installs automatically some need manual setup",
+  "catch_sub": "Some skills need manual setup not all are automatic",
+  "catch_title": "SOME SKILLS NEED HELP",
+  "catch_visual": {
+    "kind": "steps",
+    "steps": [
+      "Auto install works",
+      "Some need setup",
+      "You stay in control"
+    ],
+    "intent": "terminal with auto install success then manual setup note user remains in control"
+  },
+  "visual_system": {
+    "system": "graphics",
+    "category": "coding",
+    "dir": "briefs/graphics/tool-claude-skills-01",
+    "template": "velocity-black"
+  },
+  "brand_line": "Claude Skill Finder auto install",
+  "cover": {
+    "text": "FIND THE BEST CLAUDE SKILL",
+    "concepts": [
+      {
+        "layout": "bleed",
+        "text": "FIND THE BEST CLAUDE SKILL",
+        "media": {
+          "kind": "tool_media",
+          "file": "01-terminal.jpg"
+        }
+      },
+      {
+        "layout": "window",
+        "text": "ONE SKILL FITS ALL",
+        "media": {
+          "kind": "tool_media",
+          "file": "02-install.jpg"
+        }
+      },
+      {
+        "layout": "split",
+        "text": "NO MORE MANUAL SEARCH",
+        "media": {
+          "kind": "tool_media",
+          "file": "03-match.jpg"
+        }
+      }
+    ]
+  },
+  "cta": "Comment skills follow Hypeless now for the link plus the full setup guide",
+  "cta_keyword": "SKILLS",
+  "seo": {
+    "keyword": "claude skill finder",
+    "onscreen_first3s": "CLAUDE SKILL FINDER",
+    "youtube": {
+      "title": "Claude Skill Finder Auto Install Tool",
+      "description": "Claude Skill Finder is a built in feature that searches every skill and installs the best one for your project automatically. Works with Claude Code and AI agents. Millions of developers trust it. Comment SKILLS to get the link and full setup guide. #Shorts",
+      "tags": [
+        "claude skill finder",
+        "claude code",
+        "ai tools",
+        "auto install",
+        "claude ai"
+      ],
+      "hashtags": [
+        "#Shorts",
+        "#ClaudeAI",
+        "#ClaudeCode",
+        "#AITools",
+        "#SkillFinder"
+      ]
+    },
+    "tiktok": {
+      "caption": "Claude Skill Finder built in feature auto installs the best tool for your project. Works with Claude Code and AI agents. Comment SKILLS for the link and setup guide.",
+      "hashtags": [
+        "#ClaudeAI",
+        "#ClaudeCode",
+        "#AITools",
+        "#SkillFinder",
+        "#AutoInstall"
+      ]
+    },
+    "instagram": {
+      "caption": "Claude Skill Finder is the built in feature that searches every skill and installs the best one for your project automatically. Works with Claude Code and AI agents.",
+      "hashtags": [
+        "#ClaudeAI",
+        "#ClaudeCode",
+        "#AITools",
+        "#SkillFinder",
+        "#AutoInstall"
+      ]
+    },
+    "facebook": {
+      "caption": "Claude Skill Finder built in feature auto installs the best tool for your project works with Claude Code and AI agents millions of developers trust it.",
+      "hashtags": [
+        "#ClaudeAI",
+        "#ClaudeCode",
+        "#AITools",
+        "#SkillFinder",
+        "#AutoInstall"
+      ]
+    },
+    "x": {
+      "text": "Claude Skill Finder auto installs the best tool for your project. Works with Claude Code and AI agents. Comment SKILLS for the link and setup guide.",
+      "hashtags": [
+        "#ClaudeAI",
+        "#ClaudeCode"
+      ]
+    }
+  },
+  "brief_meta": {
+    "title": "Claude Skill Finder auto install tool",
+    "niche": "AI coding tools",
+    "keywords": [
+      "claude skill finder",
+      "claude code",
+      "ai tools",
+      "auto install"
+    ],
+    "idea": "Claude Skill Finder is a built in feature that searches every skill and installs the best one for your project automatically works with Claude Code and AI agents millions of developers trust it",
+    "viewer": {
+      "who": "Developers using Claude Code who want to find and install skills without manual searching",
+      "problem": "Finding and installing the right Claude skill takes time and manual searching through directories",
+      "job": "Discover Claude Skill Finder as a built in feature that auto installs the best skill for your project"
+    }
+  }
+}

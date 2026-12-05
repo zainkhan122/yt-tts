@@ -1,0 +1,248 @@
+{
+  "id": "lumreels-short-01",
+  "tool": "LumReels",
+  "repo_url": "https://github.com/lumtekvn/lumreels",
+  "author": "agent",
+  "hook": "Create Videos in 100+ Styles with one Text input.",
+  "script_review": {
+    "viewer_outcome": "Understand how LumReels turns a written style and content into a rendered video scene.",
+    "hook_reason": "Promises the repo's documented breadth of styles and a simple text-led creation flow.",
+    "demonstration": "Visualize a style recipe becoming original scene code, preview frames, and a rendered vertical video.",
+    "payoff": "The viewer sees that a style is guidance for newly authored scene code, not a finished video template.",
+    "caveat": "An AI scene writer is required; in agent/manual mode the job waits for an outside agent to submit the scene.",
+    "reviewer": "user-provided script; source checked against LumReels repository"
+  },
+  "inspiration": {
+    "platform": "repository",
+    "source": "lumtekvn/lumreels",
+    "note": "User-selected repository is the primary source; no social reference used."
+  },
+  "hook_visual": {
+    "kind": "steps",
+    "steps": [
+      "LUMREELS",
+      "100+ STYLE RECIPES",
+      "ONE TEXT INPUT"
+    ],
+    "intent": "A single written prompt threads through an original animated style-recipe-to-scene transformation; no fabricated product UI."
+  },
+  "points": [
+    {
+      "n": 1,
+      "claim": "Styles are written guidance covering palette, fonts, layout, and beat timing.",
+      "spoken": "LumReels treats each style as written guidance: palette, fonts, layout, and beat timing.",
+      "source": "https://github.com/lumtekvn/lumreels/blob/da4c683292a8bc37acbee4e4faffe7ccd9099bb1/README.md",
+      "source_note": "README describes styles as text-based guidance; inspect the style authoring files for palette, fonts, layout and timing fields.",
+      "visual": {
+        "kind": "steps",
+        "intent": "Animated narration-led flow of the actual authored scene pipeline; not a screenshot or chart."
+      },
+      "title": "A STYLE IS A RECIPE",
+      "sub": "Palette, type, layout, and beats guide the scene.",
+      "steps": [
+        "Palette chips lock in",
+        "Type specimens align",
+        "Beat marks set the rhythm"
+      ],
+      "asset": "captures/lumreels-short-01/grid-of-lumreels-styles.jpg"
+    },
+    {
+      "n": 2,
+      "claim": "The generator creates a new HTML scene for the supplied content and style.",
+      "spoken": "Give it your content and a style; an AI writer codes a new HTML scene for those words.",
+      "source": "https://github.com/lumtekvn/lumreels/blob/da4c683292a8bc37acbee4e4faffe7ccd9099bb1/generator/prompt.mjs",
+      "source_note": "Generator prompt and job modules define content/style inputs and scene authoring. Repository docs say an AI scene writer is required.",
+      "visual": {
+        "kind": "steps",
+        "intent": "Animated narration-led flow of the actual authored scene pipeline; not a screenshot or chart."
+      },
+      "title": "WORDS BECOME A SCENE",
+      "sub": "The writer authors new HTML for this content.",
+      "steps": [
+        "Content enters",
+        "Style guides",
+        "Scene code forms"
+      ]
+    },
+    {
+      "n": 3,
+      "claim": "Scene authoring supports SVG, Canvas, WebGL, and Three.js.",
+      "spoken": "That scene can use SVG, Canvas, WebGL, or Three.js—fresh scene code, not a pasted video.",
+      "source": "https://github.com/lumtekvn/lumreels/blob/da4c683292a8bc37acbee4e4faffe7ccd9099bb1/engine/AUTHORING.md",
+      "source_note": "Authoring contract covers SVG, Canvas, WebGL and Three.js scene techniques; scene is code-authored.",
+      "visual": {
+        "kind": "steps",
+        "intent": "Animated narration-led flow of the actual authored scene pipeline; not a screenshot or chart."
+      },
+      "title": "CODE, NOT A CLIP",
+      "sub": "SVG, Canvas, WebGL, or Three.js can draw it.",
+      "steps": [
+        "SVG paths trace",
+        "Canvas layers move",
+        "WebGL space opens"
+      ]
+    },
+    {
+      "n": 4,
+      "claim": "Generation includes a sixteen-frame preview, font check, and AI review/fix rounds.",
+      "spoken": "Then come a sixteen-frame preview and a font check; the AI can review and revise the scene.",
+      "source": "https://github.com/lumtekvn/lumreels/blob/da4c683292a8bc37acbee4e4faffe7ccd9099bb1/generator/api.mjs",
+      "source_note": "API generation runs lint, preview and up to two visual review/fix rounds; preview samples sixteen frames and checks fonts.",
+      "visual": {
+        "kind": "steps",
+        "intent": "Animated narration-led flow of the actual authored scene pipeline; not a screenshot or chart."
+      },
+      "title": "PREVIEW. CHECK. REFINE.",
+      "sub": "Sampled frames and font checks precede review.",
+      "steps": [
+        "Sixteen frames sampled",
+        "Fonts checked",
+        "Scene reviewed"
+      ]
+    },
+    {
+      "n": 5,
+      "claim": "HyperFrames renders the scene and the audio pipeline mixes music, effects, and optional voice into the MP4.",
+      "spoken": "HyperFrames renders the frames. Music, sound effects, and optional voice are mixed into the MP4.",
+      "source": "https://github.com/lumtekvn/lumreels/blob/da4c683292a8bc37acbee4e4faffe7ccd9099bb1/engine/audio/mix.mjs",
+      "source_note": "Render and audio implementation document HyperFrames rendering and the music/SFX/voice mix; voice is optional.",
+      "visual": {
+        "kind": "steps",
+        "intent": "Animated narration-led flow of the actual authored scene pipeline; not a screenshot or chart."
+      },
+      "title": "RENDER + MIX",
+      "sub": "Frames and sound become one MP4.",
+      "steps": [
+        "Frames render",
+        "Audio layers mix",
+        "MP4 is muxed"
+      ]
+    }
+  ],
+  "catch": "Without an AI scene writer, a job waits for an outside agent to submit its scene.",
+  "catch_sub": "The scene writer is required; agent mode can wait for submission.",
+  "catch_title": "A WRITER IS REQUIRED",
+  "catch_visual": {
+    "kind": "steps",
+    "steps": [
+      "Job is created",
+      "Scene writer needed",
+      "Outside agent submits"
+    ],
+    "intent": "A running job timeline pauses at the missing scene submission, then resumes once an outside agent submits code; clearly illustrative, not product UI."
+  },
+  "visual_system": {
+    "system": "graphics",
+    "category": "video3d",
+    "dir": "briefs/graphics/lumreels-short-01",
+    "template": "default"
+  },
+  "brand_line": "LumReels scene compiler",
+  "cover": {
+    "text": "100 PLUS STYLE RECIPES",
+    "concepts": [
+      {
+        "layout": "bleed",
+        "text": "TEXT BECOMES A SCENE",
+        "media": {
+          "kind": "tool_media",
+          "file": "desktop-top.jpg"
+        }
+      },
+      {
+        "layout": "window",
+        "text": "100 PLUS STYLE RECIPES",
+        "media": {
+          "kind": "tool_media",
+          "file": "desktop-top.jpg"
+        }
+      },
+      {
+        "layout": "split",
+        "text": "CODE YOUR VIDEO SCENES",
+        "media": {
+          "kind": "tool_media",
+          "file": "desktop-top.jpg"
+        }
+      }
+    ]
+  },
+  "cta": "Would you let AI code your next video? Comment SCENE and follow Hypeless.",
+  "cta_keyword": "SCENE",
+  "seo": {
+    "keyword": "LumReels AI video styles",
+    "onscreen_first3s": "LUMREELS AI VIDEO STYLES",
+    "youtube": {
+      "title": "LumReels AI Video Styles: Text to Scene",
+      "description": "LumReels AI video styles turn written guidance and content into AI-authored video scenes. Preview, review, render, and mix audio—with a scene-writer caveat. #Shorts #LumReels #AIVideo #CreativeCoding #HyperFrames",
+      "tags": [
+        "LumReels AI video styles",
+        "LumReels",
+        "AI video generation",
+        "HTML animation",
+        "HyperFrames",
+        "creative coding"
+      ],
+      "hashtags": [
+        "#LumReelsAIVideoStyles",
+        "#Shorts",
+        "#LumReels",
+        "#AIVideo",
+        "#CreativeCoding"
+      ]
+    },
+    "tiktok": {
+      "caption": "LumReels AI video styles: LumReels turns a written style and content into freshly authored video scenes. Would you let AI code your next video?",
+      "hashtags": [
+        "#LumReelsAIVideoStyles",
+        "#LumReels",
+        "#AIVideo",
+        "#CreativeCoding",
+        "#HyperFrames"
+      ]
+    },
+    "instagram": {
+      "caption": "LumReels AI video styles: A style recipe becomes new scene code, then a rendered video. Here's how LumReels works—and the scene-writer catch.",
+      "hashtags": [
+        "#LumReelsAIVideoStyles",
+        "#LumReels",
+        "#AIVideo",
+        "#CreativeCoding",
+        "#HyperFrames"
+      ]
+    },
+    "facebook": {
+      "caption": "LumReels AI video styles: LumReels uses written style guidance and an AI scene writer to build video scenes, preview and render them.",
+      "hashtags": [
+        "#LumReelsAIVideoStyles",
+        "#LumReels",
+        "#AIVideo",
+        "#CreativeCoding",
+        "#HyperFrames"
+      ]
+    },
+    "x": {
+      "text": "LumReels AI video styles: LumReels: written style recipe → AI-authored scene → preview → render. Would you let AI code your next video?",
+      "hashtags": [
+        "#LumReels",
+        "#AIVideo"
+      ]
+    }
+  },
+  "brief_meta": {
+    "title": "How LumReels turns text and style into a video scene",
+    "niche": "AI video tools and creative coding",
+    "keywords": [
+      "LumReels",
+      "AI video generation",
+      "HTML scenes",
+      "HyperFrames"
+    ],
+    "idea": "Show the repository-documented pipeline from written style guidance through AI-authored scene code, preview/review, rendering, and audio mix, including the required scene-writer catch.",
+    "viewer": {
+      "who": "Creators and developers curious about AI-assisted video generation",
+      "problem": "Many tools hide whether a style is a finished template or instructions for creating a scene",
+      "job": "Understand how LumReels creates and renders scenes, and what must be available for a job to proceed"
+    }
+  }
+}

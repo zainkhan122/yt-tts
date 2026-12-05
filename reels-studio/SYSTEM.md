@@ -18,7 +18,7 @@ published only with read-back evidence.
 | Studio rules | `studio/rules.py`, `studio/check.py` | `tests/test_studio.py` | Copy rules, URL and disclosure rules, licence badge, per-platform assembly. |
 | Draw and render | `studio/draw.py`, `lib/pipeline.py` | renders in CI | Draws the schedule for the day (random 1–5 videos). Renders with `DEFAULT_SKIN` (`tool-spotlight`), or with the graphics renderer when the brief sets `renderer: "graphics"` (`graphics/`, fail-closed beat lint, Playwright). |
 | Graphics | `graphics/` | CI (Playwright, `cloud/setup-render.sh`) | Beat plan bound to the brief's scenes and the TTS word timings. Seven archetypes, animations timed to the words. |
-| Covers | Cover Lab (`tools/cover_lab.py`) | renders | One designed cover per short, built from the tool's flow. |
+| Covers | Cover Make (`tools/cover_make.py`) via Cover Lab compatibility CLI (`tools/cover_lab.py`) | renders and validates | Three distinct bleed/window/split concepts from real tool media; human selects one. |
 | Publishing | `tools/post/` (planner, publisher, cadence) | Buffer via `post.yml` | Plans and schedules at each channel's best times. Writes to Buffer only after a dry run. Read-back verified. |
 | Production gate | `tools/production_gate.py` | `research/production/receipts/` | Blocks publishing unless receipts and hashes match. |
 
@@ -32,6 +32,11 @@ published only with read-back evidence.
 7. Every PASS, scheduled or published claim has read-back evidence.
 8. The daily draw is accurate: random 1–5 videos per day, recorded as drawn.
 9. Every spoken script is viewer-first and follows `SCRIPT-STYLE.md` (owner, 2026-10-30). Start from the viewer's question, not the product's pitch. Examples and the checklist are in that file.
+
+## Voice policy (owner-approved)
+- **Kokoro is the approved house voice for local production**, generated through the existing local HyperFrames Kokoro CLI and used for local renders.
+- **Chatterbox is for cloud renders only.** Do not use it for local renders, and do not switch to it unless production is explicitly using the cloud-render path.
+- Never audition, invent, or substitute a voice unless the owner explicitly changes this policy.
 
 ## Copy and production principles
 - Open on the viewer's problem. Show how the tool helps in their next project.

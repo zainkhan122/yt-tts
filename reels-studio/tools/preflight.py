@@ -35,6 +35,33 @@ QUEUE = ROOT / "queue" / "publish.json"
 RENDERS = ROOT / "renders"
 
 
+def _git_root():
+    """Resolve the repository checkout that owns this workspace instead of assuming ROOT.parent.
+
+    Arena may mount the editable project separately from its Git checkout. Prefer an explicit
+    override, then the normal parent repo, then the sibling recovery checkout used by bootstrap.
+    """
+    import subprocess
+    candidates = []
+    if os.environ.get("REELS_GIT_ROOT"):
+        candidates.append(Path(os.environ["REELS_GIT_ROOT"]))
+    candidates.append(ROOT.parent)
+    candidates.append(Path.home() / "yt-tts-recovery")
+    for candidate in candidates:
+        if not candidate.exists():
+            continue
+        try:
+            result = subprocess.run(["git", "-C", str(candidate), "rev-parse", "--show-toplevel"],
+                                    capture_output=True, text=True, timeout=10)
+            head = subprocess.run(["git", "-C", str(candidate), "rev-parse", "--verify", "HEAD"],
+                                  capture_output=True, text=True, timeout=10)
+            if result.returncode == 0 and result.stdout.strip() and head.returncode == 0:
+                return Path(result.stdout.strip())
+        except (OSError, subprocess.TimeoutExpired):
+            continue
+    return None
+
+
 def _result(check, status, detail, fix=""):
     return {"check": check, "status": status, "detail": detail, "fix": fix}
 
@@ -91,10 +118,67 @@ def check_render(brief_id):
     mp4s = sorted(d.glob("*.mp4")) if d.exists() else []
     if not mp4s:
         return [_result("render", "NOTE", "no rendered video yet (fine before render)", "")]
-    manifests = sorted(d.glob("*manifest*.json"))
+    manifests = sorted(d.glob("manifest.json"))
     if not manifests:
         return [_result("render", "BLOCK", "video present but no QA manifest", "re-run QA on the render")]
-    return [_result("render", "PASS", f"{mp4s[0].name} with QA manifest")]
+    try:
+        manifest = json.loads(manifests[-1].read_text(encoding="utf-8"))
+        checks = manifest.get("qa", {}).get("checks", {})
+        failed = sorted(k for k, v in checks.items() if v is not True)
+        if manifest.get("id") != brief_id or not checks:
+            raise ValueError("manifest identity or QA checks missing")
+        if failed:
+            return [_result("render", "BLOCK", "manifest QA failed: " + ", ".join(failed), "fix and rerender")]
+    except Exception as exc:
+        return [_result("render", "BLOCK", f"cannot validate render manifest: {exc}", "rerun render QA")]
+    return [_result("render", "PASS", f"{mp4s[0].name}; manifest identity and {len(checks)} QA checks pass")]
+
+
+def check_publish_integrity(brief_id):
+    """Aggregate every queue-time gate in one local report instead of discovering them serially."""
+    try:
+        queue = json.loads(QUEUE.read_text(encoding="utf-8")).get("items", [])
+        item = next((i for i in queue if i.get("video_id") == brief_id), None)
+    except Exception as exc:
+        return [_result("publish_integrity", "BLOCK", f"queue unreadable: {exc}", "repair queue/publish.json")]
+    if item is None:
+        return [_result("publish_integrity", "NOTE", "not queued yet; run again after enqueue and before approval", "")]
+
+    out = []
+    try:
+        from tools.ship import check as ship_check
+        out.extend(_result("ship_guard", "BLOCK", e, "fix the listed pin/review drift")
+                   for e in ship_check(brief_id, root=ROOT))
+    except Exception as exc:
+        out.append(_result("ship_guard", "BLOCK", f"guard failed: {exc}", "repair the ship guard inputs"))
+
+    # These are independent checks: report both even if the ship guard already found drift.
+    for name, module_name in (("house_outro", "tools.house_outro_gate"),
+                              ("dedicated_cover", "tools.dedicated_cover_gate")):
+        try:
+            mod = __import__(module_name, fromlist=["errors_for"])
+            out.extend(_result(name, "BLOCK", e, "repair the exact-MP4 receipt")
+                       for e in mod.errors_for(item, root=ROOT))
+        except Exception as exc:
+            out.append(_result(name, "BLOCK", f"check failed: {exc}", "repair the receipt inputs"))
+
+    try:
+        from tools.post.common import config
+        from tools.post.media import read_kit
+        manifest = read_kit(config(), item)
+        checks = manifest.get("qa", {}).get("checks", {})
+        if not checks or not all(v is True for v in checks.values()):
+            out.append(_result("release_kit", "BLOCK", "pinned kit has failed or missing QA checks", "repair the pinned release"))
+        else:
+            out.append(_result("release_kit", "PASS", "pinned release kit, QA, and supported voice policy verified"))
+    except Exception as exc:
+        out.append(_result("release_kit", "BLOCK", f"pinned kit validation failed: {exc}", "repair the pinned kit/voice audit"))
+
+    if item.get("approval") != "approved":
+        out.append(_result("approval", "NOTE", f"queue state is {item.get('approval', 'missing')}; do not dispatch yet", "approve only after all BLOCKs are clear"))
+    if not any(x["status"] == "BLOCK" for x in out):
+        out.append(_result("publish_integrity", "PASS", "all queue-time checks pass"))
+    return out
 
 
 def check_motion(brief_id, brief_path):
@@ -111,7 +195,10 @@ def check_motion(brief_id, brief_path):
 def check_dispatch_head(brief_id, receipt_rel):
     """Lesson 2026-10-31: cloud renders run from origin main. Brief and receipt must be pushed first."""
     import subprocess
-    git = ["git", "-C", str(ROOT.parent)]
+    git_root = _git_root()
+    if git_root is None:
+        return [_result("dispatch_head", "BLOCK", "Git checkout unavailable in this workspace", "restore the repository checkout before dispatch")]
+    git = ["git", "-C", str(git_root)]
     try:
         head = subprocess.run(git + ["ls-remote", "origin", "main"], capture_output=True, text=True, timeout=60)
     except Exception as exc:
@@ -265,11 +352,14 @@ def check_tracked(brief_id):
     import subprocess
     required = [f"briefs/{brief_id}.json", "queue/publish.json", "config/selection.json"]
     required += [str(p.relative_to(ROOT)) for p in (ROOT / "research" / "production" / "receipts").glob(f"*{brief_id.replace('repo-', '')}*.json")]
+    git_root = _git_root()
+    if git_root is None:
+        return [_result("tracked", "NOTE", "Git checkout unavailable; tracking cannot be verified", "restore checkout before dispatch")]
     missing = []
     for rel in required:
         if not (ROOT / rel).exists():
             continue
-        out = subprocess.run(["git", "ls-files", "--error-unmatch", rel], cwd=ROOT,
+        out = subprocess.run(["git", "-C", str(_git_root()), "ls-files", "--error-unmatch", f"reels-studio/{rel}"], cwd=_git_root(),
                              capture_output=True, text=True)
         if out.returncode != 0:
             missing.append(rel)
@@ -633,6 +723,8 @@ def preflight(brief_id, phase="full", receipt_rel=None):
                 results.append(_result("dispatch_head", "BLOCK", "no production receipt named for this dispatch", "build the receipt first"))
             else:
                 results += check_dispatch_head(brief_id, receipt_rel)
+    if phase == "full":
+        results += check_publish_integrity(brief_id)
     verdict = "BLOCK" if any(r["status"] == "BLOCK" for r in results) else "PASS"
     return {"id": brief_id, "phase": phase, "verdict": verdict, "results": results}
 

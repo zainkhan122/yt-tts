@@ -1,0 +1,94 @@
+{
+  "tool": "PicPick",
+  "handle": "@Hypeless",
+  "template": "picpick",
+  "script_sha256": "sha256:d19b56b2e059416e505c45ddc4724e6099307ecb1d21b5b89d482ad421c86958",
+  "scenes": [
+    {
+      "scene_id": "hook",
+      "phrase": 0,
+      "archetype": "picpick_hook",
+      "headline": "STOP THE APP HOP",
+      "depicts": "a screenshot task branches into separate capture and markup tasks",
+      "payload": {
+        "steps": [
+          "SCREENSHOT",
+          "SWITCH APP",
+          "DRAW ARROWS"
+        ]
+      }
+    },
+    {
+      "scene_id": "point1",
+      "phrase": 1,
+      "archetype": "picpick_flow",
+      "headline": "SCROLLING PAGE. CAPTURED.",
+      "depicts": "Capture full screen active window region or scrolling page then annotate and record in the same flow.",
+      "payload": {
+        "steps": [
+          "SCROLL DOWN",
+          "FRAME LOCKS",
+          "ARROWS SNAP ON"
+        ]
+      },
+      "feature_id": "capture-annotate"
+    },
+    {
+      "scene_id": "point2",
+      "phrase": 2,
+      "archetype": "picpick_capture",
+      "headline": "MARK IT UP. RECORD IT.",
+      "depicts": "Capture a scrolling webpage mark it up with arrows and callouts then record a walkthrough with mic and system audio.",
+      "payload": {
+        "waveform": "MIC + SYSTEM AUDIO"
+      },
+      "feature_id": "screen-record"
+    },
+    {
+      "scene_id": "point3",
+      "phrase": 3,
+      "archetype": "picpick_tools",
+      "headline": "SAMPLE PIXELS. MEASURE GAPS.",
+      "depicts": "Pick a pixel exact color measure spacing with on-screen ruler.",
+      "payload": {
+        "steps": [
+          "PIXEL → SWATCH",
+          "RULER EXTENDS",
+          "GAP MEASURED"
+        ]
+      },
+      "feature_id": "design-tools"
+    },
+    {
+      "scene_id": "catch",
+      "phrase": 4,
+      "archetype": "picpick_result",
+      "headline": "THE EDITED RESULT",
+      "depicts": "Less app-hopping showing exactly what you mean with PicPick one toolkit for your screen.",
+      "payload": {
+        "steps": [
+          "CAPTURE",
+          "ANNOTATE",
+          "EXPLAIN"
+        ]
+      },
+      "feature_id": "capture-annotate"
+    },
+    {
+      "scene_id": "cta",
+      "phrase": 5,
+      "archetype": "endcard",
+      "headline": "ONE TOOLKIT FOR YOUR SCREEN",
+      "depicts": "Check the download link in the description and follow Hypeless for more tools.",
+      "payload": {
+        "keyword": "SCREEN",
+        "follow": "FOLLOW HYPELESS",
+        "lines": [
+          "CAPTURE. MARK. EXPLAIN."
+        ],
+        "outro_label": "CHECK THE DOWNLOAD LINK",
+        "prompt": "IN THE DESCRIPTION"
+      }
+    }
+  ]
+}

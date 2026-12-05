@@ -228,9 +228,9 @@ def topic_candidates(row, kind):
             add(title)
             return out[:1]
 
-    # 2. the leading proper-noun run. RSS feeds (release notes, launch posts) name the product
-    #    in prose; video channels name it in a repo link, a lead or the lexicon, and a prose
-    #    title from a business channel is not a topic at all.
+    # 2. the leading proper-noun run. RSS feeds (release notes, launch posts) and Instagram
+    #    captions name the product in prose; video channels name it in a repo link, a lead or
+    #    the lexicon, and a prose title from a business channel is not a topic at all.
     if kind in ("rss", "instagram"):
         run = _proper_run(title)
         if run and _plausible(run):
@@ -264,6 +264,7 @@ def main(argv=None, *, now=None):
     ap.add_argument("--hours", type=float, default=24.0, help="rolling window in hours (default 24)")
     ap.add_argument("--show-covered", action="store_true", help="list covered topics instead of hiding them")
     ap.add_argument("--limit", type=int, default=40, help="max topic rows in the sheet")
+    ap.add_argument("--verified-scan", help="use recent_social_scan JSON instead of legacy posts CSV")
     a = ap.parse_args(argv)
 
     import sources
@@ -273,11 +274,38 @@ def main(argv=None, *, now=None):
     now = now or dt.datetime.now(dt.timezone.utc)
     window_s = a.hours * 3600
 
-    rows = list(csv.DictReader(open(POSTS, newline="", encoding="utf-8"))) if POSTS.exists() else []
-    # Only registered, active sources can ever surface: rows left behind by a removed
-    # source stay in history but never re-enter the sheet.
-    rows = [r for r in rows if (r.get("source") or "") in registry
-            and (registry[r["source"]].get("status") or "active") == "active"]
+    scan_gaps = []
+    if a.verified_scan:
+        from recent_social_scan import parse_exact
+        data = json.loads(Path(a.verified_scan).read_text(encoding="utf-8"))
+        observed = data.get("observed_at_utc") or ""
+        if not parse_exact(observed):
+            raise ValueError("verified scan lacks exact observation time")
+        registry = {h: s for h, s in registry.items() if s.get('status') == 'active' and s.get('type') in ('youtube', 'tiktok')}
+        rows, seen = [], set()
+        for source in data.get('results', []):
+            handle, kind = source.get('source'), source.get('type')
+            if handle not in registry or registry[handle].get('type') != kind:
+                continue
+            unknown = sum(not parse_exact(p.get('published_utc')) for p in source.get('posts', []))
+            if unknown or source.get('errors') or source.get('limit_reached'):
+                scan_gaps.append(f"{kind}:{handle}: {unknown} undated; {len(source.get('errors', []))} errors; limit reached={bool(source.get('limit_reached'))}")
+            for p in source.get('posts', []):
+                identity = (kind, str(p.get('id') or ''))
+                if not identity[1] or identity in seen or not parse_exact(p.get('published_utc')) or not p.get('timestamp_source'):
+                    continue
+                seen.add(identity)
+                rows.append({'platform': kind, 'source_type': kind, 'source': handle, 'post_id': identity[1],
+                             'url': p.get('url') or '', 'title': p.get('title') or '', 'published': p['published_utc'],
+                             'views': str(p.get('views') or ''), 'first_seen': observed, 'last_seen': observed})
+        found = {s.get('source') for s in data.get('results', [])}
+        scan_gaps.extend(f"{h}: source not present in scan" for h in registry if h not in found)
+    else:
+        rows = list(csv.DictReader(open(POSTS, newline="", encoding="utf-8"))) if POSTS.exists() else []
+        # Only registered, active sources can ever surface: rows left behind by a removed
+        # source stay in history but never re-enter the sheet.
+        rows = [r for r in rows if (r.get("source") or "") in registry
+                and (registry[r["source"]].get("status") or "active") == "active"]
 
     # ---- staleness: the sheet must never look empty because nobody scanned
     touched = [t for t in (parse_ts(r.get("last_seen")) or parse_ts(r.get("first_seen")) for r in rows) if t]
@@ -364,8 +392,13 @@ def main(argv=None, *, now=None):
         L += ["> **Analytics unavailable, insufficient or too stale: ranking has no first-party adjustment; do not present it as analytics-informed.**", ""]
     else:
         L += [f"First-party YouTube baseline: {len(analytics_rows)} comparable 24–48-hour snapshots; median {median([r['views'] for r in analytics_rows]):g} views. Per-topic comparisons and exact snapshots are in the JSON. Small samples are directional, not forecasts.", ""]
+    if not a.verified_scan:
+        L += ["> **LEGACY CSV: timestamps lack per-row provenance. Do not treat this sheet as verified; use --verified-scan with recent_social_scan output.**", ""]
+    if scan_gaps:
+        L += ["> **INCOMPLETE SOCIAL SCAN: undated posts, errors or list limits mean sources may have additional recent items.**", ""]
+        L += [f"- {gap}" for gap in scan_gaps] + [""]
     if scan_stale:
-        L += ["> **SCAN STALE — re-run `python3 tools/sources.py scan --latest 15` before trusting this sheet.**", ""]
+        L += ["> **SCAN STALE — rerun the source scan before trusting this sheet.**", ""]
     L += [f"Registry: **{len(registry)} sources** ({sum(1 for s in registry.values() if s.get('type') == 'tiktok')} TikTok, "
           f"{sum(1 for s in registry.values() if s.get('type') == 'youtube')} YouTube, "
           f"{sum(1 for s in registry.values() if s.get('type') == 'instagram')} Instagram). "

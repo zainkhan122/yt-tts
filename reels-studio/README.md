@@ -1,10 +1,10 @@
 > **Operating decision — 2026-10-11:** the interactive Arena agent leads research, writing, assets, editing and QA. Optional producer/critic automation is **paused by the owner and NOT qualified for activation**. Existing deterministic rendering, approved-queue posting, metadata and duplicate protections remain intact. See `config/operating-policy.json` and `RESUME.md`.
 
-> **Resume / current authority:** read [`HANDOFF-2026-11-05.md`](HANDOFF-2026-11-05.md), then [`CURRENT_STATE.md`](CURRENT_STATE.md) and [`RESUME.md`](RESUME.md) before running commands. Historical phase notes are not current activation flags.
+> **Required entry point for every Short:** read [`START.md`](START.md) first. It is the current topic-to-review sequence and names the required house tools. For repository/toolchain orientation, continue with this README and [`PIPELINE.md`](PIPELINE.md).
 
 # Reels Studio: professional vertical-video generator (HyperFrames + free tools)
 
-> **Resume / authority:** start with [`RESUME.md`](RESUME.md) and [`CURRENT_STATE.md`](CURRENT_STATE.md). The OPTIONAL free-model producer/critic is a non-publishing lab, not an active daily production engine. See [`agent/ACCEPTANCE.md`](agent/ACCEPTANCE.md) and [`research/pilots/STATUS.md`](research/pilots/STATUS.md).
+> **Authority:** start with [`START.md`](START.md) for every Short. Use [`STATE.md`](STATE.md) and [`CURRENT_STATE.md`](CURRENT_STATE.md) for operational state; [`RESUME.md`](RESUME.md) is a recovery reference. The OPTIONAL free-model producer/critic is a non-publishing lab, not an active daily production engine. See [`agent/ACCEPTANCE.md`](agent/ACCEPTANCE.md) and [`research/pilots/STATUS.md`](research/pilots/STATUS.md).
 
 Lives in **github.com/zainkhan122/yt-tts → `reels-studio/`**, the single source of truth (SSOT).
 It turns a small **brief (JSON)** into an **upload-ready 1080×1920 video** plus a post kit, using only free tools:
@@ -22,7 +22,7 @@ radar ──► brief.json ──► approved Chatterbox (final English; files o
       ──► optional, explicit publish (GitHub Release) ──► sync (git)
 ```
 
-**Strategy (formats, hooks, SEO per platform, cadence):** [`PLAYBOOK.md`](PLAYBOOK.md). **How it works end to end:** [`PIPELINE.md`](PIPELINE.md) covers topic selection, research, voice, how videos are made, QA, publishing and the tools inventory. **Where we are:** [`PHASES.md`](PHASES.md).
+**Strategy (formats, hooks, SEO per platform, cadence):** [`PLAYBOOK.md`](PLAYBOOK.md). **How it works end to end:** [`PIPELINE.md`](PIPELINE.md) covers topic selection, research, voice, how videos are made, QA, publishing and the tools inventory. **Document priorities:** [`DOCS-INDEX.md`](DOCS-INDEX.md). Historical roadmaps in [`PHASES.md`](PHASES.md) are reference only.
 
 ## One-click restore (after any sandbox reset)
 
@@ -230,4 +230,4 @@ Visuals can be generated from the voice instead of from Hyperframes templates. S
 - The beat plan has one scene per brief scene, with one archetype each. Lint checks it against the feature sheet and the script fingerprint, and it fails closed.
 - Pipeline entry: `lib/pipeline.py` `Job.graphics_render()`. Output is `work/video.mp4`, so QA and the kit step are unchanged.
 - Local smoke test (no voice): `python3 -m graphics.smoke_brief <out.mp4> <vo.wav>`.
-- Status and blockers: see `HANDOFF-2026-11-05.md`.
+- Operational status: `STATE.md`, `CURRENT_STATE.md`, and generated `STATUS.md`; session start: `START.md`.

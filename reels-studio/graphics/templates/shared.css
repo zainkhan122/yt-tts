@@ -49,15 +49,15 @@
 
 /* The established velocity-black card: logo, name, follow press, comment chip. */
 .yt-outro { position:absolute; inset:0; background:#0a0b12; }
-.yt-outro-title { position:absolute; top:170px; left:40px; right:40px; text-align:center; font:900 66px Inter,sans-serif; color:white; }
-.yt-outro-logo { position:absolute; left:365px; top:300px; width:350px; height:350px; border-radius:50%; border:6px solid #232a38; object-fit:cover; }
+.yt-outro-title { position:absolute; top:125px; left:28px; right:28px; text-align:center; white-space:nowrap; line-height:1; font:900 58px Inter,sans-serif; color:white; }
+.yt-outro-logo { position:absolute; left:365px; top:315px; width:350px; height:350px; border-radius:50%; border:6px solid #232a38; object-fit:cover; }
 .yt-outro-name { position:absolute; left:0; right:0; top:700px; text-align:center; color:white; font:900 72px Inter,sans-serif; }
 .yt-outro-handle { position:absolute; left:0; right:0; top:812px; text-align:center; color:#8b93a3; font:34px Inter,sans-serif; }
 .yt-outro-follow { position:absolute; left:330px; top:900px; width:420px; height:120px; border-radius:999px; background:#fe297d; color:#000; font:900 48px Inter,sans-serif; display:flex; align-items:center; justify-content:center; }
 .yt-outro-chip { position:absolute; left:0; right:0; top:1090px; text-align:center; }
 .yt-outro-kw { display:inline-block; border:3px solid #fe297d; color:#fe297d; border-radius:999px; padding:22px 54px; font:700 44px "JetBrains Mono",monospace; letter-spacing:.12em; }
 .yt-outro-prompt { position:absolute; left:0; right:0; top:1220px; text-align:center; color:#fff; font:700 40px Inter,sans-serif; }
-.yt-outro-cursor { position:absolute; left:880px; top:1500px; width:0; height:0; }
+.yt-outro-cursor { position:absolute; left:880px; top:1300px; width:0; height:0; }
 .yt-outro-cursor svg { filter:drop-shadow(0 6px 10px rgba(0,0,0,.7)); }
 /* the handle across the top of every frame */
 .yt-handle {

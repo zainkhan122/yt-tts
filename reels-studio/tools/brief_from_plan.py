@@ -1,4 +1,3 @@
-import re
 #!/usr/bin/env python3
 """Generate briefs/<id>.json from videos/<id>/plan.json. The plan is the brain; this only maps it.
 
@@ -15,6 +14,7 @@ Prerequisites (each is checked, and the build stops with the missing item named)
 
 Usage: python3 tools/brief_from_plan.py videos/<id>/plan.json
 """
+import re
 import datetime as dt
 import json
 import sys
@@ -110,30 +110,6 @@ def _clip_span(vid, name, limit: float = 14.0) -> tuple[float, float]:
     return 0.0, round(min(limit, dur), 2) if dur > 0 else limit
 
 
-def _proof_plan(plan):
-    """The brief's proof plan: one entry per feature point.
-
-    Under the proof contract (contract_version 2) every entry carries the ACTION the viewer sees
-    (`action`, copied from the plan's visual.intent) and the OUTCOME they see (`outcome`, copied
-    from the plan's visual.outcome). Legacy plans keep the older three-field entry unchanged, so
-    an existing brief is not rewritten with new keys.
-    """
-    entries = []
-    for p in plan["points"]:
-        entry = {"claim": f"c{p['n']}", "evidence": "source:" + p["source"],
-                 "how_shown": p["visual"]["intent"]}
-        try:
-            contract = int(plan.get("contract_version") or 0)
-        except (TypeError, ValueError):
-            contract = 0
-        if contract >= 2:
-            vis = p.get("visual") or {}
-            entry["action"] = str(vis.get("intent") or "").strip()
-            entry["outcome"] = str(vis.get("outcome") or "").strip()
-        entries.append(entry)
-    return entries
-
-
 def build(plan_path):
     plan = json.loads(Path(plan_path).read_text(encoding="utf-8"))
     vid = plan["id"]
@@ -145,7 +121,12 @@ def build(plan_path):
 
     hook_text = plan.get("hook") or plan["question"]  # old question-only plans remain readable
     hook_vis = plan.get("hook_visual") or {}
-    if hook_vis.get("kind") == "steps":
+    if hook_vis.get("kind") == "animation":
+        clip_name = _animation_file(vid, hook_vis["animation"])
+        clip_in, clip_out = _clip_span(vid, clip_name)
+        scenes = [{"id": "hook", "type": "clip", "src": clip_name,
+                   "in": clip_in, "out": clip_out, "heading": seo["onscreen_first3s"], "say": hook_text}]
+    elif hook_vis.get("kind") == "steps":
         scenes = [_flow_scene("hook", seo["onscreen_first3s"], hook_vis["steps"], hook_text)]
     else:
         scenes = [_card_scene("hook", "plan-1", seo["onscreen_first3s"], brand, hook_text, keep, vid)]
@@ -153,10 +134,12 @@ def build(plan_path):
     for p in plan["points"]:
         key = f"plan-{p['n']}"
         if p["visual"]["kind"] == "animation":
+            clip_name = _animation_file(vid, p["visual"]["animation"])
+            clip_in, clip_out = _clip_span(vid, clip_name)
             scenes.append({
                 "id": f"point{p['n']}", "type": "clip",
-                "src": _animation_file(vid, p["visual"]["animation"]),
-                "in": 0.0, "out": 14.0, "say": p["spoken"],
+                "src": clip_name,
+                "in": clip_in, "out": clip_out, "say": p["spoken"],
             })
             continue
         if p["visual"]["kind"] == "steps":  # drawn by the template, lit as the voice says each step
@@ -166,8 +149,10 @@ def build(plan_path):
 
     cv = plan["catch_visual"]
     if cv["kind"] == "animation":
-        catch_scene = {"id": "catch", "type": "clip", "src": _animation_file(vid, cv["animation"]),
-                       "in": 0.0, "out": 14.0, "say": plan["catch"]}
+        clip_name = _animation_file(vid, cv["animation"])
+        clip_in, clip_out = _clip_span(vid, clip_name)
+        catch_scene = {"id": "catch", "type": "clip", "src": clip_name,
+                       "in": clip_in, "out": clip_out, "say": plan["catch"]}
     elif cv["kind"] == "steps":
         catch_scene = _flow_scene("catch", plan.get("catch_title", "The catch").upper(), cv["steps"], plan["catch"])
     else:
@@ -207,7 +192,8 @@ def build(plan_path):
         "viewer": meta["viewer"],
         "idea": meta["idea"],
         "claims": [{"id": f"c{p['n']}", "text": p["claim"], "source": p["source"]} for p in plan["points"]],
-        "proof_plan": _proof_plan(plan),
+        "proof_plan": [{"claim": f"c{p['n']}", "evidence": "source:" + p["source"],
+                        "how_shown": p["visual"]["intent"]} for p in plan["points"]],
         "treatment": {
             "audience": meta["viewer"]["who"],
             "viewer_job": meta["viewer"]["job"],
@@ -234,11 +220,6 @@ def build(plan_path):
     if plan.get("hook") is not None:
         brief["script_standard"] = "viewer-first-v1"
         brief["script_review"] = dict(plan.get("script_review") or {})
-    # The contract version travels with the brief (owner 2026-12-05): version 2 means the brief
-    # promises the per-beat proof contract and the AIO/GEO/LLMO answer pack. It is copied only
-    # when the plan declares it, so legacy briefs keep their bytes.
-    if plan.get("contract_version") is not None:
-        brief["contract_version"] = int(plan["contract_version"])
     # The visual system. "graphics" is the house renderer: every scene is generated motion graphics
     # built from the tool's own features (see reels-studio/graphics/README.md). It is chosen in the
     # plan, not by hand-editing the brief, so a batch can never end up half on one renderer.
@@ -263,7 +244,7 @@ def build(plan_path):
         res = seo_pack.check(json.dumps(brief, ensure_ascii=False))
         errs = res[1] if isinstance(res, tuple) and len(res) > 1 else []
         if errs:
-            print("SEO BLOCK:", bid or vid, "->", "; ".join(errs[:8]), file=sys.stderr)
+            print("SEO BLOCK:", vid, "->", "; ".join(errs[:8]), file=sys.stderr)
             raise SystemExit(1)
     except ImportError:
         pass  # seo_pack unavailable: cloud render's own SEO gate still protects

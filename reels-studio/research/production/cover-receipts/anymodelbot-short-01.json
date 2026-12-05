@@ -1,0 +1,17 @@
+{
+  "contract": "dedicated-cover-v1",
+  "video_id": "anymodelbot-short-01",
+  "video_sha256": "sha256:7103222f173f86c0bac30493a5ac8299625098884cb64936e26a0509e4ce01b8",
+  "cover_sha256": "sha256:b5e0dd98b73fd77b84987bcd501095ce11d98d22a743225de7751a1f8c6c1ec5",
+  "art_sha256": "sha256:53e5a848f9e56ac9bd399345b446f2d497fedfa3152440b1b5ca5ff2a5ec7531",
+  "source_kind": "purpose-made-for-this-video",
+  "headline": "AI BOTS WORK OVERNIGHT",
+  "dimensions": [
+    1080,
+    1920
+  ],
+  "frame_zero_verified": true,
+  "frame_zero_mean_abs_rgb_error": 1.257,
+  "reviewed_at": "2026-12-04T18:59:00.117585+00:00",
+  "note": "Source artwork was created specifically for this video; pixel check compares cover to decoded frame zero, not any platform thumbnail surface."
+}

@@ -1,0 +1,15 @@
+{
+  "tool": {
+    "name": "AnyModelBot",
+    "category": "system",
+    "summary": "A local-first desktop AI bot team: separate bot workspaces, visible task execution, approval before outside-workspace writes, shared About me and per-bot memory, plus chat channels and background tasks."
+  },
+  "features": [
+    {"id":"specialist_bots","title":"Give each bot a job","what":"Bots have their own persona and workspace; PPT Master turns documents or topics into editable slides.","items":["PPT Master","document input","editable slide deck"],"evidence_quote":"PPT Master: Turn documents or topics into editable slides, or edit decks you already have."},
+    {"id":"visible_actions","title":"See the work and approve","what":"Task steps are visible; a bot asks before writing outside its workspace.","items":["visible steps","outside-workspace approval","allow or deny"],"evidence_quote":"It asks before writing outside its workspace."},
+    {"id":"shared_memory","title":"Shared context, separate memory","what":"About me is shared by all bots; each bot and group can also keep separate memory.","items":["About me","bot memory","group memory"],"evidence_quote":"Things about you live in About me, shared by all your bots: say it once and every bot knows, and you can view, edit or undo it in Settings."},
+    {"id":"background_chat","title":"Background tasks return to chat","what":"Background tasks return their result to the conversation that asked; Telegram is a supported channel.","items":["Telegram","background task","result returns"],"risk":true,"evidence_quote":"The result comes back to the conversation that asked for it."}
+  ],
+  "risks":[{"text":"Model calls are pay per use; local background work needs the computer to remain on.","severity":"medium"}],
+  "source_urls":["https://github.com/modelflare-ai/AnyModelBot/blob/master/README_en.md","https://github.com/modelflare-ai/AnyModelBot/releases"]
+}

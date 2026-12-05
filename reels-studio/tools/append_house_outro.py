@@ -16,14 +16,14 @@ def uri(path,kind): return 'data:'+kind+';base64,'+base64.b64encode(path.read_by
 def main():
  p=argparse.ArgumentParser(description=__doc__)
  for name in ['input','output','voice','timings']:p.add_argument('--'+name,type=Path,required=True)
- p.add_argument('--keyword',required=True);p.add_argument('--body-seconds',required=True,type=float);a=p.parse_args()
+ p.add_argument('--keyword',required=True);p.add_argument('--body-seconds',required=True,type=float);p.add_argument('--prompt',default='for the repo link');a=p.parse_args()
  if not re.fullmatch(r'[A-Za-z0-9]{1,18}',a.keyword) or a.body_seconds<=0:p.error('invalid keyword or body duration')
  d=json.loads(a.timings.read_text());assert d.get('engine')=='chatterbox' and d.get('overall_match',0)>=.95
  words=[w for s in d['scenes'] for w in s['words']];assert words and any(a.keyword.lower() in w[0].lower() for w in words)
  duration=max(float(d['duration']),max(w[2] for w in words))+.12
  spoken=' '.join(str(w[0]).lower().strip('.,!?') for w in words)
  if duration < 4 or not all(x in spoken.split() for x in ['comment','follow','hypeless',a.keyword.lower()]):raise SystemExit('House CTA must include spoken comment, keyword, follow, Hypeless and last at least four seconds')
- data={'handle':'@hypeless','caption_words':3,'brand':{'name':'Hypeless','handle':'@hypeless','logo':uri(ROOT/'brand/logo/avatar-1080.png','image/png'),'cta_button':'Follow'},'scenes':[{'id':'outro','archetype':'endcard','headline':'YOUR CALL','t0':0,'t1':duration,'words':words,'payload':{'keyword':a.keyword,'prompt':'for the repo link'},'ev':{'press':next((w[1] for w in words if w[0].lower().strip('.,!?')=='follow'),duration*.48)}}]}
+ data={'handle':'@hypeless','caption_words':3,'brand':{'name':'Hypeless','handle':'@hypeless','logo':uri(ROOT/'brand/logo/avatar-1080.png','image/png'),'cta_button':'Follow'},'scenes':[{'id':'outro','archetype':'endcard','headline':'YOUR CALL','t0':0,'t1':duration,'words':words,'payload':{'keyword':a.keyword,'prompt':a.prompt},'ev':{'press':next((w[1] for w in words if w[0].lower().strip('.,!?')=='follow'),duration*.48)}}]}
  css=(ROOT/'graphics/templates/shared.css').read_text();outro=(ROOT/'graphics/outro.js').read_text();shared=(ROOT/'graphics/templates/shared.js').read_text()
  fonts=''.join('@font-face{font-family:"'+family+'";src:url("'+uri(ROOT/path,'font/ttf')+'")}' for family,path in [('Inter','graphics/templates/_base/fonts/Inter.ttf'),('JetBrains Mono','graphics/templates/_base/fonts/JetBrainsMono.ttf'),('Anton','templates/_base/fonts/Anton.ttf')])
  html='<!doctype html><meta charset="utf-8"><style>'+fonts+'*{box-sizing:border-box}html,body{margin:0;width:540px;height:960px;overflow:hidden}#stage{position:absolute;width:1080px;height:1920px;transform:scale(.5);transform-origin:0 0}'+css+'</style><div id="stage"></div><script>window.DATA='+json.dumps(data).replace('</','<\\/')+';window.setTime=function(t){};</script><script>'+outro+'</script><script>'+shared+'</script>'

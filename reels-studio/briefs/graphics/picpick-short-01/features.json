@@ -1,0 +1,62 @@
+{
+  "tool": {
+    "name": "PicPick",
+    "category": "design",
+    "summary": "A Windows screen-work toolkit combining capture, screen recording, annotation and design utilities."
+  },
+  "features": [
+    {
+      "id": "capture-annotate",
+      "title": "Capture and annotate",
+      "what": "Capture scrolling pages and mark screenshots with arrows, shapes and callouts.",
+      "items": [
+        "scrolling page",
+        "arrows",
+        "callouts"
+      ],
+      "evidence_quote": "Full screen, active window, scrolling pages, fixed regions, freehand. Capture exactly what you need with hotkeys, auto-save, and multi-monitor support."
+    },
+    {
+      "id": "screen-record",
+      "title": "Record the walkthrough",
+      "what": "Record a screen, window or region with system audio and microphone input.",
+      "items": [
+        "screen",
+        "system audio",
+        "microphone"
+      ],
+      "evidence_quote": "Record your entire screen, a specific window, or a custom region with system audio and microphone input."
+    },
+    {
+      "id": "design-tools",
+      "title": "Pick color and measure",
+      "what": "Use the color picker and pixel ruler to inspect screen details.",
+      "items": [
+        "color picker",
+        "pixel ruler",
+        "screen details"
+      ],
+      "evidence_quote": "Color picker, pixel ruler, magnifier, protractor, crosshair, and whiteboard: a full suite of design utilities always within reach."
+    },
+    {
+      "id": "platform",
+      "title": "Windows tool",
+      "what": "PicPick is built for Windows rather than a cross-platform desktop workflow.",
+      "items": [
+        "Windows"
+      ],
+      "risk": true,
+      "evidence_quote": "Available on all Windows"
+    }
+  ],
+  "source_urls": [
+    "https://picpick.app/en/",
+    "https://www.softwareswave.com/picpick/"
+  ],
+  "risks": [
+    {
+      "text": "The official page lists Windows availability.",
+      "severity": "low"
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "tool": {
+    "name": "LumReels",
+    "category": "video3d",
+    "summary": "Repository-documented workflow: written style guidance and content feed an AI-authored scene, followed by preview/review, HyperFrames rendering, and audio mix."
+  },
+  "features": [
+    {
+      "id": "style_recipe",
+      "title": "Style is written guidance",
+      "what": "Styles specify visual guidance such as palette, fonts, layout, and beat timing.",
+      "items": [
+        "palette",
+        "fonts",
+        "layout",
+        "beat timing"
+      ],
+      "evidence_quote": "Each style is a text file (palette, fonts, layout, beat-by-beat timing), not a video."
+    },
+    {
+      "id": "new_scene",
+      "title": "New scene code",
+      "what": "A scene writer creates an HTML scene for the requested content and style.",
+      "items": [
+        "HTML",
+        "SVG",
+        "Canvas",
+        "WebGL / Three.js"
+      ],
+      "evidence_quote": "The AI reads a written description of the style and codes a brand-new HTML/SVG/WebGL scene for your content."
+    },
+    {
+      "id": "preview_check",
+      "title": "Preview and review",
+      "what": "The API workflow runs lint, a sixteen-frame preview, font checks, and up to two visual review/fix rounds.",
+      "items": [
+        "frame preview",
+        "font check",
+        "review and revise"
+      ],
+      "evidence_quote": "16-frame preview + font check"
+    },
+    {
+      "id": "render_mix",
+      "title": "Render and mix",
+      "what": "HyperFrames renders the scene; the audio pipeline can mix music, effects, and optional voice.",
+      "items": [
+        "render",
+        "music",
+        "sound effects",
+        "optional voice"
+      ],
+      "evidence_quote": "Voice-over is optional. Music and sound effects need nothing extra."
+    },
+    {
+      "id": "writer_required",
+      "title": "Scene writer required",
+      "what": "Without the required AI scene writer, an agent/manual job waits for an outside agent to submit its scene.",
+      "risk": true,
+      "evidence_quote": "manual (= agent) mode stops at `waiting_agent`; an outside agent writes the scene and submits it before rendering."
+    }
+  ],
+  "source_urls": [
+    "https://github.com/lumtekvn/lumreels",
+    "https://github.com/lumtekvn/lumreels/blob/da4c683292a8bc37acbee4e4faffe7ccd9099bb1/engine/AUTHORING.md",
+    "https://github.com/lumtekvn/lumreels/blob/da4c683292a8bc37acbee4e4faffe7ccd9099bb1/generator/api.mjs",
+    "https://github.com/lumtekvn/lumreels/blob/da4c683292a8bc37acbee4e4faffe7ccd9099bb1/engine/audio/mix.mjs"
+  ]
+}

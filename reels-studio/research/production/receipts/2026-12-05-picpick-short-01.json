@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "batch_id": "2026-12-05-picpick-short-01",
+  "created_at": "2026-12-05T13:13:02Z",
+  "briefs": {
+    "picpick-short-01": {
+      "brief_sha256": "4f12467f0f08012fc199d1c3633f43ae1a90df7cb51ca7233b5ca286848b0294",
+      "brief_identity_sha256": "ad446513e58d24432e3c820ae9a3d82feaae0142364fcb493797ff3ee7ce355b",
+      "stages": {
+        "script": {
+          "status": "complete",
+          "script_sha256": "4faaf76795538cd837109a8769c753295691ebf823e85480427cf7f230bf4774",
+          "word_count": 103
+        },
+        "assets": {
+          "capture_id": "picpick-short-01",
+          "manifest_sha256": "a223a98da7c18140ca0f5471275ecd08c8dc8f00fcf138ee7d7129f214634cff",
+          "files": [
+            {
+              "path": "desktop-full.jpg",
+              "sha256": "8577cc6b81223251e7ff836d56569c9e03526c96d24f2f7ff25567bd511a58be"
+            },
+            {
+              "path": "desktop-top.jpg",
+              "sha256": "a895a35bdd259fb975de605d00eae6c88d6655d10456474adb66d5601a996067"
+            },
+            {
+              "path": "mobile-full.jpg",
+              "sha256": "96fd17b5eb2c7c00a1306a072c868459c7f1b14ba357ffa1fe32f903d303f772"
+            },
+            {
+              "path": "design-tools.png",
+              "sha256": "9719a6e04affffdc67390f18a383a2c5b7a6808589e4548a937b2167ef36bc27"
+            },
+            {
+              "path": "everything-you-need-for-screen-work-and-.png",
+              "sha256": "53a9ad7e2795b17a404a5d035890cab3030891e30c3a7d7434e4b45d3475069f"
+            },
+            {
+              "path": "feature3-ac120b9c1148f56c6700bf158086baa.png",
+              "sha256": "a5dae02741282311cf36b9aad4af4e5f9751ee55f75d497289c54ec5962c3710"
+            },
+            {
+              "path": "feature5-ff8598ec92d2be8b7205a85e03ca9e4.png",
+              "sha256": "e3c26e7d5a3465b8ccb41d4c5cc43f27c7bacf1633f9b797db651167016d23d4"
+            },
+            {
+              "path": "logo.png",
+              "sha256": "6de58af06f2911d04aff9b3a1e63bb73d267bf30fda9939a59a5a32581124e32"
+            },
+            {
+              "path": "media-reviews.png",
+              "sha256": "2ed6845f10d8e2d035c6f9b56a7c949bbe4db66f40ced3f8eb3367fc4af946d8"
+            },
+            {
+              "path": "picpick.png",
+              "sha256": "683484244afc1ca8c453640f3b561e7290649ff04593e8cccde284121e25fd85"
+            },
+            {
+              "path": "screen-capture.png",
+              "sha256": "ae1dbff770efb42c62d3df3bebd4f5438dcf5888b3e5be85538bfa29a7076d67"
+            },
+            {
+              "path": "screenshot-2-e189d3303587685c642e92ca188.png",
+              "sha256": "9869b766ec361d3e3f2ba4e8ea07704f3a0219e3367a3f30cbd02bcf73e492bd"
+            }
+          ],
+          "cover_sha256": "520bf0ff7bd3444d87bad673edff037c9c18134cf67225aff8b942f286b4080a",
+          "status": "complete",
+          "evidence": [
+            "reels-studio/captures/picpick-short-01/manifest.json"
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,3 +1,10 @@
+#!/usr/bin/env python3
+"""One-off renderer for the legacy claude-video-effects house-outro review export.
+
+Writes that specific review artifact by rendering the shared outro component, muxing it
+onto its source video, and extracting the resulting cover. This is not a reusable
+production pipeline; new renders use the shared graphics and pipeline owners.
+"""
 import base64,subprocess
 from pathlib import Path
 from playwright.sync_api import sync_playwright

@@ -1,0 +1,65 @@
+{
+  "tool": {
+    "name": "WeftCut",
+    "category": "coding",
+    "summary": "A desktop video editor exposing editing tools to external agents through a local MCP server."
+  },
+  "features": [
+    {
+      "id": "mcp-edit",
+      "title": "Agents edit the real timeline",
+      "what": "External agents use the local MCP server to access the editor tools.",
+      "items": [
+        "local MCP server",
+        "external agents",
+        "editing tools"
+      ],
+      "evidence_quote": "WeftCut uses a local MCP server to expose editing tools to external agents."
+    },
+    {
+      "id": "checkpoint-review",
+      "title": "Review and undo agent work",
+      "what": "Changes exposes the agent edits for inspection and reversal.",
+      "items": [
+        "checkpoint",
+        "added",
+        "removed",
+        "modified",
+        "approve or revert"
+      ],
+      "evidence_quote": "Changes shows what was added, removed, or modified."
+    },
+    {
+      "id": "motif-layers",
+      "title": "Code becomes editable layers",
+      "what": "Motifs bring code-authored graphics into the actual timeline.",
+      "items": [
+        "code-authored Motifs",
+        "timeline",
+        "editable layers"
+      ],
+      "evidence_quote": "Motifs are code-authored and placed on the timeline as editable layers."
+    },
+    {
+      "id": "pre-v1",
+      "title": "Still early",
+      "what": "The project is pre-v1, so details may change.",
+      "items": [
+        "pre-v1",
+        "features may change",
+        "interface may change"
+      ],
+      "risk": true,
+      "evidence_quote": "It is still pre-v1, so features and interface may change."
+    }
+  ],
+  "risks": [
+    {
+      "text": "It is still pre-v1, so features and interface may change.",
+      "severity": "medium"
+    }
+  ],
+  "source_urls": [
+    "https://github.com/WeftCut/WeftCut/blob/84e797a03469c8df924013cd225c151f763b6fef/README.md"
+  ]
+}

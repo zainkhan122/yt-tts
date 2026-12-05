@@ -225,6 +225,12 @@
    "script_ok": true,
    "max_text": 60
   },
+  "velocity_repo_board": {
+   "req": ["props"], "opt": ["notes"], "facts": true, "script_ok": false, "max_text": 60
+  },
+  "velocity_repo_steps": {
+   "req": ["steps"], "opt": ["caption"], "facts": true, "script_ok": false, "max_text": 60
+  },
   "endcard": {
    "req": [
     "keyword"

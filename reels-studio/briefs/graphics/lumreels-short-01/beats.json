@@ -1,0 +1,105 @@
+{
+  "tool": "LumReels",
+  "handle": "@Hypeless",
+  "template": "default",
+  "script_sha256": "sha256:5e93af0a42344055fd4b7fd0528d3039531e62071346bb7620e87ce2d690d981",
+  "scenes": [
+    {
+      "scene_id": "hook",
+      "phrase": 0,
+      "archetype": "prompt_story",
+      "headline": "ONE PROMPT. A NEW VIDEO.",
+      "feature_id": null,
+      "depicts": "one text idea becomes a rendered scene",
+      "payload": {
+        "mode": "sequence",
+        "plate": "deep"
+      }
+    },
+    {
+      "scene_id": "point1",
+      "phrase": 1,
+      "archetype": "style_story",
+      "headline": "PICK A STYLE RECIPE",
+      "feature_id": null,
+      "depicts": "the style is written guidance, not a finished video",
+      "payload": {
+        "mode": "select",
+        "plate": "deep"
+      }
+    },
+    {
+      "scene_id": "point2",
+      "phrase": 2,
+      "archetype": "render_story",
+      "headline": "WATCH THE SCENE TAKE SHAPE",
+      "feature_id": null,
+      "depicts": "an AI writer codes a new HTML scene from the content and style",
+      "payload": {
+        "mode": "generate",
+        "plate": "deep"
+      }
+    },
+    {
+      "scene_id": "point3",
+      "phrase": 3,
+      "archetype": "tech_story",
+      "headline": "CODE IS THE SCENE",
+      "feature_id": null,
+      "depicts": "fresh scene code can use SVG Canvas WebGL or Three.js",
+      "payload": {
+        "mode": "tech",
+        "plate": "deep"
+      }
+    },
+    {
+      "scene_id": "point4",
+      "phrase": 4,
+      "archetype": "quality_story",
+      "headline": "PREVIEW. CHECK. REFINE.",
+      "feature_id": null,
+      "depicts": "a sampled preview, font check, then AI review and revision",
+      "payload": {
+        "mode": "quality",
+        "plate": "deep"
+      }
+    },
+    {
+      "scene_id": "point5",
+      "phrase": 5,
+      "archetype": "mix_story",
+      "headline": "RENDER. THEN MIX.",
+      "feature_id": null,
+      "depicts": "render frames and mix music sound effects and optional voice",
+      "payload": {
+        "mode": "mix",
+        "plate": "deep"
+      }
+    },
+    {
+      "scene_id": "catch",
+      "phrase": 6,
+      "archetype": "wait_story",
+      "headline": "A WRITER MUST SUBMIT",
+      "feature_id": null,
+      "depicts": "agent mode waits until an outside agent submits a scene",
+      "payload": {
+        "mode": "wait",
+        "plate": "deep"
+      }
+    },
+    {
+      "scene_id": "cta",
+      "phrase": 7,
+      "archetype": "endcard",
+      "headline": "YOUR CALL",
+      "feature_id": null,
+      "depicts": "ask viewers whether AI should code their next video",
+      "payload": {
+        "keyword": "SCENE",
+        "follow": "FOLLOW HYPELESS",
+        "plate": "deep"
+      }
+    }
+  ]
+}

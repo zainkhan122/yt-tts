@@ -1,28 +1,6 @@
 {
   "cooldown_until": "2026-10-21T07:05:32Z",
   "direct_short_jobs": {
-    "cicada": {
-      "attempts": 0,
-      "created_at": "2026-12-04T18:58:45Z",
-      "last_error": "Existing Buffer YouTube receipt may publish or already be public; manual reconciliation required",
-      "pins": "f66dea3a98cd0d5b6acaab38fa86e20f2e56ef2cf8162b7d37617041da857870",
-      "publish_at": "2026-12-05T01:15:00Z",
-      "scheduled_at": "2026-12-04T19:00:21Z",
-      "state": "needs_review",
-      "video_id": "cicada",
-      "youtube_id": "IvF1UqOIFGw"
-    },
-    "claude-motion-rebuild": {
-      "attempts": 0,
-      "created_at": "2026-11-25T21:57:13Z",
-      "last_error": "Existing Buffer YouTube receipt may publish or already be public; manual reconciliation required",
-      "pins": "0ecf17e084191531bcda2fdd977f1ccc22148da572f927f2a94e346dc282f730",
-      "publish_at": "2026-11-26T02:00:00Z",
-      "scheduled_at": "2026-11-25T21:58:54Z",
-      "state": "needs_review",
-      "video_id": "claude-motion-rebuild",
-      "youtube_id": "lr5-071x284"
-    },
     "claude-video-effects-01": {
       "attempts": 0,
       "created_at": "2026-11-23T21:27:41Z",
@@ -49,25 +27,13 @@
       "attempts": 0,
       "created_at": "2026-11-23T22:44:25Z",
       "error_code": "UPLOAD_BUDGET",
-      "last_error": "Existing Buffer YouTube receipt may publish or already be public; manual reconciliation required",
       "owner_note": "Owner explicitly authorized an additional local upload start for exact approved Short",
       "pins": "f2253eae377985ababbf33739a558bd899969501a896bff63fb832819216b6c4",
       "publish_at": "2026-11-24T21:08:00Z",
       "scheduled_at": "2026-11-23T22:48:04Z",
-      "state": "needs_review",
+      "state": "scheduled",
       "video_id": "claude-video-effects-03",
       "youtube_id": "IhBEBpz3SQQ"
-    },
-    "lumreels-short-01": {
-      "attempts": 0,
-      "created_at": "2026-12-04T12:32:08Z",
-      "last_error": "Existing Buffer YouTube receipt may publish or already be public; manual reconciliation required",
-      "pins": "2ef2556c19e81649a0b9c2984ec5f938e631f7243b89b3cbccabbebd878c1c1c",
-      "publish_at": "2026-12-04T23:09:00Z",
-      "scheduled_at": "2026-12-04T12:33:31Z",
-      "state": "needs_review",
-      "video_id": "lumreels-short-01",
-      "youtube_id": "S8P96FpuLw0"
     },
     "repo-gta6-clipper-01": {
       "attempts": 0,
@@ -75,86 +41,19 @@
       "pins": "18b77b8bcfe324d329444982135593d20b6113335fdfb038ebb4f23d59d43683",
       "publish_at": "2026-11-26T21:08:00Z",
       "scheduled_at": "2026-11-20T17:40:45Z",
-      "sent_at": "2026-11-26T21:08:00Z",
-      "state": "sent",
+      "state": "scheduled",
       "video_id": "repo-gta6-clipper-01",
       "youtube_id": "9VfDsYzRCr4"
     },
     "repo-phonebox-01": {
       "attempts": 0,
       "created_at": "2026-11-24T21:19:12Z",
-      "last_error": "Existing Buffer YouTube receipt may publish or already be public; manual reconciliation required",
       "pins": "dc2e32a9a9be8a7f1179d3ef0731a3e8f60ab1d1e383f4df9f2321a720b40dfa",
       "publish_at": "2026-11-25T21:08:00Z",
       "scheduled_at": "2026-11-24T21:20:35Z",
-      "state": "needs_review",
+      "state": "scheduled",
       "video_id": "repo-phonebox-01",
       "youtube_id": "iIiLy3jZiXg"
-    },
-    "tool-ai-director-01": {
-      "attempts": 0,
-      "created_at": "2026-11-28T18:14:50Z",
-      "last_error": "Existing Buffer YouTube receipt may publish or already be public; manual reconciliation required",
-      "pins": "91c201c2b1cca746811707810516afc3e1bfd03b1d1628fdf6b139cf04ced3ed",
-      "publish_at": "2026-11-29T23:15:00Z",
-      "scheduled_at": "2026-11-28T18:22:59Z",
-      "state": "needs_review",
-      "video_id": "tool-ai-director-01",
-      "youtube_id": "OoJ1QfmVlLI"
-    },
-    "tool-flydrones-01": {
-      "attempts": 0,
-      "created_at": "2026-11-29T08:29:51Z",
-      "last_error": "Existing Buffer YouTube receipt may publish or already be public; manual reconciliation required",
-      "pins": "d81d0bb86aeccf9bebc8f5ba3a9e2778d7232682cd8b32709aba49e2f5f4204f",
-      "publish_at": "2026-11-30T23:15:00Z",
-      "scheduled_at": "2026-11-29T08:31:01Z",
-      "state": "needs_review",
-      "video_id": "tool-flydrones-01",
-      "youtube_id": "0tw1N45kfl4"
-    },
-    "tool-mroffice-01": {
-      "attempts": 0,
-      "created_at": "2026-11-27T16:25:21Z",
-      "last_error": "Existing Buffer YouTube receipt may publish or already be public; manual reconciliation required",
-      "pins": "e7c3d9ef87c1f0fcfd2c27e3abba70d8b1903f6c78397b735f56af16e4ceadb1",
-      "publish_at": "2026-11-28T00:00:00Z",
-      "scheduled_at": "2026-11-27T16:26:41Z",
-      "state": "needs_review",
-      "video_id": "tool-mroffice-01",
-      "youtube_id": "UFOaoGjrzp4"
-    },
-    "tool-opentune-01": {
-      "attempts": 0,
-      "created_at": "2026-12-01T22:01:09Z",
-      "last_error": "Existing Buffer YouTube receipt may publish or already be public; manual reconciliation required",
-      "pins": "28fd1015ee04870d008b8147a17252a378b492084782fd9d90dfeefff5112848",
-      "publish_at": "2026-12-03T01:00:00Z",
-      "scheduled_at": "2026-12-01T22:03:06Z",
-      "state": "needs_review",
-      "video_id": "tool-opentune-01",
-      "youtube_id": "Rp-xsrs6P8k"
-    },
-    "tool-rgbmocap-01": {
-      "attempts": 0,
-      "created_at": "2026-11-27T19:02:58Z",
-      "last_error": "Approved queue pins changed after reservation; hold",
-      "pins": "35655f3047dabf4e9d0d79bac10d575d7351c4ff6d9fe067048a21a144d89b85",
-      "publish_at": "2026-11-28T23:15:00Z",
-      "scheduled_at": "2026-11-27T19:04:20Z",
-      "state": "needs_review",
-      "video_id": "tool-rgbmocap-01",
-      "youtube_id": "tfFPqiEYEUw"
-    },
-    "weftcut-short-01": {
-      "attempts": 0,
-      "created_at": "2026-12-05T12:15:12Z",
-      "error_code": "VALIDATION",
-      "last_error": "YouTube tag readback mismatch",
-      "pins": "895c6d443f27d684fcdc62315b4271e95b4683e6782cef1ad74dceafcd640d0f",
-      "publish_at": "2026-12-05T23:36:00Z",
-      "state": "needs_review",
-      "video_id": "weftcut-short-01"
     }
   },
   "enrichment": {
@@ -167,16 +66,6 @@
       "thumbnail_digest": "sha256:b100b78d746661661a79259077b7fc4914fd563760df18ef8de31fd000cdd6a9",
       "video_id": "repo-coop-anything-01",
       "youtube_id": "-BH04LS8BJI"
-    },
-    "0tw1N45kfl4": {
-      "completed_at": "2026-12-01T03:10:39Z",
-      "public_copy_preserved": true,
-      "state": "done",
-      "tags_done": true,
-      "thumbnail_confirmed": true,
-      "thumbnail_digest": "sha256:bd41a38e9f933c74592478338bdd3ece5df01410a3d26588974e6aa3e979ea2a",
-      "video_id": "tool-flydrones-01",
-      "youtube_id": "0tw1N45kfl4"
     },
     "187nv8dhDaQ": {
       "completed_at": "2026-10-21T07:47:13Z",
@@ -381,26 +270,6 @@
       "video_id": "repo-superagent-01",
       "youtube_id": "IXiCmdIXglY"
     },
-    "IhBEBpz3SQQ": {
-      "completed_at": "2026-12-05T12:13:42Z",
-      "public_copy_preserved": true,
-      "state": "done",
-      "tags_done": true,
-      "thumbnail_confirmed": true,
-      "thumbnail_digest": "sha256:9f07de56f3af10e53e6dc47b4f6d787a7b9526b910960c2eb8d0176a9474a89f",
-      "video_id": "claude-video-effects-01",
-      "youtube_id": "IhBEBpz3SQQ"
-    },
-    "IvF1UqOIFGw": {
-      "completed_at": "2026-12-05T08:25:42Z",
-      "public_copy_preserved": true,
-      "state": "done",
-      "tags_done": true,
-      "thumbnail_confirmed": true,
-      "thumbnail_digest": "sha256:8dba2e2d95694d3671b82af057da9f1be8174a1d8de4ef3c9661e7bb97dd76ba",
-      "video_id": "cicada",
-      "youtube_id": "IvF1UqOIFGw"
-    },
     "JmXvnjaiilA": {
       "completed_at": "2026-10-20T18:45:35Z",
       "public_copy_preserved": true,
@@ -480,16 +349,6 @@
       "video_id": "tool-qwen-image-21-turbo-01",
       "youtube_id": "OlYJFMp0ARw"
     },
-    "OoJ1QfmVlLI": {
-      "completed_at": "2026-11-30T09:00:11Z",
-      "public_copy_preserved": true,
-      "state": "done",
-      "tags_done": true,
-      "thumbnail_confirmed": true,
-      "thumbnail_digest": "sha256:d08c920a5fdf416d18f50fb98e0cccd8c4a027df440f8e8929623f1303e5dc0a",
-      "video_id": "tool-ai-director-01",
-      "youtube_id": "OoJ1QfmVlLI"
-    },
     "P-Cc_EAvqv8": {
       "completed_at": "2026-10-21T08:19:04Z",
       "last_error": "Local YouTube quota budget reached (QUOTA_BUDGET)",
@@ -559,16 +418,6 @@
       "video_id": "tool-openmontage-01",
       "youtube_id": "Rn41X54bIno"
     },
-    "Rp-xsrs6P8k": {
-      "completed_at": "2026-12-03T08:15:08Z",
-      "public_copy_preserved": true,
-      "state": "done",
-      "tags_done": true,
-      "thumbnail_confirmed": true,
-      "thumbnail_digest": "sha256:8911d1023bfead99f4671779ffb1398c717d18a0d07de830b0e6ddc4f654baa6",
-      "video_id": "tool-opentune-01",
-      "youtube_id": "Rp-xsrs6P8k"
-    },
     "Rw3IUZoKJiI": {
       "completed_at": "2026-10-12T19:13:57Z",
       "public_copy_preserved": true,
@@ -578,26 +427,6 @@
       "thumbnail_digest": "sha256:87e022f77015247d4c8ac29fb5ad41a36a9eeb559b8837fb6294b781e1f88d22",
       "video_id": "tool-qwen38-01",
       "youtube_id": "Rw3IUZoKJiI"
-    },
-    "S8P96FpuLw0": {
-      "completed_at": "2026-12-05T08:26:54Z",
-      "public_copy_preserved": true,
-      "state": "done",
-      "tags_done": true,
-      "thumbnail_confirmed": true,
-      "thumbnail_digest": "sha256:f7eaa8a2e598bee22538f13e60502c945338a11fd90f073588f91385802da924",
-      "video_id": "lumreels-short-01",
-      "youtube_id": "S8P96FpuLw0"
-    },
-    "UFOaoGjrzp4": {
-      "completed_at": "2026-11-28T08:26:46Z",
-      "public_copy_preserved": true,
-      "state": "done",
-      "tags_done": true,
-      "thumbnail_confirmed": true,
-      "thumbnail_digest": "sha256:d53f70b4b0a644340a2061f64cec4bb58d30ce476beadd65a14947a4bf8123d1",
-      "video_id": "tool-mroffice-01",
-      "youtube_id": "UFOaoGjrzp4"
     },
     "Wy5fdSDCC28": {
       "completed_at": "2026-11-19T20:58:08Z",
@@ -704,16 +533,6 @@
       "video_id": "repo-whistle-01",
       "youtube_id": "i5STWnaoVaM"
     },
-    "iIiLy3jZiXg": {
-      "completed_at": "2026-11-25T22:00:48Z",
-      "public_copy_preserved": true,
-      "state": "done",
-      "tags_done": true,
-      "thumbnail_confirmed": true,
-      "thumbnail_digest": "sha256:ef8dc149193917585b13399a2e0171e98c24a14988c0d2ef2fc8c5ef581a25bf",
-      "video_id": "repo-phonebox-01",
-      "youtube_id": "iIiLy3jZiXg"
-    },
     "jPJE-E_Xu58": {
       "completed_at": "2026-10-20T18:50:51Z",
       "public_copy_preserved": true,
@@ -733,16 +552,6 @@
       "thumbnail_digest": "sha256:ce81245436d8c750c11cf1b4892189ea9375fc1ae0ca7adc40840bf4233b4dae",
       "video_id": "tool-pomelli-01",
       "youtube_id": "k18yriXJqv4"
-    },
-    "lr5-071x284": {
-      "completed_at": "2026-11-26T08:53:44Z",
-      "public_copy_preserved": true,
-      "state": "done",
-      "tags_done": true,
-      "thumbnail_confirmed": true,
-      "thumbnail_digest": "sha256:849ef4e3c135b1e0f6f162e02e556241f7c958146df2eb12051658db77f76386",
-      "video_id": "claude-motion-rebuild",
-      "youtube_id": "lr5-071x284"
     },
     "lzXGzOsidCg": {
       "thumbnail_confirmed": true,
@@ -831,16 +640,6 @@
       "thumbnail_digest": "sha256:7ee6dfd40c7193cd3bd8d83c0c5327faae41b25635968c9e48a2b834c3b0beb3",
       "video_id": "model-lfm25-01",
       "youtube_id": "taM1MvKa-1Y"
-    },
-    "tfFPqiEYEUw": {
-      "completed_at": "2026-11-29T20:54:06Z",
-      "public_copy_preserved": true,
-      "state": "done",
-      "tags_done": true,
-      "thumbnail_confirmed": true,
-      "thumbnail_digest": "sha256:f196359742839344e68b19209468c37a8e4d134d03a2da3daeea89f777904b06",
-      "video_id": "tool-rgbmocap-01",
-      "youtube_id": "tfFPqiEYEUw"
     },
     "tiNhpvU1znw": {
       "completed_at": "2026-10-12T06:30:36Z",
@@ -1061,13 +860,6 @@
       "state": "done",
       "video_id": "IXiCmdIXglY"
     },
-    "PLBECG-dZrK9g:IvF1UqOIFGw": {
-      "id": "UExCRUNHLWRacks5Zy5BRjJDODk5REM0NjkzMUIy",
-      "matching_entries": 1,
-      "playlist_id": "PLBECG-dZrK9g",
-      "state": "done",
-      "video_id": "IvF1UqOIFGw"
-    },
     "PLBECG-dZrK9g:LbnTdmurDvM": {
       "id": "UExCRUNHLWRacks5Zy5DNzE1RjZEMUZCMjA0RDBB",
       "playlist_id": "PLBECG-dZrK9g",
@@ -1110,13 +902,6 @@
       "playlist_id": "PLBECG-dZrK9g",
       "state": "done",
       "video_id": "RDnLRhg-O-0"
-    },
-    "PLBECG-dZrK9g:S8P96FpuLw0": {
-      "id": "UExCRUNHLWRacks5Zy40QTA3NTU2RkM1QzlCMzYx",
-      "matching_entries": 1,
-      "playlist_id": "PLBECG-dZrK9g",
-      "state": "done",
-      "video_id": "S8P96FpuLw0"
     },
     "PLBECG-dZrK9g:Wy5fdSDCC28": {
       "id": "UExCRUNHLWRacks5Zy4zRjM0MkVCRTg0MkYyQTM0",
@@ -1168,7 +953,6 @@
     },
     "PLBECG-dZrK9g:iIiLy3jZiXg": {
       "id": "UExCRUNHLWRacks5Zy45RjNFMDhGQ0Q2RkFCQTc1",
-      "matching_entries": 1,
       "playlist_id": "PLBECG-dZrK9g",
       "state": "done",
       "video_id": "iIiLy3jZiXg"
@@ -1221,13 +1005,6 @@
       "state": "done",
       "video_id": "zOGSyBEO2Dc"
     },
-    "PLDlBdIjyXXGU:0tw1N45kfl4": {
-      "id": "UExEbEJkSWp5WFhHVS4zRjM0MkVCRTg0MkYyQTM0",
-      "matching_entries": 1,
-      "playlist_id": "PLDlBdIjyXXGU",
-      "state": "done",
-      "video_id": "0tw1N45kfl4"
-    },
     "PLDlBdIjyXXGU:6OAa4KofxvQ": {
       "id": "UExEbEJkSWp5WFhHVS41MjE1MkI0OTQ2QzJGNzNG",
       "playlist_id": "PLDlBdIjyXXGU",
@@ -1255,7 +1032,6 @@
     },
     "PLDlBdIjyXXGU:IhBEBpz3SQQ": {
       "id": "UExEbEJkSWp5WFhHVS41QTY1Q0UxMTVCODczNThE",
-      "matching_entries": 1,
       "playlist_id": "PLDlBdIjyXXGU",
       "state": "done",
       "video_id": "IhBEBpz3SQQ"
@@ -1272,13 +1048,6 @@
       "state": "done",
       "video_id": "O5tA5roQIng"
     },
-    "PLDlBdIjyXXGU:OoJ1QfmVlLI": {
-      "id": "UExEbEJkSWp5WFhHVS5GM0Q3M0MzMzY5NTJFNTdE",
-      "matching_entries": 1,
-      "playlist_id": "PLDlBdIjyXXGU",
-      "state": "done",
-      "video_id": "OoJ1QfmVlLI"
-    },
     "PLDlBdIjyXXGU:PYlszxIISMg": {
       "id": "UExEbEJkSWp5WFhHVS4xMkVGQjNCMUM1N0RFNEUx",
       "playlist_id": "PLDlBdIjyXXGU",
@@ -1291,38 +1060,17 @@
       "state": "done",
       "video_id": "Rn41X54bIno"
     },
-    "PLDlBdIjyXXGU:Rp-xsrs6P8k": {
-      "id": "UExEbEJkSWp5WFhHVS45NzUwQkI1M0UxNThBMkU0",
-      "matching_entries": 1,
-      "playlist_id": "PLDlBdIjyXXGU",
-      "state": "done",
-      "video_id": "Rp-xsrs6P8k"
-    },
     "PLDlBdIjyXXGU:Rw3IUZoKJiI": {
       "id": "UExEbEJkSWp5WFhHVS41MzJCQjBCNDIyRkJDN0VD",
       "playlist_id": "PLDlBdIjyXXGU",
       "state": "done",
       "video_id": "Rw3IUZoKJiI"
     },
-    "PLDlBdIjyXXGU:UFOaoGjrzp4": {
-      "id": "UExEbEJkSWp5WFhHVS5ENDU4Q0M4RDExNzM1Mjcy",
-      "matching_entries": 1,
-      "playlist_id": "PLDlBdIjyXXGU",
-      "state": "done",
-      "video_id": "UFOaoGjrzp4"
-    },
     "PLDlBdIjyXXGU:k18yriXJqv4": {
       "id": "UExEbEJkSWp5WFhHVS4wMTcyMDhGQUE4NTIzM0Y5",
       "playlist_id": "PLDlBdIjyXXGU",
       "state": "done",
       "video_id": "k18yriXJqv4"
-    },
-    "PLDlBdIjyXXGU:lr5-071x284": {
-      "id": "UExEbEJkSWp5WFhHVS45RTgxNDRBMzUwRjQ0MDhC",
-      "matching_entries": 1,
-      "playlist_id": "PLDlBdIjyXXGU",
-      "state": "done",
-      "video_id": "lr5-071x284"
     },
     "PLDlBdIjyXXGU:nA0SBClidO4": {
       "id": "UExEbEJkSWp5WFhHVS41NkI0NEY2RDEwNTU3Q0M2",
@@ -1349,13 +1097,6 @@
       "state": "done",
       "video_id": "taM1MvKa-1Y"
     },
-    "PLDlBdIjyXXGU:tfFPqiEYEUw": {
-      "id": "UExEbEJkSWp5WFhHVS4yMDhBMkNBNjRDMjQxQTg1",
-      "matching_entries": 1,
-      "playlist_id": "PLDlBdIjyXXGU",
-      "state": "done",
-      "video_id": "tfFPqiEYEUw"
-    },
     "PLDlBdIjyXXGU:uhDlaJ-AHUQ": {
       "id": "UExEbEJkSWp5WFhHVS41Mzk2QTAxMTkzNDk4MDhF",
       "playlist_id": "PLDlBdIjyXXGU",
@@ -1379,13 +1120,6 @@
       "playlist_id": "PLb3ejrNbPznk",
       "state": "done",
       "video_id": "-BH04LS8BJI"
-    },
-    "PLb3ejrNbPznk:0tw1N45kfl4": {
-      "id": "UExiM2Vqck5iUHpuay4xM0YyM0RDNDE4REQ1NDA0",
-      "matching_entries": 1,
-      "playlist_id": "PLb3ejrNbPznk",
-      "state": "done",
-      "video_id": "0tw1N45kfl4"
     },
     "PLb3ejrNbPznk:187nv8dhDaQ": {
       "id": "UExiM2Vqck5iUHpuay41QUZGQTY5OTE4QTREQUU4",
@@ -1500,17 +1234,9 @@
     },
     "PLb3ejrNbPznk:IhBEBpz3SQQ": {
       "id": "UExiM2Vqck5iUHpuay4wNEU1MTI4NkZEMzVBN0JF",
-      "matching_entries": 1,
       "playlist_id": "PLb3ejrNbPznk",
       "state": "done",
       "video_id": "IhBEBpz3SQQ"
-    },
-    "PLb3ejrNbPznk:IvF1UqOIFGw": {
-      "id": "UExiM2Vqck5iUHpuay42RTNCOEMxREI3Q0VDMjU2",
-      "matching_entries": 1,
-      "playlist_id": "PLb3ejrNbPznk",
-      "state": "done",
-      "video_id": "IvF1UqOIFGw"
     },
     "PLb3ejrNbPznk:JmXvnjaiilA": {
       "id": "UExiM2Vqck5iUHpuay5ENDU4Q0M4RDExNzM1Mjcy",
@@ -1560,13 +1286,6 @@
       "state": "done",
       "video_id": "OhBSlDqPvR4"
     },
-    "PLb3ejrNbPznk:OoJ1QfmVlLI": {
-      "id": "UExiM2Vqck5iUHpuay5ERkUyQTM0MzEwQjZCMTY5",
-      "matching_entries": 1,
-      "playlist_id": "PLb3ejrNbPznk",
-      "state": "done",
-      "video_id": "OoJ1QfmVlLI"
-    },
     "PLb3ejrNbPznk:P-Cc_EAvqv8": {
       "id": "UExiM2Vqck5iUHpuay5BRjJDODk5REM0NjkzMUIy",
       "playlist_id": "PLb3ejrNbPznk",
@@ -1603,32 +1322,11 @@
       "state": "done",
       "video_id": "Rn41X54bIno"
     },
-    "PLb3ejrNbPznk:Rp-xsrs6P8k": {
-      "id": "UExiM2Vqck5iUHpuay42MjYzMTMyQjA0QURCN0JF",
-      "matching_entries": 1,
-      "playlist_id": "PLb3ejrNbPznk",
-      "state": "done",
-      "video_id": "Rp-xsrs6P8k"
-    },
     "PLb3ejrNbPznk:Rw3IUZoKJiI": {
       "id": "UExiM2Vqck5iUHpuay4zMDg5MkQ5MEVDMEM1NTg2",
       "playlist_id": "PLb3ejrNbPznk",
       "state": "done",
       "video_id": "Rw3IUZoKJiI"
-    },
-    "PLb3ejrNbPznk:S8P96FpuLw0": {
-      "id": "UExiM2Vqck5iUHpuay40MDNEMzA0QTBFRThFMzBE",
-      "matching_entries": 1,
-      "playlist_id": "PLb3ejrNbPznk",
-      "state": "done",
-      "video_id": "S8P96FpuLw0"
-    },
-    "PLb3ejrNbPznk:UFOaoGjrzp4": {
-      "id": "UExiM2Vqck5iUHpuay5CNTZFOTNGQzZEODg1RUQx",
-      "matching_entries": 1,
-      "playlist_id": "PLb3ejrNbPznk",
-      "state": "done",
-      "video_id": "UFOaoGjrzp4"
     },
     "PLb3ejrNbPznk:Wy5fdSDCC28": {
       "id": "UExiM2Vqck5iUHpuay4yQjZFRkExQjFGODk3RUFD",
@@ -1680,7 +1378,6 @@
     },
     "PLb3ejrNbPznk:iIiLy3jZiXg": {
       "id": "UExiM2Vqck5iUHpuay41OURENDc2NEM1MDI5Mjky",
-      "matching_entries": 1,
       "playlist_id": "PLb3ejrNbPznk",
       "state": "done",
       "video_id": "iIiLy3jZiXg"
@@ -1696,13 +1393,6 @@
       "playlist_id": "PLb3ejrNbPznk",
       "state": "done",
       "video_id": "k18yriXJqv4"
-    },
-    "PLb3ejrNbPznk:lr5-071x284": {
-      "id": "UExiM2Vqck5iUHpuay4wRjhFM0MxMTU1MEUzQ0VB",
-      "matching_entries": 1,
-      "playlist_id": "PLb3ejrNbPznk",
-      "state": "done",
-      "video_id": "lr5-071x284"
     },
     "PLb3ejrNbPznk:n24MbPv70so": {
       "id": "UExiM2Vqck5iUHpuay4wMTYxQzVBRDI1NEVDQUZE",
@@ -1752,13 +1442,6 @@
       "playlist_id": "PLb3ejrNbPznk",
       "state": "done",
       "video_id": "taM1MvKa-1Y"
-    },
-    "PLb3ejrNbPznk:tfFPqiEYEUw": {
-      "id": "UExiM2Vqck5iUHpuay5CNTcxMDQ0NThBNzMxODYz",
-      "matching_entries": 1,
-      "playlist_id": "PLb3ejrNbPznk",
-      "state": "done",
-      "video_id": "tfFPqiEYEUw"
     },
     "PLb3ejrNbPznk:tiNhpvU1znw": {
       "id": "UExiM2Vqck5iUHpuay41MzJCQjBCNDIyRkJDN0VD",
@@ -1819,12 +1502,12 @@
     "news": {
       "id": "PLAzrfp4w4AFo",
       "state": "ready",
-      "title": "AI News \u2014 What Actually Changed | Hypeless"
+      "title": "AI News — What Actually Changed | Hypeless"
     },
     "repo": {
       "id": "PLBECG-dZrK9g",
       "state": "ready",
-      "title": "AI Repos \u2014 Open-Source Projects | Hypeless"
+      "title": "AI Repos — Open-Source Projects | Hypeless"
     },
     "shorts": {
       "id": "PLb3ejrNbPznk",
@@ -1834,57 +1517,15 @@
     "tool": {
       "id": "PLDlBdIjyXXGU",
       "state": "ready",
-      "title": "AI Tools \u2014 Honest Demos | Hypeless"
+      "title": "AI Tools — Honest Demos | Hypeless"
     }
   },
   "quota": {
-    "day_pacific": "2026-12-05",
-    "general_units": 464,
+    "day_pacific": "2026-11-24",
+    "general_units": 224,
     "upload_starts": 1
   },
   "records": {
-    "cicada": {
-      "asset_digest": "sha256:65259569d460fd6f2fbc9a9eec98e93252b097bd98128e06bd2e480b6f6cd638",
-      "attempts": 0,
-      "category": "repo",
-      "confirmed_bytes": 0,
-      "external_url": "https://www.youtube.com/watch?v=IvF1UqOIFGw",
-      "final_chunk_submitted": true,
-      "kind": "direct_short",
-      "metadata_ready": true,
-      "publish_at": "2026-12-05T01:15:00Z",
-      "scheduled_at": "2026-12-04T19:00:20Z",
-      "sent_at": "2026-12-05T01:15:21Z",
-      "state": "sent",
-      "thumbnail_confirmed": true,
-      "thumbnail_digest": "sha256:8dba2e2d95694d3671b82af057da9f1be8174a1d8de4ef3c9661e7bb97dd76ba",
-      "tracking_tag": "hypeless-ref-1f7535ac323c11372d2d",
-      "updated_at": "2026-12-04T18:59:07Z",
-      "uploaded_at": "2026-12-04T18:59:07Z",
-      "video_id": "cicada",
-      "youtube_id": "IvF1UqOIFGw"
-    },
-    "claude-motion-rebuild": {
-      "asset_digest": "sha256:47e7d498f683ec38616a804b013fbe6fff7711b30b07dd5132558d3884bd7b4a",
-      "attempts": 0,
-      "category": "tool",
-      "confirmed_bytes": 0,
-      "external_url": "https://www.youtube.com/watch?v=lr5-071x284",
-      "final_chunk_submitted": true,
-      "kind": "direct_short",
-      "metadata_ready": true,
-      "publish_at": "2026-11-26T02:00:00Z",
-      "scheduled_at": "2026-11-25T21:58:53Z",
-      "sent_at": "2026-11-26T02:00:06Z",
-      "state": "sent",
-      "thumbnail_confirmed": true,
-      "thumbnail_digest": "sha256:849ef4e3c135b1e0f6f162e02e556241f7c958146df2eb12051658db77f76386",
-      "tracking_tag": "hypeless-ref-9302d506524a45c425f4",
-      "updated_at": "2026-11-25T21:57:33Z",
-      "uploaded_at": "2026-11-25T21:57:33Z",
-      "video_id": "claude-motion-rebuild",
-      "youtube_id": "lr5-071x284"
-    },
     "claude-video-effects-01": {
       "asset_digest": "sha256:2fae7a4c44e5e64d47a7220a639496f77c2d8f393dcc9ef90662c0f25354f5b9",
       "attempts": 0,
@@ -1929,14 +1570,13 @@
       "attempts": 0,
       "category": "tool",
       "confirmed_bytes": 0,
-      "external_url": "https://www.youtube.com/watch?v=IhBEBpz3SQQ",
+      "external_url": "https://youtube.com/shorts/IhBEBpz3SQQ",
       "final_chunk_submitted": true,
       "kind": "direct_short",
       "metadata_ready": true,
       "publish_at": "2026-11-24T21:08:00Z",
       "scheduled_at": "2026-11-23T22:48:03Z",
-      "sent_at": "2026-11-24T21:08:24Z",
-      "state": "sent",
+      "state": "scheduled",
       "thumbnail_confirmed": true,
       "thumbnail_digest": "sha256:9f07de56f3af10e53e6dc47b4f6d787a7b9526b910960c2eb8d0176a9474a89f",
       "tracking_tag": "hypeless-ref-8739be6f1dbd62d4ef9b",
@@ -1945,40 +1585,18 @@
       "video_id": "claude-video-effects-03",
       "youtube_id": "IhBEBpz3SQQ"
     },
-    "lumreels-short-01": {
-      "asset_digest": "sha256:e5264c65cffeda5172398a7b7f8b2602ed173c06893d1d6cfca4a96ecd63c570",
-      "attempts": 0,
-      "category": "repo",
-      "confirmed_bytes": 0,
-      "external_url": "https://www.youtube.com/watch?v=S8P96FpuLw0",
-      "final_chunk_submitted": true,
-      "kind": "direct_short",
-      "metadata_ready": true,
-      "publish_at": "2026-12-04T23:09:00Z",
-      "scheduled_at": "2026-12-04T12:33:30Z",
-      "sent_at": "2026-12-04T23:09:20Z",
-      "state": "sent",
-      "thumbnail_confirmed": true,
-      "thumbnail_digest": "sha256:f7eaa8a2e598bee22538f13e60502c945338a11fd90f073588f91385802da924",
-      "tracking_tag": "hypeless-ref-1ef12b9f2613a3f5583d",
-      "updated_at": "2026-12-04T12:32:31Z",
-      "uploaded_at": "2026-12-04T12:32:31Z",
-      "video_id": "lumreels-short-01",
-      "youtube_id": "S8P96FpuLw0"
-    },
     "repo-gta6-clipper-01": {
       "asset_digest": "sha256:b918f2c0adca63e4dae4d0776b2be6e1b361991b11e4fd6ebef0ae6d4b393a33",
       "attempts": 0,
       "category": "repo",
       "confirmed_bytes": 0,
-      "external_url": "https://www.youtube.com/watch?v=9VfDsYzRCr4",
+      "external_url": "https://youtube.com/shorts/9VfDsYzRCr4",
       "final_chunk_submitted": true,
       "kind": "direct_short",
       "metadata_ready": true,
       "publish_at": "2026-11-26T21:08:00Z",
       "scheduled_at": "2026-11-20T17:40:44Z",
-      "sent_at": "2026-11-26T21:08:00Z",
-      "state": "sent",
+      "state": "scheduled",
       "thumbnail_confirmed": true,
       "thumbnail_digest": "sha256:9f4cb567dd07a706cc99ad3ce9be008747bae5d26732331d6a97721308ce9897",
       "tracking_tag": "hypeless-ref-41e40c2767d1ea7474fb",
@@ -2013,14 +1631,13 @@
       "attempts": 0,
       "category": "repo",
       "confirmed_bytes": 0,
-      "external_url": "https://www.youtube.com/watch?v=iIiLy3jZiXg",
+      "external_url": "https://youtube.com/shorts/iIiLy3jZiXg",
       "final_chunk_submitted": true,
       "kind": "direct_short",
       "metadata_ready": true,
       "publish_at": "2026-11-25T21:08:00Z",
       "scheduled_at": "2026-11-24T21:20:34Z",
-      "sent_at": "2026-11-25T21:08:33Z",
-      "state": "sent",
+      "state": "scheduled",
       "thumbnail_confirmed": true,
       "thumbnail_digest": "sha256:ef8dc149193917585b13399a2e0171e98c24a14988c0d2ef2fc8c5ef581a25bf",
       "tracking_tag": "hypeless-ref-052768fcac459e6845f7",
@@ -2028,124 +1645,6 @@
       "uploaded_at": "2026-11-24T21:19:36Z",
       "video_id": "repo-phonebox-01",
       "youtube_id": "iIiLy3jZiXg"
-    },
-    "tool-ai-director-01": {
-      "asset_digest": "sha256:b842251105bbab182ecf8453dd486caad0cfd767daacc792c964f7279ff94a73",
-      "attempts": 0,
-      "category": "tool",
-      "confirmed_bytes": 0,
-      "external_url": "https://www.youtube.com/watch?v=OoJ1QfmVlLI",
-      "final_chunk_submitted": true,
-      "kind": "direct_short",
-      "metadata_ready": true,
-      "publish_at": "2026-11-29T23:15:00Z",
-      "scheduled_at": "2026-11-28T18:22:59Z",
-      "sent_at": "2026-11-29T23:15:17Z",
-      "state": "sent",
-      "thumbnail_confirmed": true,
-      "thumbnail_digest": "sha256:d08c920a5fdf416d18f50fb98e0cccd8c4a027df440f8e8929623f1303e5dc0a",
-      "tracking_tag": "hypeless-ref-80276e35d22f0ac25fef",
-      "updated_at": "2026-11-28T18:15:08Z",
-      "uploaded_at": "2026-11-28T18:15:08Z",
-      "video_id": "tool-ai-director-01",
-      "youtube_id": "OoJ1QfmVlLI"
-    },
-    "tool-flydrones-01": {
-      "asset_digest": "sha256:5813524ea775cc683b898256d9c071f33eef0d58705e9b3b4e5a8cd8686a6b24",
-      "attempts": 0,
-      "category": "tool",
-      "confirmed_bytes": 0,
-      "external_url": "https://www.youtube.com/watch?v=0tw1N45kfl4",
-      "final_chunk_submitted": true,
-      "kind": "direct_short",
-      "metadata_ready": true,
-      "publish_at": "2026-11-30T23:15:00Z",
-      "scheduled_at": "2026-11-29T08:31:00Z",
-      "sent_at": "2026-11-30T23:15:15Z",
-      "state": "sent",
-      "thumbnail_confirmed": true,
-      "thumbnail_digest": "sha256:bd41a38e9f933c74592478338bdd3ece5df01410a3d26588974e6aa3e979ea2a",
-      "tracking_tag": "hypeless-ref-a50a30242964ab4ad449",
-      "updated_at": "2026-11-29T08:30:08Z",
-      "uploaded_at": "2026-11-29T08:30:08Z",
-      "video_id": "tool-flydrones-01",
-      "youtube_id": "0tw1N45kfl4"
-    },
-    "tool-mroffice-01": {
-      "asset_digest": "sha256:b1bba969168090a9e21f3140a75f6b056eb9c42c5c8351a18af3d202c6eafb44",
-      "attempts": 0,
-      "category": "tool",
-      "confirmed_bytes": 0,
-      "external_url": "https://www.youtube.com/watch?v=UFOaoGjrzp4",
-      "final_chunk_submitted": true,
-      "kind": "direct_short",
-      "metadata_ready": true,
-      "publish_at": "2026-11-28T00:00:00Z",
-      "scheduled_at": "2026-11-27T16:26:40Z",
-      "sent_at": "2026-11-28T00:00:26Z",
-      "state": "sent",
-      "thumbnail_confirmed": true,
-      "thumbnail_digest": "sha256:d53f70b4b0a644340a2061f64cec4bb58d30ce476beadd65a14947a4bf8123d1",
-      "tracking_tag": "hypeless-ref-111da8c476bc02567867",
-      "updated_at": "2026-11-27T16:25:42Z",
-      "uploaded_at": "2026-11-27T16:25:42Z",
-      "video_id": "tool-mroffice-01",
-      "youtube_id": "UFOaoGjrzp4"
-    },
-    "tool-opentune-01": {
-      "asset_digest": "sha256:4fdd63b922e7606c33b2ae93df96d853ff744a88be368ac6494dcb2ab0777c5e",
-      "attempts": 0,
-      "category": "tool",
-      "confirmed_bytes": 335544320,
-      "external_url": "https://www.youtube.com/watch?v=Rp-xsrs6P8k",
-      "final_chunk_submitted": true,
-      "kind": "direct_short",
-      "metadata_ready": true,
-      "publish_at": "2026-12-03T01:00:00Z",
-      "scheduled_at": "2026-12-01T22:03:05Z",
-      "sent_at": "2026-12-03T01:00:32Z",
-      "state": "sent",
-      "thumbnail_confirmed": true,
-      "thumbnail_digest": "sha256:8911d1023bfead99f4671779ffb1398c717d18a0d07de830b0e6ddc4f654baa6",
-      "tracking_tag": "hypeless-ref-ad3fe280365444371304",
-      "updated_at": "2026-12-01T22:01:53Z",
-      "uploaded_at": "2026-12-01T22:01:53Z",
-      "video_id": "tool-opentune-01",
-      "youtube_id": "Rp-xsrs6P8k"
-    },
-    "tool-rgbmocap-01": {
-      "asset_digest": "sha256:3a9a4548704617ae7f8f8eaed5b4c35436a416744a8f62c1c158600ee280b990",
-      "attempts": 0,
-      "category": "tool",
-      "confirmed_bytes": 0,
-      "external_url": "https://www.youtube.com/watch?v=tfFPqiEYEUw",
-      "final_chunk_submitted": true,
-      "kind": "direct_short",
-      "metadata_ready": true,
-      "publish_at": "2026-11-28T23:15:00Z",
-      "scheduled_at": "2026-11-27T19:04:19Z",
-      "sent_at": "2026-11-28T23:15:11Z",
-      "state": "sent",
-      "thumbnail_confirmed": true,
-      "thumbnail_digest": "sha256:f196359742839344e68b19209468c37a8e4d134d03a2da3daeea89f777904b06",
-      "tracking_tag": "hypeless-ref-574fc30cfb92c5aad461",
-      "updated_at": "2026-11-27T19:03:19Z",
-      "uploaded_at": "2026-11-27T19:03:19Z",
-      "video_id": "tool-rgbmocap-01",
-      "youtube_id": "tfFPqiEYEUw"
-    },
-    "weftcut-short-01": {
-      "asset_digest": "sha256:1cfcdd7044c0990b818156cb3df51f71e64b18bbe44b27ab093cd4e94941f071",
-      "attempts": 0,
-      "category": "tool",
-      "confirmed_bytes": 0,
-      "final_chunk_submitted": true,
-      "state": "uploaded_private",
-      "tracking_tag": "hypeless-ref-9cdd1620d16551556e27",
-      "updated_at": "2026-12-05T12:15:32Z",
-      "uploaded_at": "2026-12-05T12:15:32Z",
-      "video_id": "weftcut-short-01",
-      "youtube_id": "LfhOool_RQw"
     }
   },
   "schema_version": 1

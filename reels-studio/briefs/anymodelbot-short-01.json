@@ -1,0 +1,356 @@
+{
+  "id": "anymodelbot-short-01",
+  "capture": "captures/anymodelbot-short-01",
+  "title": "AnyModelBot: Delegate work to your own desktop AI team overnight",
+  "niche": "AI desktop tools and agents",
+  "lang": "en-us",
+  "style": "explainer",
+  "status": "draft",
+  "production_category": "repo",
+  "keywords": [
+    "AnyModelBot",
+    "AI desktop agents",
+    "Telegram AI bot",
+    "open-source AI"
+  ],
+  "facts": {
+    "method": "tool's own README and repo page, read on the day of the plan",
+    "limits": "No app subscription, but model calls cost per use, and your computer must stay on for local background work."
+  },
+  "sources": [
+    "https://github.com/modelflare-ai/AnyModelBot/blob/master/README_en.md",
+    "https://github.com/modelflare-ai/AnyModelBot/blob/master/README_en.md",
+    "https://github.com/modelflare-ai/AnyModelBot/blob/master/README_en.md",
+    "https://github.com/modelflare-ai/AnyModelBot/blob/master/README_en.md",
+    "https://github.com/modelflare-ai/AnyModelBot/blob/master/README_en.md"
+  ],
+  "lexicon": {
+    "GitHub": "git hub",
+    "Kokoro": "ko-ko-ro",
+    "Claude": "clawed",
+    "GPT": "G P T",
+    "MCP": "M C P",
+    "LLM": "L L M",
+    "API": "A P I",
+    "UI": "U I",
+    "unslop": "un-slop",
+    "UNSLOP": "un-slop",
+    "Unslop": "un-slop"
+  },
+  "verify_before_render": [
+    "Every point cites its source in the plan (anymodelbot-short-01/plan.json).",
+    "Kit images are drawn from the plan's own visual spec only."
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "image",
+      "image": "cover-frame0.jpg",
+      "say": "AnyModelBot puts a task team on your computer while you sleep.",
+      "focus": [
+        {
+          "box": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ],
+          "at": 0.0,
+          "pad": 1.0
+        },
+        {
+          "box": [
+            0.02,
+            0.02,
+            0.96,
+            0.96
+          ],
+          "at": 2.2,
+          "pad": 1.0
+        }
+      ],
+      "keep_visible": [
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "keep_band": [
+        0.68,
+        0.96
+      ],
+      "card_bottom": 1440,
+      "heading": "ANYMODELBOT",
+      "sub": "AI BOTS WORK OVERNIGHT"
+    },
+    {
+      "id": "point1",
+      "type": "clip",
+      "src": "first-run.mp4",
+      "in": 0.0,
+      "out": 14.0,
+      "say": "Install on Windows, Mac, or Linux. Sign in to Modelflare; no key to copy."
+    },
+    {
+      "id": "point2",
+      "type": "clip",
+      "src": "agent-files.mp4",
+      "in": 0.0,
+      "out": 14.0,
+      "say": "Give a bot a job: PPT Master turns documents into editable slides in its own workspace."
+    },
+    {
+      "id": "point3",
+      "type": "clip",
+      "src": "computer-use.mp4",
+      "in": 0.0,
+      "out": 14.0,
+      "say": "Watch each step. Before writing outside its workspace, it pauses for your approval."
+    },
+    {
+      "id": "point4",
+      "type": "clip",
+      "src": "memory.mp4",
+      "in": 0.0,
+      "out": 14.0,
+      "say": "Share About me once; each bot still keeps separate memory."
+    },
+    {
+      "id": "point5",
+      "type": "flow",
+      "heading": "SEND IT, THEN GET THE RESULT",
+      "nodes": [
+        "Send the task in Telegram",
+        "Desktop bot keeps working",
+        "Result returns to that conversation"
+      ],
+      "say": "Send a Telegram background task; the bot works on your computer and returns the result to that chat."
+    },
+    {
+      "id": "catch",
+      "type": "flow",
+      "heading": "KNOW THE TWO CAVEATS",
+      "nodes": [
+        "No app subscription",
+        "Models are billed by use",
+        "Computer stays on"
+      ],
+      "say": "No app subscription, but model calls cost per use, and your computer must stay on for local background work."
+    },
+    {
+      "id": "cta",
+      "type": "endcard",
+      "keyword": "BOTS",
+      "say": "Follow Hypeless for more real AI tools, comment BOTS, and I'll pin the official project link. Would you trust it overnight?"
+    }
+  ],
+  "seo": {
+    "keyword": "AnyModelBot",
+    "aliases": [
+      "AI desktop agents",
+      "Telegram AI bot",
+      "open-source AI"
+    ],
+    "onscreen_first3s": "ANYMODELBOT AI BOTS",
+    "youtube": {
+      "title": "AnyModelBot: Delegate work to your own desktop AI team",
+      "description": "AnyModelBot: Delegate an overnight task to desktop AI bots, watch every step, approve writes outside their workspace, and get a finished result back in the chat that asked. Each bot can have its own workspace and memory, while About me shares useful context across bots. Connect Telegram for background tasks; your computer must stay on. Model calls are pay per use, though the app itself has no subscription fee. Official project: https://github.com/modelflare-ai/AnyModelBot #Shorts #AnyModelBot #AIAgents #AITools #OpenSourceAI",
+      "hashtags": [
+        "#Shorts",
+        "#AnyModelBot",
+        "#AIDesktopAgents",
+        "#TelegramAIBot",
+        "#OpenSourceAI"
+      ],
+      "tags": [
+        "AnyModelBot",
+        "AI desktop agents",
+        "Telegram AI bot",
+        "open-source AI",
+        "AI desktop tools and agents",
+        "AnyModelBot tutorial",
+        "AnyModelBot alternative"
+      ]
+    },
+    "tiktok": {
+      "caption": "AnyModelBot: Delegate work to your own desktop AI team overnight.",
+      "hashtags": [
+        "#AnyModelBot",
+        "#AIDesktopAgents",
+        "#TelegramAIBot",
+        "#OpenSourceAI",
+        "#AIDesktopToolsAndAgents"
+      ]
+    },
+    "instagram": {
+      "caption": "AnyModelBot: Delegate work to your own desktop AI team overnight. AnyModelBot runs on Windows, macOS and Linux; first launch can connect through a Modelflare browser sign-in without copying a key. No app subscription, but model calls cost per use, and your computer must stay on for local background work. Would you trust it overnight?",
+      "hashtags": [
+        "#AnyModelBot",
+        "#AIDesktopAgents",
+        "#TelegramAIBot",
+        "#OpenSourceAI",
+        "#AIDesktopToolsAndAgents"
+      ]
+    },
+    "facebook": {
+      "caption": "AnyModelBot: Delegate work to your own desktop AI team overnight. AnyModelBot runs on Windows, macOS and Linux; first launch can connect through a Modelflare browser sign-in without copying a key. No app subscription, but model calls cost per use, and your computer must stay on for local background work. Would you trust it overnight?",
+      "hashtags": [
+        "#AnyModelBot",
+        "#AIDesktopAgents",
+        "#TelegramAIBot",
+        "#OpenSourceAI",
+        "#AIDesktopToolsAndAgents"
+      ]
+    },
+    "x": {
+      "text": "AnyModelBot AnyModelBot runs on Windows, macOS and Linux; first launch can connect through a Modelflare browser sign-in. No app subscription, but model calls cost per use.",
+      "hashtags": [
+        "#AnyModelBot",
+        "#AIDesktopAgents"
+      ]
+    }
+  },
+  "post": {
+    "cta": "Follow Hypeless for more real AI tools, comment BOTS, and I'll pin the official project link. Would you trust it overnight?",
+    "hashtags": [
+      "#Shorts",
+      "#AITools",
+      "#AIagents",
+      "#OpenSource"
+    ]
+  },
+  "research_basis": [
+    "videos/anymodelbot-short-01/plan.json"
+  ],
+  "viewer": {
+    "who": "People curious about practical AI agents and desktop automation",
+    "problem": "They want AI to complete real work but need visibility, control, and a clear cost model.",
+    "job": "Show how AnyModelBot assigns, supervises, and returns a task while explaining permissions and pay-per-use costs."
+  },
+  "idea": "Show the real AnyModelBot workflow: sign in, delegate a task to a specialist bot, see its steps and permission gate, understand shared and per-bot memory, then receive a background-task result through a supported chat channel.",
+  "claims": [
+    {
+      "id": "c1",
+      "text": "AnyModelBot runs on Windows, macOS and Linux; first launch can connect through a Modelflare browser sign-in without copying a key.",
+      "source": "https://github.com/modelflare-ai/AnyModelBot/blob/master/README_en.md"
+    },
+    {
+      "id": "c2",
+      "text": "Each bot has its own persona and workspace; the ready-made PPT Master bot turns documents or topics into editable slides.",
+      "source": "https://github.com/modelflare-ai/AnyModelBot/blob/master/README_en.md"
+    },
+    {
+      "id": "c3",
+      "text": "The app shows the bot's actions and asks before it writes outside its workspace; users can allow or deny the operation.",
+      "source": "https://github.com/modelflare-ai/AnyModelBot/blob/master/README_en.md"
+    },
+    {
+      "id": "c4",
+      "text": "About me is shared across bots while each bot and group can also maintain separate memory.",
+      "source": "https://github.com/modelflare-ai/AnyModelBot/blob/master/README_en.md"
+    },
+    {
+      "id": "c5",
+      "text": "Background tasks return their result to the conversation that requested them; Telegram is a supported chat channel.",
+      "source": "https://github.com/modelflare-ai/AnyModelBot/blob/master/README_en.md"
+    }
+  ],
+  "proof_plan": [
+    {
+      "claim": "c1",
+      "evidence": "source:https://github.com/modelflare-ai/AnyModelBot/blob/master/README_en.md",
+      "how_shown": "Official first-run screen recording: browser sign-in returns to the desktop app and the model picker populates."
+    },
+    {
+      "claim": "c2",
+      "evidence": "source:https://github.com/modelflare-ai/AnyModelBot/blob/master/README_en.md",
+      "how_shown": "Official app recording of a bot executing a file task; overlay the PPT Master claim as a labeled capability, not as if this footage is its exact deck run."
+    },
+    {
+      "claim": "c3",
+      "evidence": "source:https://github.com/modelflare-ai/AnyModelBot/blob/master/README_en.md",
+      "how_shown": "Official screen capture of the approval card and outside-workspace request, kept long enough to read."
+    },
+    {
+      "claim": "c4",
+      "evidence": "source:https://github.com/modelflare-ai/AnyModelBot/blob/master/README_en.md",
+      "how_shown": "Official memory UI recording; draw a clear shared About me branch while retaining distinct bot memory lanes."
+    },
+    {
+      "claim": "c5",
+      "evidence": "source:https://github.com/modelflare-ai/AnyModelBot/blob/master/README_en.md",
+      "how_shown": "Animate an explicitly labeled conceptual flow over a real captured app-task screen; do not show the WeChat demo as if it were Telegram."
+    }
+  ],
+  "treatment": {
+    "audience": "People curious about practical AI agents and desktop automation",
+    "viewer_job": "Show how AnyModelBot assigns, supervises, and returns a task while explaining permissions and pay-per-use costs.",
+    "intent": "search",
+    "hook_mechanic": "viewer outcome demonstrated first",
+    "open_loop": {
+      "plant": "AnyModelBot puts a task team on your computer while you sleep.",
+      "payoff_scene": "point1"
+    },
+    "proof_moment": "point1",
+    "selected_cover": 0,
+    "archetype": "spotlight",
+    "cover_concepts": [
+      {
+        "layout": "bleed",
+        "text": "AI BOTS WORK OVERNIGHT",
+        "media": {
+          "kind": "tool_media",
+          "file": "bots-dark.webp"
+        }
+      },
+      {
+        "layout": "window",
+        "text": "YOUR BOT TEAM, WORKING",
+        "media": {
+          "kind": "tool_media",
+          "file": "agent-light.webp"
+        }
+      },
+      {
+        "layout": "split",
+        "text": "TASK IN - RESULT BACK",
+        "media": {
+          "kind": "tool_media",
+          "file": "memory-light.webp"
+        }
+      }
+    ]
+  },
+  "review": {
+    "reviewed_at": "2026-12-04",
+    "expires_at": null,
+    "reviewer": "agent: plan written from the maker's README and repo page",
+    "notes": "Topic approved by owner (config/topic-approvals.json). Plan and copy await owner review at the cover gate."
+  },
+  "motion_standard": 2,
+  "qa_gates": true,
+  "script_standard": "viewer-first-v1",
+  "script_review": {
+    "viewer_outcome": "See how AnyModelBot assigns a task to a specialist bot, shows its work, and returns a result.",
+    "hook_reason": "Promises a clear, visual payoff: delegate a real task and see the result return.",
+    "demonstration": "Use captured official app demos for sign-in, task steps, an outside-workspace approval, memory, and a background-task flow.",
+    "payoff": "Viewer understands the bot workflow and the two practical caveats: usage billing and keeping the computer on.",
+    "caveat": "The app has no subscription fee, but model calls are pay-per-use; background work needs the host computer to remain on.",
+    "reviewer": "agent"
+  },
+  "renderer": "graphics",
+  "graphics": {
+    "dir": "briefs/graphics/anymodelbot-short-01",
+    "template": "default",
+    "category": "system"
+  },
+  "inspiration": {
+    "platform": "user-provided brief",
+    "source": "https://github.com/modelflare-ai/AnyModelBot",
+    "note": "Primary-source product facts and official demo assets. The supplied Instagram URL resolves to a Cicada live-interpreter reel, not AnyModelBot; it is not used as evidence or inspiration."
+  },
+  "voice": "files",
+  "vo_dir": "anymodelbot-short-01-vo",
+  "local_tts": "kokoro",
+  "kokoro_voice": "am_michael"
+}

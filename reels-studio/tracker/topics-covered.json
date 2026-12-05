@@ -1,6 +1,6 @@
 {
- "built_at": "2026-12-05T00:19:51Z",
- "count": 136,
+ "built_at": "2026-12-05T17:34:13Z",
+ "count": 143,
  "schema": 1,
  "topics": {
   "agentautoloop": {
@@ -51,8 +51,7 @@
     "ai-director-01"
    ],
    "sources": [
-    "briefs/tool-ai-director-01.json",
-    "tracker/publications.json"
+    "briefs/tool-ai-director-01.json"
    ],
    "status": "covered",
    "videos": [
@@ -79,11 +78,26 @@
     "AnyModelBot"
    ],
    "sources": [
-    "videos/repo-anymodelbot-01/plan.json"
+    "videos/repo-anymodelbot-01/plan.json",
+    "videos/anymodelbot-short-01/plan.json"
    ],
    "status": "covered",
    "videos": [
-    "repo-anymodelbot-01"
+    "repo-anymodelbot-01",
+    "anymodelbot-short-01"
+   ]
+  },
+  "anymodelbotshort": {
+   "keys": [],
+   "names": [
+    "anymodelbot-short-01"
+   ],
+   "sources": [
+    "briefs/anymodelbot-short-01.json"
+   ],
+   "status": "covered",
+   "videos": [
+    "anymodelbot-short-01"
    ]
   },
   "apkstart": {
@@ -194,12 +208,24 @@
     "claude-motion-rebuild"
    ],
    "sources": [
-    "briefs/claude-motion-rebuild.json",
-    "tracker/publications.json"
+    "briefs/claude-motion-rebuild.json"
    ],
    "status": "covered",
    "videos": [
     "claude-motion-rebuild"
+   ]
+  },
+  "claudeskillfinder": {
+   "keys": [],
+   "names": [
+    "Claude Skill Finder"
+   ],
+   "sources": [
+    "videos/tool-claude-skills-01/plan.json"
+   ],
+   "status": "covered",
+   "videos": [
+    "tool-claude-skills-01"
    ]
   },
   "claudetokens": {
@@ -239,8 +265,7 @@
    "sources": [
     "briefs/claude-video-effects-01.json",
     "briefs/claude-video-effects-02.json",
-    "briefs/claude-video-effects-03.json",
-    "tracker/publications.json"
+    "briefs/claude-video-effects-03.json"
    ],
    "status": "covered",
    "videos": [
@@ -503,8 +528,7 @@
     "fast-anything"
    ],
    "sources": [
-    "briefs/tool-fastanything-01.json",
-    "tracker/publications.json"
+    "briefs/tool-fastanything-01.json"
    ],
    "status": "covered",
    "videos": [
@@ -518,8 +542,7 @@
     "FlyDrones"
    ],
    "sources": [
-    "briefs/tool-flydrones-01.json",
-    "tracker/publications.json"
+    "briefs/tool-flydrones-01.json"
    ],
    "status": "covered",
    "videos": [
@@ -924,14 +947,26 @@
     "tool-ltx25-01"
    ]
   },
+  "lumreels": {
+   "keys": [],
+   "names": [
+    "LumReels"
+   ],
+   "sources": [
+    "videos/lumreels-short-01/plan.json"
+   ],
+   "status": "covered",
+   "videos": [
+    "lumreels-short-01"
+   ]
+  },
   "lumreelsshort": {
    "keys": [],
    "names": [
     "lumreels-short-01"
    ],
    "sources": [
-    "briefs/lumreels-short-01.json",
-    "tracker/publications.json"
+    "briefs/lumreels-short-01.json"
    ],
    "status": "covered",
    "videos": [
@@ -1143,8 +1178,7 @@
     "MR Office"
    ],
    "sources": [
-    "briefs/tool-mroffice-01.json",
-    "tracker/publications.json"
+    "briefs/tool-mroffice-01.json"
    ],
    "status": "covered",
    "videos": [
@@ -1399,8 +1433,7 @@
     "OpenTune"
    ],
    "sources": [
-    "briefs/tool-opentune-01.json",
-    "tracker/publications.json"
+    "briefs/tool-opentune-01.json"
    ],
    "status": "covered",
    "videos": [
@@ -1429,12 +1462,37 @@
     "PhoneBox"
    ],
    "sources": [
-    "briefs/repo-phonebox-01.json",
-    "tracker/publications.json"
+    "briefs/repo-phonebox-01.json"
    ],
    "status": "covered",
    "videos": [
     "repo-phonebox-01"
+   ]
+  },
+  "picpick": {
+   "keys": [],
+   "names": [
+    "PicPick"
+   ],
+   "sources": [
+    "videos/picpick-short-01/plan.json"
+   ],
+   "status": "covered",
+   "videos": [
+    "picpick-short-01"
+   ]
+  },
+  "picpickshort": {
+   "keys": [],
+   "names": [
+    "picpick-short-01"
+   ],
+   "sources": [
+    "briefs/picpick-short-01.json"
+   ],
+   "status": "covered",
+   "videos": [
+    "picpick-short-01"
    ]
   },
   "pikaflex": {
@@ -1635,8 +1693,7 @@
     "RGB MoCap"
    ],
    "sources": [
-    "briefs/tool-rgbmocap-01.json",
-    "tracker/publications.json"
+    "briefs/tool-rgbmocap-01.json"
    ],
    "status": "covered",
    "videos": [
@@ -1951,6 +2008,32 @@
    "status": "covered",
    "videos": [
     "repo-vvv-01"
+   ]
+  },
+  "weftcut": {
+   "keys": [],
+   "names": [
+    "WeftCut"
+   ],
+   "sources": [
+    "videos/weftcut-short-01/plan.json"
+   ],
+   "status": "covered",
+   "videos": [
+    "weftcut-short-01"
+   ]
+  },
+  "weftcutshort": {
+   "keys": [],
+   "names": [
+    "weftcut-short-01"
+   ],
+   "sources": [
+    "briefs/weftcut-short-01.json"
+   ],
+   "status": "covered",
+   "videos": [
+    "weftcut-short-01"
    ]
   },
   "whatsappmcp": {

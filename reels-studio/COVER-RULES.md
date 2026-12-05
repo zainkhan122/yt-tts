@@ -1,11 +1,18 @@
 # Cover rules (owner, 2 Nov 2026)
 
+**Executable ownership:** `tools/cover_rules.py` owns policy constants and validators;
+`tools/cover_make.py` is the sole new-production compositor; `tools/cover_lab.py` owns
+concept-set orchestration, review-set audit, and selected-cover freeze. `tools/cover_validate.py`
+delegates to `cover_rules.py`; it carries no second style contract. `tools/cover_compose_approved_style.py`
+is restricted to the explicitly documented legacy approved-backlog flow, not new Shorts.
+
 Every Short gets a designed cover. It is the first frame every platform shows, so it has to make a
 viewer stop, read the headline, and want the answer. These rules apply to every cover from now on.
 
 ## 1. Headline (the words on the cover)
 
 - **4 to 5 words**, all caps, bold, at the top of the cover.
+- **Do not put the product/tool name in the headline.** Lead with the viewer's curiosity, problem, or payoff; product identity belongs in the graphic/context and supporting metadata, not the hook line. Only include the name if the owner explicitly asks for it.
 - **Click-baited and intent-seeking.** It must do one of these, and must be true to the tool:
   - ask the viewer's real question ("CAN AI RUN YOUR PC?"),
   - promise a concrete outcome ("GET YOUR GUIDE TO INSTALL"),

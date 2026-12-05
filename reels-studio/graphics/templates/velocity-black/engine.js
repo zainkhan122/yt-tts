@@ -86,7 +86,7 @@
       var g = svg(980, r.chaos ? 560 : 300, r.wrap);
       g.style.position = "absolute"; g.style.left = "0";
       if (r.chaos) { g.style.top = "240px"; g.style.pointerEvents = "none"; }
-      else g.style.bottom = "-10px";
+      else g.style.bottom = "200px";
       r.g = g;
       if (s.sub) r.chip = el("div", "hero-chip tag", hw, s.sub);
       if (r.chaos) {
@@ -686,6 +686,176 @@
       var lp = easeOutCubic(ramp(u, d * 0.58, d * 0.58 + 0.6));
       r.line.style.opacity = fmt(lp);
       r.line.style.transform = "translateY(" + fmt((1 - lp) * 24, 1) + "px)";
+    }
+  };
+
+  /* concept_card: the hook — a single curiosity-gap question in bold type, centered in the visual zone. */
+  ARCH.concept_card = {
+    build: function (root, s) {
+      var p = s.payload || {};
+      var r = {};
+      r.big = el("div", "cc-big", root, p.big || s.headline);
+      r.big.style.cssText = "position:absolute;left:80px;right:80px;top:560px;text-align:center;font:900 52px Inter,sans-serif;color:#FFFFFF;letter-spacing:-0.02em;line-height:1.15;opacity:0;";
+      return r;
+    },
+    update: function (r, s, u, d) {
+      var p = easeOutCubic(ramp(u, 0.0, 0.6));
+      r.big.style.opacity = fmt(p);
+      r.big.style.transform = "translateY(" + fmt((1 - p) * 30, 1) + "px)";
+    }
+  };
+
+  /* velocity_repo_board: tool-specific repo card with three evidence-backed stat tiles. */
+  ARCH.velocity_repo_board = {
+    build: function (root, s) {
+      var p = s.payload || {};
+      var r = {};
+      r.cards = (p.props || []).map(function (c, i) {
+        var card = el("div", "sb-card", root);
+        card.style.cssText = "position:absolute;left:" + fmt(c.x * 980, 0) + "px;top:" + fmt(c.y * 850, 0) + "px;width:" + fmt(c.w * 980, 0) + "px;background:#141925;border:1px solid #30363D;border-radius:16px;padding:24px;box-sizing:border-box;opacity:0;";
+        var title = el("div", "sb-title", card, c.title);
+        title.style.cssText = "font:800 20px 'JetBrains Mono',monospace;color:#4ADE80;margin-bottom:8px;";
+        var value = el("div", "sb-value", card, c.value);
+        value.style.cssText = "font:900 28px Inter,sans-serif;color:#FFFFFF;margin-bottom:6px;";
+        var note = el("div", "sb-note", card, c.note);
+        note.style.cssText = "font:500 15px Inter,sans-serif;color:#8B93A3;line-height:1.4;";
+        return card;
+      });
+      r.notes = (p.notes || []).map(function (n, i) {
+        var note = el("div", "sb-note2", root, n.label);
+        note.style.cssText = "position:absolute;left:" + fmt(n.x * 980, 0) + "px;top:" + fmt(n.y * 850, 0) + "px;width:" + fmt(n.w * 980, 0) + "px;font:800 20px 'JetBrains Mono',monospace;color:#8B93A3;text-align:center;opacity:0;";
+        return note;
+      });
+      return r;
+    },
+    update: function (r, s, u, d) {
+      r.cards.forEach(function (c, i) {
+        var p = easeOutCubic(ramp(u, i * 0.15, i * 0.15 + 0.5));
+        c.style.opacity = fmt(p);
+        c.style.transform = "translateY(" + fmt((1 - p) * 20, 1) + "px)";
+      });
+      r.notes.forEach(function (n, i) {
+        var p = easeOutCubic(ramp(u, 0.5 + i * 0.1, 0.5 + i * 0.1 + 0.4));
+        n.style.opacity = fmt(p);
+      });
+    }
+  };
+
+  /* velocity_repo_steps: the repo-specific inspect → compare → verify sequence. */
+  ARCH.velocity_repo_steps = {
+    build: function (root, s) {
+      var p = s.payload || {};
+      var r = {};
+      r.wrap = el("div", "sp-wrap", root);
+      r.wrap.style.cssText = "position:absolute;left:80px;right:80px;top:560px;display:flex;justify-content:space-between;align-items:center;";
+      r.steps = [];
+      (p.steps || []).forEach(function (st, i) {
+        var step = el("div", "sp-step", r.wrap);
+        step.style.cssText = "text-align:center;opacity:0;";
+        var num = el("div", "sp-num", step, String(i + 1));
+        num.style.cssText = "font:900 36px Inter,sans-serif;color:#FE297D;margin-bottom:12px;";
+        var title = el("div", "sp-title", step, st.title);
+        title.style.cssText = "font:800 24px Inter,sans-serif;color:#FFFFFF;margin-bottom:6px;";
+        var note = el("div", "sp-note", step, st.note);
+        note.style.cssText = "font:500 15px Inter,sans-serif;color:#8B93A3;line-height:1.4;";
+        r.steps.push(step);
+        if (i < (p.steps || []).length - 1) {
+          var arrow = el("div", "sp-arrow", r.wrap, "→");
+          arrow.style.cssText = "font:900 32px Inter,sans-serif;color:#4ADE80;opacity:0;";
+        }
+      });
+      if (p.caption) {
+        r.cap = el("div", "sp-cap", r.wrap, p.caption);
+        r.cap.style.cssText = "position:absolute;left:0;right:0;bottom:20px;font:500 15px 'JetBrains Mono',monospace;color:#8B93A3;text-align:center;opacity:0;";
+      }
+      return r;
+    },
+    update: function (r, s, u, d) {
+      r.steps.forEach(function (st, i) {
+        var p = easeOutCubic(ramp(u, i * 0.12, i * 0.12 + 0.5));
+        st.style.opacity = fmt(p);
+        st.style.transform = "translateX(" + fmt((1 - p) * 30 * (i % 2 === 0 ? -1 : 1), 1) + "px)";
+      });
+      if (r.cap) {
+        r.cap.style.opacity = fmt(ramp(u, 0.6, 1.0));
+      }
+    }
+  };
+
+  /* chip_grid: three chips — CLI, MCP, REST — one highlighted. */
+  ARCH.chip_grid = {
+    build: function (root, s) {
+      var p = s.payload || {};
+      var r = {};
+      r.wrap = el("div", "cg-wrap", root);
+      r.wrap.style.cssText = "position:absolute;left:80px;right:80px;top:640px;display:flex;justify-content:center;gap:24px;";
+      r.chips = (p.chips || []).map(function (chip, i) {
+        var elChip = el("div", "cg-chip", r.wrap, chip);
+        var isHighlight = (p.highlight || 0) === i;
+        elChip.style.cssText = "font:900 30px 'JetBrains Mono',monospace;color:" + (isHighlight ? "#000000" : "#FFFFFF") + ";background:" + (isHighlight ? "#FE297D" : "#141925") + ";padding:18px 36px;border-radius:40px;border:2px solid #30363D;opacity:0;";
+        return elChip;
+      });
+      return r;
+    },
+    update: function (r, s, u, d) {
+      r.chips.forEach(function (c, i) {
+        var p = easeOutCubic(ramp(u, i * 0.1, i * 0.1 + 0.4));
+        c.style.opacity = fmt(p);
+        c.style.transform = "scale(" + fmt(0.9 + 0.1 * p, 3) + ")";
+      });
+    }
+  };
+
+  /* flow_link: three nodes connected by arrows — Text → HTML/SVG/WebGL → 1080×1920 @30fps. */
+  ARCH.flow_link = {
+    build: function (root, s) {
+      var p = s.payload || {};
+      var r = {};
+      r.wrap = el("div", "fl-wrap", root);
+      r.wrap.style.cssText = "position:absolute;left:80px;right:80px;top:560px;display:flex;justify-content:space-between;align-items:center;";
+      r.nodes = (p.nodes || []).map(function (node, i) {
+        var elNode = el("div", "fl-node", r.wrap, node);
+        elNode.style.cssText = "font:800 26px Inter,sans-serif;color:#FFFFFF;text-align:center;opacity:0;";
+        if (i < (p.nodes || []).length - 1) {
+          var arrow = el("div", "fl-arrow", r.wrap, "→");
+          arrow.style.cssText = "font:900 28px Inter,sans-serif;color:#4ADE80;opacity:0;";
+        }
+        return elNode;
+      });
+      return r;
+    },
+    update: function (r, s, u, d) {
+      r.nodes.forEach(function (n, i) {
+        var p = easeOutCubic(ramp(u, i * 0.12, i * 0.12 + 0.4));
+        n.style.opacity = fmt(p);
+        n.style.transform = "scale(" + fmt(0.85 + 0.15 * p, 3) + ")";
+      });
+    }
+  };
+
+  /* stat_pop: one big stat with unit — e.g. 414 stars. */
+  ARCH.stat_pop = {
+    build: function (root, s) {
+      var p = s.payload || {};
+      var r = {};
+      r.wrap = el("div", "st-wrap", root);
+      r.wrap.style.cssText = "position:absolute;left:80px;right:80px;top:520px;text-align:center;";
+      r.value = el("div", "st-value", r.wrap, String(p.value || 0));
+      r.value.style.cssText = "font:900 110px Inter,sans-serif;color:#FFFFFF;letter-spacing:-0.03em;opacity:0;";
+      r.unit = el("div", "st-unit", r.wrap, p.unit || "");
+      r.unit.style.cssText = "font:800 24px 'JetBrains Mono',monospace;color:#FE297D;margin-top:14px;opacity:0;";
+      if (p.sub) {
+        r.sub = el("div", "st-sub", r.wrap, p.sub);
+        r.sub.style.cssText = "font:500 17px Inter,sans-serif;color:#8B93A3;margin-top:10px;line-height:1.4;opacity:0;";
+      }
+      return r;
+    },
+    update: function (r, s, u, d) {
+      var p = easeOutCubic(ramp(u, 0.0, 0.5));
+      r.value.style.opacity = fmt(p);
+      r.value.style.transform = "scale(" + fmt(0.8 + 0.2 * p, 3) + ")";
+      if (r.unit) r.unit.style.opacity = fmt(ramp(u, 0.4, 0.9));
+      if (r.sub) r.sub.style.opacity = fmt(ramp(u, 0.5, 1.0));
     }
   };
 

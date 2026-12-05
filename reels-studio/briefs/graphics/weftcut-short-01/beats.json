@@ -1,0 +1,88 @@
+{
+  "tool": "WeftCut",
+  "handle": "@Hypeless",
+  "template": "redline",
+  "script_sha256": "sha256:718356a5330ff12ee533b3dc1a5d900d2e24b5fe600bb5107a24ff6c552628c6",
+  "scenes": [
+    {
+      "scene_id": "hook",
+      "phrase": 0,
+      "archetype": "weftcut_hook",
+      "headline": "WATCH THE TIMELINE CHANGE",
+      "depicts": "AI agent local MCP WeftCut timeline live edit",
+      "feature_id": null,
+      "evidence_clip": "agent-edit-hook.mp4",
+      "evidence_label": "REAL EDIT SESSION",
+      "payload": {
+        "mode": "agent"
+      }
+    },
+    {
+      "scene_id": "point1",
+      "phrase": 1,
+      "archetype": "weftcut_agent",
+      "headline": "TRIM AND RESTYLE, WHILE IT PLAYS",
+      "depicts": "Claude Codex Cursor use local MCP trim B-roll restyle lower third playback",
+      "feature_id": null,
+      "evidence_clip": "agent-edit-main.mp4",
+      "evidence_label": "OFFICIAL DEMO",
+      "payload": {
+        "mode": "agent"
+      }
+    },
+    {
+      "scene_id": "point2",
+      "phrase": 2,
+      "archetype": "weftcut_review",
+      "headline": "REVIEW BEFORE YOU KEEP IT",
+      "depicts": "checkpoint Changes added removed modified before-and-after trail black-box change inspect approve revert batch",
+      "feature_id": null,
+      "evidence_image": "timeline-review.png",
+      "evidence_label": "CHANGES REVIEW",
+      "payload": {
+        "mode": "review"
+      }
+    },
+    {
+      "scene_id": "point3",
+      "phrase": 3,
+      "archetype": "weftcut_motif",
+      "headline": "CODE BECOMES EDITABLE LAYERS",
+      "depicts": "motion graphics code Motifs timeline editable layers keep adjusting after they land",
+      "feature_id": null,
+      "evidence_image": "motif.png",
+      "evidence_label": "MOTIF IN THE EDITOR",
+      "payload": {
+        "mode": "motif"
+      }
+    },
+    {
+      "scene_id": "catch",
+      "phrase": 4,
+      "archetype": "weftcut_caveat",
+      "headline": "THE CATCH",
+      "depicts": "still pre-v1 features interface may change",
+      "feature_id": null,
+      "evidence_image": "editor.png",
+      "evidence_label": "PRE-V1",
+      "payload": {
+        "mode": "caveat"
+      }
+    },
+    {
+      "scene_id": "cta",
+      "phrase": 5,
+      "archetype": "endcard",
+      "headline": "YOUR CALL",
+      "depicts": "Hypeless follow comment EDIT link pinned",
+      "feature_id": null,
+      "payload": {
+        "keyword": "EDIT",
+        "follow": "FOLLOW HYPELESS",
+        "lines": [
+          "PRACTICAL AI TOOLS"
+        ]
+      }
+    }
+  ]
+}

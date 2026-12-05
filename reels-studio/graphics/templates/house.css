@@ -408,8 +408,14 @@
 .qb-attrib { margin-top: 22px; font-family: var(--mono); font-size: 24px; color: var(--plate-mute); }
 
 /* three-node flows and long concept titles fit the 1080 frame */
-.flow-3 .node { width: 292px; height: 270px; }
-.flow-3 .node-t { font-size: 38px; }
-.flow-3 .node-ic { width: 104px; height: 104px; }
-.flow-3 .conn { width: 56px; }
-.flow-3 .conn-svg { width: 56px; }
+.flow { width: max-content; max-width: 100%; }
+/* Three/four-step flows use the portrait axis, not tiny side-by-side cards. The connector becomes
+   a true down-link and the artifact remains large enough for labels to read on a phone. */
+.flow-row.flow-3 { flex-direction: column; gap: 10px; }
+.flow-3 .node { width: 800px; max-width: 92vw; height: 208px; flex-direction: row; justify-content: flex-start;
+  gap: 34px; padding: 20px 34px; border-radius: 38px; }
+.flow-3 .node-ic { width: 128px; height: 128px; flex: 0 0 auto; }
+.flow-3 .node-ic .ico { width: 92px; height: 92px; }
+.flow-3 .node-t { font-size: 56px; text-align: left; }
+.flow-3 .conn { width: 64px; height: 64px; }
+.flow-3 .conn-svg { width: 40px; height: 64px; overflow: visible; }

@@ -1,0 +1,33 @@
+/* Topic-specific animated workflow illustration for LumReels. */
+.headline { color: var(--plate-ink, #f5f5f0) !important; text-shadow: 0 2px 18px rgba(0,0,0,.25); }
+.wf-board { width: 900px; min-height: 730px; margin: 0 auto; padding: 28px; box-sizing: border-box; border: 2px solid rgba(255,255,255,.2); border-radius: 34px; color:#f8f9ff; background:linear-gradient(145deg,rgba(26,31,47,.97),rgba(12,15,25,.98)); box-shadow:0 28px 80px rgba(0,0,0,.45),inset 0 1px rgba(255,255,255,.12); font-family:var(--sans); }
+.wf-chrome { display:flex; align-items:center; gap:9px; height:30px; margin-bottom:22px; }
+.wf-dot { width:11px;height:11px;border-radius:50%;background:#ff6d6a; }.wf-dot:nth-child(2){background:#ffd166}.wf-dot:nth-child(3){background:#63d990}
+.wf-brand { margin-left:18px; font:700 17px var(--mono); letter-spacing:1.4px; color:#c5c9d7; }
+.wf-label { font:700 16px var(--mono); letter-spacing:1.6px; color:#a8b0c4; margin-bottom:13px; }
+.wf-prompt { padding:21px 24px; border:2px solid rgba(124,212,252,.55); background:#111725; border-radius:20px; box-shadow:0 0 28px rgba(124,212,252,.11); }
+.wf-prompt-text { min-height:38px; font-size:29px; font-weight:650; color:#fff; }
+.wf-cursor { color:#9b87ff; margin-left:3px; }
+.wf-row { display:grid; grid-template-columns:1fr 45px 1.05fr; gap:14px; align-items:center; margin-top:25px; }
+.wf-style-panel,.wf-output { min-width:0; padding:17px; border-radius:22px; background:#171d2c; border:1px solid rgba(255,255,255,.14); }
+.wf-style { margin-top:10px; height:94px; display:flex; align-items:center; gap:14px; padding:8px; border:2px solid transparent; border-radius:16px; background:#20283a; opacity:0; }
+.wf-style.wf-selected { border-color:#9b87ff; box-shadow:0 0 22px rgba(155,135,255,.45); background:#2b2544; }
+.wf-art { position:relative; width:105px; height:72px; overflow:hidden; border-radius:10px; flex:none; background:linear-gradient(#ffb36b 0 44%,#ec7084 45% 63%,#433c72 64%); }
+.wf-style-cinema .wf-art { background:linear-gradient(#1a3152,#65c9db 50%,#152338); }
+.wf-style-neon .wf-art { background:linear-gradient(135deg,#190d3d,#5036b3 55%,#fb4ba0); }
+.wf-art-sun,.wf-scene-sun { position:absolute; width:26px;height:26px;left:39px;top:10px;border-radius:50%;background:#ffe39b;box-shadow:0 0 15px rgba(255,227,155,.75); }
+.wf-art-hill,.wf-scene-hill { position:absolute;left:-5px;right:-5px;bottom:0;height:30px;background:#765277;clip-path:polygon(0 100%,23% 20%,48% 77%,68% 15%,100% 100%); }
+.wf-art-city,.wf-scene-city { position:absolute;left:8px;right:8px;bottom:0;height:31px;background:repeating-linear-gradient(90deg,#262641 0 13px,transparent 13px 19px);clip-path:polygon(0 40%,12% 40%,12% 10%,25% 10%,25% 52%,37% 52%,37% 0,53% 0,53% 47%,70% 47%,70% 17%,84% 17%,84% 37%,100% 37%,100% 100%,0 100%); }
+.wf-style-name { color:#f5f6ff;font:700 14px var(--mono); letter-spacing:.4px; }
+.wf-arrow { color:#8b7cff;font-size:38px;text-align:center;font-weight:800; }
+.wf-output { opacity:0; }
+.wf-scene-art { position:relative;height:235px;overflow:hidden;border-radius:15px;background:linear-gradient(#ffba78 0%,#f1869c 43%,#3f426f 44%,#192439 100%); }
+.wf-scene-art .wf-scene-sun { width:66px;height:66px;left:50%;margin-left:-33px;top:36px; }
+.wf-scene-art .wf-scene-hill { height:105px;background:#796187; }
+.wf-scene-art .wf-scene-city { height:100px;left:10%;right:10%;background:repeating-linear-gradient(90deg,#1c2741 0 35px,transparent 35px 47px); }
+.wf-play { position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:52px;height:52px;display:grid;place-items:center;border-radius:50%;background:rgba(11,15,28,.7);color:#fff;font-size:22px;padding-left:3px;box-shadow:0 0 0 1px rgba(255,255,255,.55); }
+.wf-timeline { display:flex;align-items:center;gap:10px;margin-top:13px;color:#aab2c4;font:12px var(--mono); }
+.wf-time { white-space:nowrap; }
+.wf-track { position:relative;height:7px;flex:1;border-radius:9px;background:#434b60;overflow:hidden; }
+.wf-progress { position:absolute;left:0;top:0;bottom:0;width:0;border-radius:9px;background:linear-gradient(90deg,#8b7cff,#7cd4fc); }
+.wf-status { margin-top:20px;text-align:center;color:#d4d8e5;font:700 15px var(--mono);letter-spacing:1.2px; }

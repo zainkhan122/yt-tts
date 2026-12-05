@@ -1,0 +1,290 @@
+{
+  "id": "picpick-short-01",
+  "capture": "captures/picpick-short-01",
+  "title": "PicPick: Capture, Mark Up, and Explain Your Screen",
+  "niche": "Windows productivity and screen tools",
+  "lang": "en-us",
+  "style": "explainer",
+  "status": "draft",
+  "production_category": "tool",
+  "keywords": [
+    "PicPick screen capture",
+    "screenshot annotation",
+    "pixel ruler"
+  ],
+  "facts": {
+    "method": "Official PicPick product page (https://picpick.app/en/), checked against the Softwares Wave listing for discovery only.",
+    "limits": "The visuals use authentic official screenshots with illustrative motion design; not live PicPick operation."
+  },
+  "sources": [
+    "https://picpick.app/en/",
+    "https://picpick.app/en/",
+    "https://picpick.app/en/"
+  ],
+  "lexicon": {
+    "GitHub": "git hub",
+    "Kokoro": "ko-ko-ro",
+    "Claude": "clawed",
+    "GPT": "G P T",
+    "MCP": "M C P",
+    "LLM": "L L M",
+    "API": "A P I",
+    "UI": "U I",
+    "unslop": "un-slop",
+    "UNSLOP": "un-slop",
+    "Unslop": "un-slop"
+  },
+  "verify_before_render": [
+    "Every point cites its source in the plan (picpick-short-01/plan.json).",
+    "Kit images are drawn from the plan's own visual spec only."
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "flow",
+      "heading": "PICPICK: STOP APP HOPPING",
+      "nodes": [
+        "SCREENSHOT",
+        "SWITCH APP",
+        "DRAW ARROWS"
+      ],
+      "say": "Still taking a screenshot, opening another app, then drawing arrows like it’s two thousand nine?"
+    },
+    {
+      "id": "point1",
+      "type": "flow",
+      "heading": "ONE CAPTURE, ONE WORKFLOW",
+      "nodes": [
+        "CAPTURE",
+        "ANNOTATE",
+        "EXPLAIN"
+      ],
+      "say": "PicPick packs the whole screen-work toolkit together: capture a full screen, active window, region, or scrolling page, then annotate and record in the same flow."
+    },
+    {
+      "id": "point2",
+      "type": "flow",
+      "heading": "CAPTURE. MARK UP. RECORD.",
+      "nodes": [
+        "SCROLLING PAGE",
+        "ARROWS + CALLOUTS",
+        "MIC + SYSTEM AUDIO"
+      ],
+      "say": "Capture a scrolling webpage, mark it up with arrows and callouts, then record a walkthrough with your mic and system audio."
+    },
+    {
+      "id": "point3",
+      "type": "flow",
+      "heading": "PIXEL-PICK. MEASURE. DONE.",
+      "nodes": [
+        "SAMPLE COLOR",
+        "LOCK THE SWATCH",
+        "MEASURE THE GAP"
+      ],
+      "say": "Need a design detail? Pick a pixel’s exact color—or measure the spacing with its on-screen ruler."
+    },
+    {
+      "id": "catch",
+      "type": "flow",
+      "heading": "THE RESULT",
+      "nodes": [
+        "CAPTURE",
+        "ANNOTATE",
+        "SHARE THE RESULT"
+      ],
+      "say": "Less app-hopping. More showing exactly what you mean. PicPick—one toolkit for your screen."
+    },
+    {
+      "id": "cta",
+      "type": "endcard",
+      "keyword": "SCREEN",
+      "say": "Check the download link in the description, and follow Hypeless for more tools.",
+      "outro_label": "CHECK THE DOWNLOAD LINK",
+      "prompt": "IN THE DESCRIPTION"
+    }
+  ],
+  "seo": {
+    "keyword": "PicPick screen capture",
+    "onscreen_first3s": "PICPICK: STOP APP HOPPING",
+    "youtube": {
+      "title": "PicPick Screen Capture: Make a Clear Walkthrough",
+      "description": "PicPick screen capture brings scrolling pages, markup, recording, color picking and pixel measuring into one clear screen-work flow. See a scrolling page become a marked-up walkthrough. Feature details: https://picpick.app/en/ #Shorts #PicPick #ScreenCapture #Productivity",
+      "tags": [
+        "PicPick screen capture",
+        "PicPick",
+        "screen capture tool",
+        "screenshot annotation",
+        "screen recording",
+        "pixel ruler"
+      ],
+      "hashtags": [
+        "#Shorts",
+        "#PicPick",
+        "#ScreenCapture",
+        "#Productivity",
+        "#ScreenTools"
+      ]
+    },
+    "tiktok": {
+      "caption": "PicPick screen capture turns a scrolling page into a clear walkthrough: frame the page, add callouts, then record with mic and system audio.",
+      "hashtags": [
+        "#PicPick",
+        "#ScreenCapture",
+        "#Productivity",
+        "#ScreenTools",
+        "#WindowsTools"
+      ]
+    },
+    "instagram": {
+      "caption": "PicPick screen capture and markup make a tidy bug report: capture the long page, add callouts, then record the walkthrough with mic and system sound.",
+      "hashtags": [
+        "#PicPick",
+        "#ScreenCapture",
+        "#Productivity",
+        "#ScreenTools",
+        "#WindowsTools"
+      ]
+    },
+    "facebook": {
+      "caption": "PicPick screen capture: crop a long page, add arrows and callouts, then record a walkthrough with your voice and system sound. The color picker and pixel ruler help finish the details.",
+      "hashtags": [
+        "#PicPick",
+        "#ScreenCapture",
+        "#Productivity",
+        "#ScreenTools",
+        "#WindowsTools"
+      ]
+    },
+    "x": {
+      "text": "PicPick screen capture: scrolling pages, callouts, recording, color picking and a pixel ruler in one screen-work toolkit.",
+      "hashtags": [
+        "#PicPick",
+        "#ScreenCapture"
+      ]
+    }
+  },
+  "post": {
+    "cta": "Check the download link in the description.",
+    "hashtags": [
+      "#Shorts",
+      "#PicPick",
+      "#ScreenCapture",
+      "#Productivity"
+    ]
+  },
+  "research_basis": [
+    "videos/picpick-short-01/plan.json"
+  ],
+  "viewer": {
+    "who": "People who explain, document, or inspect what is on their screen",
+    "problem": "Captures, markup and design measurements often get split across multiple tools.",
+    "job": "Demonstrate capture, annotation, recording, color sampling and measurement in one compact flow."
+  },
+  "idea": "Show a screenshot workflow transformed from tedious app-hopping into one guided capture-to-explanation sequence.",
+  "claims": [
+    {
+      "id": "c1",
+      "text": "PicPick combines screen capture and image annotation in one workflow.",
+      "source": "https://picpick.app/en/"
+    },
+    {
+      "id": "c2",
+      "text": "PicPick captures scrolling pages, supports screenshot annotation, and records screen with system audio and microphone input.",
+      "source": "https://picpick.app/en/"
+    },
+    {
+      "id": "c3",
+      "text": "PicPick includes an on-screen color picker and pixel ruler.",
+      "source": "https://picpick.app/en/"
+    }
+  ],
+  "proof_plan": [
+    {
+      "claim": "c1",
+      "evidence": "source:https://picpick.app/en/",
+      "how_shown": "A captured official page sits inside a fixed device frame. Authored page-section cards move inside the frame; a rounded crop frame snaps into place, then stays anchored."
+    },
+    {
+      "claim": "c2",
+      "evidence": "source:https://picpick.app/en/",
+      "how_shown": "A vertical page strip advances within a fixed mask; the crop outline locks; two authored arrows trace toward the real captured editor image; an audio waveform grows beside a recorder panel based on official product imagery."
+    },
+    {
+      "claim": "c3",
+      "evidence": "source:https://picpick.app/en/",
+      "how_shown": "A sampled swatch lifts from a visible point in the official UI image and fills an authored color chip; ruler ticks extend between two anchored interface edges. Keep the original captured product image stationary."
+    }
+  ],
+  "treatment": {
+    "audience": "People who explain, document, or inspect what is on their screen",
+    "viewer_job": "Demonstrate capture, annotation, recording, color sampling and measurement in one compact flow.",
+    "intent": "search",
+    "hook_mechanic": "viewer outcome demonstrated first",
+    "open_loop": {
+      "plant": "Still taking a screenshot, opening another app, then drawing arrows like it’s two thousand nine?",
+      "payoff_scene": "point1"
+    },
+    "proof_moment": "point1",
+    "selected_cover": 2,
+    "archetype": "spotlight",
+    "cover_concepts": [
+      {
+        "layout": "bleed",
+        "text": "TURN SCREENSHOTS INTO STORIES",
+        "media": {
+          "kind": "tool_media",
+          "file": "desktop-top.jpg"
+        }
+      },
+      {
+        "layout": "window",
+        "text": "PICK COLOR MEASURE SPACING",
+        "media": {
+          "kind": "tool_media",
+          "file": "feature3-ac120b9c1148f56c6700bf158086baa.png"
+        }
+      },
+      {
+        "layout": "split",
+        "text": "FREE SCREEN CAPTURE TOOL",
+        "media": {
+          "kind": "tool_media",
+          "file": "screenshot-2-e189d3303587685c642e92ca188.png"
+        }
+      }
+    ]
+  },
+  "review": {
+    "reviewed_at": "2026-12-05",
+    "expires_at": null,
+    "reviewer": "Owner-approved script and cover concept 3 with revised headline; final cinema approval pending.",
+    "notes": "The topic, script, selected cover and revised heading have owner approval. Final video review remains pending."
+  },
+  "motion_standard": 2,
+  "qa_gates": true,
+  "script_standard": "viewer-first-v1",
+  "script_review": {
+    "viewer_outcome": "See a capture-to-explanation workflow and understand the useful extras PicPick puts alongside screenshots.",
+    "hook_reason": "Names a familiar, frustrating sequence and sets up a compact before-and-after demonstration.",
+    "demonstration": "Build a locked, portrait product canvas from authentic PicPick screenshots and captured product-page evidence. Animate the page stack within its frame, crop brackets, annotation arrows, recording waveform, color sample and ruler marks; no cursor-driven camera moves or fabricated claims.",
+    "payoff": "A marked-up, measured screenshot and a screen recording resolve into one clean finished visual.",
+    "caveat": "The demonstration is illustrative motion design from official product images, not a live screen recording of PicPick being operated.",
+    "reviewer": "Owner-approved script; facts checked against PicPick official site and Softwares Wave listing."
+  },
+  "renderer": "graphics",
+  "graphics": {
+    "dir": "briefs/graphics/picpick-short-01",
+    "template": "picpick",
+    "category": "design"
+  },
+  "inspiration": {
+    "platform": "user-selected software directory and official product source",
+    "source": "https://www.softwareswave.com/picpick/",
+    "note": "Selected from the user's requested site. Feature claims are checked against the official PicPick site; visual evidence is captured from the official product site."
+  },
+  "voice": "files",
+  "vo_dir": "vo/picpick-short-01",
+  "local_tts": "kokoro",
+  "kokoro_voice": "am_michael",
+  "speed": 1.3
+}

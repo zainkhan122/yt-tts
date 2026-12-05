@@ -1,0 +1,77 @@
+{
+  "name": "picpick",
+  "tool": "PicPick",
+  "note": "Purpose-built fixed-screen product story: captured source screens stay framed while crop guides, arrows, waveform, swatch and ruler animate as authored scene elements.",
+  "max_text": 64,
+  "archetypes": {
+    "picpick_hook": {
+      "req": [
+        "steps"
+      ],
+      "opt": [
+        "cue_phrases"
+      ],
+      "facts": false,
+      "script_ok": true,
+      "max_text": 48
+    },
+    "picpick_flow": {
+      "req": [
+        "steps"
+      ],
+      "opt": [
+        "cue_phrases"
+      ],
+      "facts": true,
+      "script_ok": false,
+      "max_text": 48
+    },
+    "picpick_capture": {
+      "req": [
+        "waveform"
+      ],
+      "opt": [
+        "cue_phrases"
+      ],
+      "facts": true,
+      "script_ok": false,
+      "max_text": 48
+    },
+    "picpick_tools": {
+      "req": [
+        "steps"
+      ],
+      "opt": [
+        "cue_phrases"
+      ],
+      "facts": true,
+      "script_ok": false,
+      "max_text": 48
+    },
+    "picpick_result": {
+      "req": [
+        "steps"
+      ],
+      "opt": [
+        "cue_phrases"
+      ],
+      "facts": true,
+      "script_ok": false,
+      "max_text": 48
+    },
+    "endcard": {
+      "req": [
+        "keyword"
+      ],
+      "opt": [
+        "follow",
+        "lines",
+        "prompt",
+        "outro_label"
+      ],
+      "facts": false,
+      "script_ok": true,
+      "max_text": 48
+    }
+  }
+}

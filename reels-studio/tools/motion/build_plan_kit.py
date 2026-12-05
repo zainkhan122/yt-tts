@@ -193,7 +193,25 @@ def write_manifest(plan, cap):
         if path.exists():
             files[path.stem] = {"file": path.name, "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
                                 "kind": "cover source only: the tool's own screenshot, used on the cover, not in the video"}
-    for path in sorted(cap.glob("plan-*.jpg")):
+    # Pin every real screen recording used by a plan point; otherwise the receipt can verify
+    # cover/cards while leaving the actual visual proof clip unhashed.
+    animation_names = {p.get("visual", {}).get("animation") for p in plan.get("points", [])}
+    animation_names |= {plan.get("catch_visual", {}).get("animation"), (plan.get("hook_visual") or {}).get("animation")}
+    for name in sorted(n for n in animation_names if n):
+        path = cap / name
+        if path.exists():
+            files[path.stem] = {"file": path.name, "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+                                "kind": "official demo animation used as the narrated visual proof"}
+    # Pin official stills that feed generated story cards too; the card hash alone does not preserve
+    # which captured source image the plan used to build it.
+    source_assets = {p.get("visual", {}).get("asset") for p in plan.get("points", [])}
+    source_assets |= {plan.get("catch_visual", {}).get("asset")}
+    for rel in sorted(a for a in source_assets if a):
+        path = ROOT / rel
+        if path.exists() and path.parent.resolve() == cap.resolve():
+            files[path.stem] = {"file": path.name, "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+                                "kind": "official still source used in the narrated visual proof"}
+    for path in sorted(cap.glob("plan-*.jpg")):  
         n = path.stem.removeprefix("plan-")
         kind = "own graphic: card built from the plan's visual spec"
         if n == "catch":
@@ -203,7 +221,7 @@ def write_manifest(plan, cap):
     manifest = {
         "id": plan["id"],
         "url": plan.get("repo_url") or sources[0],
-        "captured": dt.date.today().isoformat(),
+        "captured": plan.get("source_date") or dt.date.today().isoformat(),
         "facts": {"source": "maker README and repo page, read on the day of the plan", "sources": sources},
         "files": files,
     }

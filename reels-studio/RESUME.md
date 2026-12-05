@@ -2,7 +2,7 @@
 
 # Resume Hypeless safely — read this before doing work
 
-> **Start here: `HANDOFF-2026-11-05.md`** (latest state, owner standing orders, what is live, what is blocked and why). `HANDOFF-2026-10-26.md` is superseded. The sections below are older history.
+> **Current start point: `START.md`.** This file is a recovery reference only; dated handoffs are historical and are not authority. Confirm live state from the repository state files and tools.
 
 ## Latest owner decision — 2026-10-11
 

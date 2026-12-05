@@ -120,3 +120,19 @@ def test_own_channel_analytics_changes_the_real_sheet_order(sheet, monkeypatch):
     assert out[0]['name']=='acme/agent-desktop'
     assert out[0]['selection_score']['analytics']['adjustment'] > 0
     assert out[1]['selection_score']['analytics']['status']=='insufficient evidence'
+
+
+def test_verified_scan_excludes_unknown_and_surfaces_coverage_gaps(sheet, monkeypatch):
+    import trend_radar
+    monkeypatch.setattr(trend_radar, 'gittrend_snapshot', lambda n: {})
+    scan={'observed_at_utc':NOW.isoformat(),'results':[{'type':'tiktok','source':'chan-a','errors':[], 'limit_reached':True, 'posts':[
+        {'id':'1','title':'acme/verified-tool','url':'https://example.com/1','published_utc':(NOW-dt.timedelta(hours=1)).isoformat(),'timestamp_source':'yt_dlp_flat_timestamp','views':100},
+        {'id':'2','title':'acme/unknown-tool','url':'https://example.com/2','published_utc':None,'timestamp_source':None},
+        {'id':'3','title':'acme/dateonly-tool','published_utc':'2026-11-14','timestamp_source':'test'}]}]}
+    path=sheet/'scan.json';path.write_text(json.dumps(scan))
+    assert TT.main(['--verified-scan',str(path)],now=NOW)==0
+    result=json.loads((sheet/'out'/f'daily-{NOW.date().isoformat()}.json').read_text())
+    names=' '.join(x['name'] for x in result['topics'])
+    assert 'verified-tool' in names and 'unknown-tool' not in names and 'dateonly-tool' not in names
+    md=(sheet/'out'/f'daily-{NOW.date().isoformat()}.md').read_text()
+    assert 'INCOMPLETE SOCIAL SCAN' in md and 'limit reached=True' in md

@@ -193,7 +193,7 @@
       r.packets = [];
       for (var i = 0; i < 6; i++) r.packets.push(el("div", "mk-packet" + (i % 2 ? " b" : ""), f));
       r.arts = [];
-      for (var g = 0; g < 3; g++) { var a = art(r.pane, g + 3); a.style.width = "130px"; a.style.marginTop = "8px"; r.arts.push(a); }
+      for (var g = 0; g < 2; g++) { var a = art(r.pane, g + 3); a.style.width = "130px"; a.style.marginTop = "8px"; r.arts.push(a); }
       return r;
     },
     update: function (r, s, u, d) {

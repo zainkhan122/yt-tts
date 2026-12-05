@@ -3,7 +3,7 @@
 Do not edit by hand. Regenerate: `python3 tools/ship.py status --write`. CI fails if this file is stale.
 
 ## Counts
-- approved: 30
+- approved: 24
 - held: 6
 - legacy: 1
 

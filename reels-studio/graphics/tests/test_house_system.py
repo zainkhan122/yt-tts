@@ -57,7 +57,20 @@ def test_the_default_template_can_draw_every_house_archetype():
         assert name in merged
 
 
+def test_workflow_graph_is_available_across_tool_visual_languages_and_has_a_strict_story_contract():
+    from graphics.beats import _workflow_graph_violations
+    flow={"nodes":[{"id":"input","label":"Source file","kind":"document"},{"id":"worker","label":"Processing","kind":"process"},{"id":"output","label":"Completed result","kind":"output"}],
+          "edges":[{"from":"input","to":"worker"},{"from":"worker","to":"output"}],
+          "stages":[{"kind":"input","label":"Source arrives","nodes":["input"],"at":0.0},{"kind":"process","label":"Work is performed","nodes":["worker"],"at":0.35},{"kind":"output","label":"Result resolves","nodes":["output"],"at":0.72}]}
+    assert not _workflow_graph_violations(flow)
+    assert "workflow_graph" in implemented_archetypes("default")
+    assert all("workflow_graph" in lang["allowed"] for lang in LANGUAGES.values())
+    flow["edges"][0]["to"]="missing-node"
+    assert _workflow_graph_violations(flow)
+
+
 def test_a_per_tool_template_does_not_claim_archetypes_it_cannot_draw():
+
     """The old linter merged the eight defaults into every template, so a plan could lint clean
     and then crash on the first frame. The engine is now the contract — and a per-tool engine draws
     its own scenes, so it never inherits the house library either."""

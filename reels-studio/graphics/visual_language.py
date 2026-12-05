@@ -11,7 +11,7 @@ reads the repo. One category, one visual language, enforced by the linter (B12).
 from __future__ import annotations
 
 # Archetypes that are always available in any language: the script-only beats and the brand beats.
-_ALWAYS = {"concept_card", "stamp_card", "quote_block", "endcard", "cta_stack"}
+_ALWAYS = {"concept_card", "stamp_card", "quote_block", "endcard", "cta_stack", "workflow_graph", "agent_team", "agent_setup", "agent_slides", "agent_approval", "agent_memory", "agent_chat", "agent_cost"}
 
 # The registry. Each entry is a complete visual language.
 LANGUAGES: dict[str, dict] = {
@@ -19,7 +19,7 @@ LANGUAGES: dict[str, dict] = {
         "label": "Coding agents & CLI",
         "plates": ["ink", "paper"],
         "palette": {"accent": "#FE297D", "accent2": "#38BDF8"},
-        "allowed": {"stage_board", "chart_bars", "chart_line", "compare_split", "verdict_pair",
+        "allowed": {"workflow_graph", "stage_board", "chart_bars", "chart_line", "compare_split", "verdict_pair",
                     "app_mock", "steps_path", "spec_strip", "chip_grid", "flow_link", "terminal_type",
                     "toggle_steps", "stat_pop"},
         "props": ["window", "terminal", "panel", "matrix", "cells", "note", "stamp", "bar", "spark"],
@@ -29,7 +29,7 @@ LANGUAGES: dict[str, dict] = {
         "label": "Audio, speech & music",
         "plates": ["paper", "slate"],
         "palette": {"accent": "#34C759", "accent2": "#FFD60A"},
-        "allowed": {"stage_board", "chart_bars", "chart_line", "chart_donut", "compare_split",
+        "allowed": {"workflow_graph", "stage_board", "chart_bars", "chart_line", "chart_donut", "compare_split",
                     "verdict_pair", "app_mock", "steps_path", "spec_strip", "chip_grid", "flow_link",
                     "terminal_type", "toggle_steps", "stat_pop"},
         "props": ["panel", "bar", "spark", "gauge", "note", "stamp", "machine", "window", "cells"],
@@ -39,9 +39,9 @@ LANGUAGES: dict[str, dict] = {
         "label": "3D, video & vision models",
         "plates": ["deep", "ink"],
         "palette": {"accent": "#8B7CFF", "accent2": "#7CD4FC"},
-        "allowed": {"stage_board", "chart_bars", "chart_line", "chart_donut", "compare_split",
+        "allowed": {"workflow_graph", "stage_board", "chart_bars", "chart_line", "chart_donut", "compare_split",
                     "verdict_pair", "app_mock", "steps_path", "spec_strip", "chip_grid", "flow_link",
-                    "terminal_type", "toggle_steps", "stat_pop"},
+                    "terminal_type", "toggle_steps", "stat_pop", "prompt_story", "style_story", "render_story", "tech_story", "quality_story", "mix_story", "wait_story"},
         "props": ["stack", "gauge", "spark", "panel", "matrix", "note", "stamp", "bar"],
         "note": "Deep space with a violet cast. Depth first: stacked layers, glow, orbit.",
     },
@@ -49,7 +49,7 @@ LANGUAGES: dict[str, dict] = {
         "label": "Design, UI & frontend tools",
         "plates": ["paper", "dots"],
         "palette": {"accent": "#6C4CF1", "accent2": "#E4572E"},
-        "allowed": {"stage_board", "chart_bars", "compare_split", "verdict_pair", "app_mock",
+        "allowed": {"workflow_graph", "stage_board", "chart_bars", "compare_split", "verdict_pair", "app_mock",
                     "steps_path", "spec_strip", "chip_grid", "flow_link", "terminal_type",
                     "toggle_steps", "stat_pop", "quote_block"},
         "props": ["window", "cells", "note", "stamp", "folder", "panel", "bar", "machine"],
@@ -59,7 +59,7 @@ LANGUAGES: dict[str, dict] = {
         "label": "Data, leaderboards & benchmarks",
         "plates": ["deep", "paper", "ink"],
         "palette": {"accent": "#FFD60A", "accent2": "#38BDF8"},
-        "allowed": {"chart_bars", "chart_line", "chart_donut", "stage_board", "compare_split",
+        "allowed": {"workflow_graph", "chart_bars", "chart_line", "chart_donut", "stage_board", "compare_split",
                     "verdict_pair", "app_mock", "steps_path", "spec_strip", "chip_grid", "flow_link",
                     "terminal_type", "toggle_steps", "stat_pop"},
         "props": ["bar", "spark", "matrix", "stack", "gauge", "cells", "note", "stamp", "window"],
@@ -69,7 +69,7 @@ LANGUAGES: dict[str, dict] = {
         "label": "System utilities & privacy",
         "plates": ["ink", "slate"],
         "palette": {"accent": "#F97316", "accent2": "#3B82F6"},
-        "allowed": {"stage_board", "chart_bars", "chart_line", "compare_split", "verdict_pair",
+        "allowed": {"workflow_graph", "stage_board", "chart_bars", "chart_line", "compare_split", "verdict_pair",
                     "app_mock", "steps_path", "spec_strip", "chip_grid", "flow_link", "terminal_type",
                     "toggle_steps", "stat_pop"},
         "props": ["panel", "window", "note", "stamp", "bar", "matrix", "cells"],
@@ -79,7 +79,7 @@ LANGUAGES: dict[str, dict] = {
         "label": "General AI tooling",
         "plates": ["paper", "ink", "slate"],
         "palette": {"accent": "#D93025", "accent2": "#1F5F8B"},
-        "allowed": {"stage_board", "chart_bars", "chart_line", "chart_donut", "compare_split",
+        "allowed": {"workflow_graph", "stage_board", "chart_bars", "chart_line", "chart_donut", "compare_split",
                     "verdict_pair", "app_mock", "steps_path", "spec_strip", "chip_grid", "flow_link",
                     "terminal_type", "toggle_steps", "stat_pop"},
         "props": ["card", "window", "panel", "note", "stamp", "cells", "bar", "spark", "matrix",

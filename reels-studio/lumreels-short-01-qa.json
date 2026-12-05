@@ -1,0 +1,30 @@
+{
+  "file": "lumreels-short-01",
+  "verdict": "BLOCK",
+  "measured": {},
+  "results": [
+    {
+      "gate": "measure",
+      "status": "BLOCK",
+      "value": null,
+      "limit": "frames decoded",
+      "detail": "ffmpeg could not decode lumreels-short-01: [in#0 @ 0x55da74efcf80] Error opening input: No such file or directory\nError opening input file lumreels-short-01.\nError opening input files: No such file or directory\n",
+      "fix": "install ffmpeg, then re-run fetch"
+    }
+  ],
+  "thresholds": {
+    "duration_s": [
+      29,
+      55
+    ],
+    "speech_wpm": [
+      167,
+      211
+    ],
+    "longest_pause_s": 1.2,
+    "graphic_only_share_max": 0.25,
+    "visual_change_speech_share_min": 0.75,
+    "motion_gap_max_s": 3.0,
+    "frame_change_min": 2.0
+  }
+}

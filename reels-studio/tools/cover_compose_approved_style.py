@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""Compose a subject-specific 9:16 artwork and edited headline for review.
+"""LEGACY backlog-only compositor for already-authored approved-cover proposals.
 
-Artwork must be prepared separately from verified subject/source research. This
-is not an image generation or user-approval step; outputs must be reviewed.
+New Shorts must use tools.cover_make via tools/cover_lab.py. This isolated utility
+exists only for the existing approved-thumbnail backlog process; it does not own
+or define the new-production cover style. Artwork must be prepared separately from
+verified subject/source research. This is not image generation or approval.
 """
 import argparse
 from pathlib import Path

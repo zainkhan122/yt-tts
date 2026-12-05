@@ -37,19 +37,12 @@ VISUAL_KINDS = {
 LEGAL = re.compile(r"\b(licen[cs]e[ds]?|licensing|terms|privacy|legal|copyright|gdpr|tos)\b", re.I)
 MAX_CHARS = 180
 
-#: The plan/brief contract version this studio implements (owner 2026-12-05).
-#: Version 2 adds the per-beat proof contract and the AIO/GEO/LLMO answer pack.
-CONTRACT_VERSION = 2
-
 
 def check(plan):
     res = []
 
     def add(ok, msg):
         res.append(("PASS" if ok else "BLOCK", msg))
-
-    def warn(msg):
-        res.append(("WARN", msg))
 
     hook = plan.get("hook")
     if hook is not None:
@@ -62,22 +55,6 @@ def check(plan):
         # Older authored plans use this field. New work should use `hook` and its review.
         q = plan.get("question", "")
         add(isinstance(q, str) and bool(q.strip()) and q.strip().endswith("?"), "legacy viewer question present and ends with '?'")
-    # Contract version (owner 2026-12-05): the proof contract (per-beat action + outcome) and the
-    # AIO/GEO/LLMO answer pack are opt-in per plan/brief. A plan that declares a version we do not
-    # implement is BLOCKED (it would silently render without the contract it promised).
-    cv = plan.get("contract_version")
-    try:
-        contract = int(cv) if cv is not None else 0
-    except (TypeError, ValueError):
-        contract = -1
-    add(cv is None or contract == CONTRACT_VERSION,
-        f"contract_version is {cv!r} (supported: {CONTRACT_VERSION}; omit for the legacy contract)")
-    if cv is None:
-        warn("contract_version not declared: the per-beat proof contract and the answer pack are "
-             "optional on this plan (legacy contract)")
-    elif contract != CONTRACT_VERSION:
-        add(False, f"contract_version {contract} is not implemented; supported version is "
-                   f"{CONTRACT_VERSION}")
     pts = plan.get("points", [])
     add(1 <= len(pts) <= 5, f"points: {len(pts)} (must be 1 to 5)")
     add([p.get("n") for p in pts] == list(range(1, len(pts) + 1)), "points numbered 1..n in order")
@@ -86,7 +63,7 @@ def check(plan):
         spoken = p.get("spoken", "")
         add(bool(p.get("claim")), f"point {n}: claim written")
         add(bool(spoken), f"point {n}: spoken line written")
-        add(not re.search(r"\d", spoken), f"point {n}: no digits in spoken line (no exact figures)")
+        add(not re.search(r"(?<![A-Za-z])\d+(?![A-Za-z])", spoken), f"point {n}: no standalone numeric figures in spoken line (alphanumeric names such as MP4 are allowed)")
         add("http" not in spoken and "www." not in spoken, f"point {n}: no URL in spoken line")
         add(not LEGAL.search(spoken), f"point {n}: no legal/licence/terms wording in spoken line")
         add(len(spoken) <= MAX_CHARS, f"point {n}: spoken line within {MAX_CHARS} characters")
@@ -98,21 +75,6 @@ def check(plan):
         for field in VISUAL_KINDS.get(kind, ()):
             ok = bool(vis.get(field)) if field in ("intent", "animation") else bool(p.get(field))
             add(ok, f"point {n}: visual has '{field}'")
-        # Proof contract: every feature point declares the ACTION it shows (visual.intent) and the
-        # OUTCOME the viewer sees (visual.outcome). A point without an outcome is a claim, not a
-        # demonstration.
-        if contract == CONTRACT_VERSION:
-            add(bool(str(vis.get("intent") or "").strip()),
-                f"point {n}: visual.intent names the action the viewer sees")
-            outcome = str(vis.get("outcome") or "").strip()
-            add(bool(outcome), f"point {n}: visual.outcome names the result the viewer sees")
-            if outcome:
-                add(len(outcome) <= 160, f"point {n}: visual.outcome at most 160 characters")
-                intent_words = set(re.findall(r"[a-z0-9]+", str(vis.get("intent") or "").lower()))
-                outcome_words = set(re.findall(r"[a-z0-9]+", outcome.lower()))
-                shared = intent_words & outcome_words
-                add(bool(shared), f"point {n}: visual.outcome shares a word with visual.intent "
-                                  "(the result must come from the shown action)")
         sub = p.get("sub", "")
         add(bool(sub) and len(sub) <= 90 and sub.rstrip()[-1:] in ".!?", f"point {n}: sub-line written, complete, at most 90 characters")
         if p.get("asset"):

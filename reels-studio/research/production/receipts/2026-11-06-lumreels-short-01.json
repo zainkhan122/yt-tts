@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "batch_id": "2026-11-06-lumreels-short-01",
+  "created_at": "2026-12-03T21:29:01Z",
+  "briefs": {
+    "lumreels-short-01": {
+      "brief_sha256": "69f2686ebe0b0131114f56474a3c3d1ea0e38b2dc2bfa53bd1b774cfc44c826e",
+      "brief_identity_sha256": "3d3cdf1590528bda8c764abaaa2b03bde9bc54068b278f4e003ccedee38cea6b",
+      "stages": {
+        "script": {
+          "status": "complete",
+          "script_sha256": "72a356f2ff6a1a7c16b6f1dca92da15c9ff2655eceffdc4b138669d0ace9704a",
+          "word_count": 117
+        },
+        "assets": {
+          "capture_id": "lumreels-short-01",
+          "manifest_sha256": "654d3c48529f8175d3e0c116847406a73e3c5f15a1fa320a3212a7b420fc0cdf",
+          "files": [
+            {
+              "path": "desktop-top.jpg",
+              "sha256": "31e3daa31e2dc964b2bbfa8168de1d4cc082cfefb8e3bb0f2dabfc04ab191b90"
+            }
+          ],
+          "cover_sha256": "b4fd2debdc4287383a3642f97016f4c2b9339f52ec328a198b2cd5c4c203929e",
+          "status": "complete",
+          "evidence": [
+            "reels-studio/captures/lumreels-short-01/manifest.json"
+          ]
+        }
+      }
+    }
+  }
+}

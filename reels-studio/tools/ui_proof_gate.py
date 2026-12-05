@@ -247,6 +247,10 @@ def referenced_assets(brief: dict) -> list[tuple[str, bool]]:
             seen.add(s["src"]); referenced.append((s["src"], True))
         if s.get("type") == "image" and s.get("image") and s["image"] not in seen:
             seen.add(s["image"]); referenced.append((s["image"], False))
+        # Graphics-stage briefs carry authentic product stills as `evidence_image` on a
+        # narration-led flow scene; they are embedded by graphics.stage.attach_evidence_images.
+        if s.get("evidence_image") and s["evidence_image"] not in seen:
+            seen.add(s["evidence_image"]); referenced.append((s["evidence_image"], False))
     return referenced
 
 

@@ -13,7 +13,7 @@
 Never pull raw data into the conversation to reason over it. Write a small script that
 reads, filters, counts and prints only the answer. One script replaces ten tool calls.
 Every audit, measurement and verification in
-`docs/2026-10-11-session-resume-audit.md` was produced this way — no 1,300-line file
+A session-resume audit was produced this way — no 1,300-line file
 was ever pasted into the chat.
 
 ## The three tools (`tools/context/`)
@@ -28,10 +28,20 @@ was ever pasted into the chat.
 
 ```bash
 cd ~/yt-tts/reels-studio
-python3 tools/context/ctxpack.py --write   # regenerate (cheap, always fresh)
+python3 tools/date_context.py              # FIRST: live today/yesterday; never infer the date from a handoff
+python3 tools/context/ctxpack.py --write   # regenerate (cheap, always fresh; embeds the same live date line)
 cat .context/PACK.md                       # read THIS, not the doc set
-python3 tools/context/ctxpack.py --check   # FRESH, or STALE + reasons (exit 1)
+python3 tools/context/ctxpack.py --check   # FRESH, or STALE + reasons (exit 1); also fails when the calendar day has rolled over
 ```
+
+**Date rule.** Dated files (old handoffs, shortlists, examples
+commands) are historical records, never the current date. Resolve
+“today”/“yesterday” from `tools/date_context.py` (host clock) in the timezone
+the user means, and state that timezone. If an injected system date, a
+user-supplied date and the host clock disagree, report the disagreement and
+use the user-confirmed reference for the task rather than silently freezing
+on any one of them. `ctxpack.py --check` treats a calendar-day rollover as
+stale, so a pack generated yesterday cannot quietly become “today's” context.
 
 Then work from the pack's *Reading index*. Open a file in full **only** when:
 
@@ -80,7 +90,7 @@ Its four mechanisms and the equivalents in force here:
 |---|---|---|---|
 | Sandboxed tool output (~98% reduction) | `ctx_execute`, `ctx_batch_execute`, MCP interception | `quiet.py` + Rule 0 | Same effect, enforced by protocol instead of hooks |
 | Persistent searchable session memory | SQLite + FTS5, BM25 `ctx_search` | git journals/receipts + `ctxgrep.py` scoring | The repo already *was* the memory; grep makes it cheap |
-| Routing enforcement | PreToolUse/PostToolUse/SessionStart hooks; routing block in `AGENTS.md`/rules files | this document, referenced from `RESUME.md`/`README.md`; `ctxpack.py --check` as the tripwire | Arena exposes no hooks or MCP — enforcement is convention + a checkable freshness exit code |
+| Routing enforcement | PreToolUse/PostToolUse/SessionStart hooks; routing block in `AGENTS.md`/rules files | this document, referenced from `START.md`/`README.md`; `ctxpack.py --check` as the tripwire | Arena exposes no hooks or MCP — enforcement is convention + a checkable freshness exit code |
 | Think in code | mandated on 17 platforms | Rule 0 above | Identical discipline |
 
 **Boundaries, stated honestly:**
@@ -107,7 +117,7 @@ Its four mechanisms and the equivalents in force here:
 ## Maintenance
 
 - `.context/` is git-ignored and regenerable: pack at will; logs auto-prune to the
-  newest 200. Verify tooling with `python3 -m pytest tests/test_context.py -q`.
+  newest 200. Verify tooling with `python3 -m pytest tests/test_context.py tests/test_date_context.py -q`.
 - If the pack reports STALE: regenerate (`--write`). If it reports OVER-BUDGET:
   trim this doc's index in `ctxpack.py` (`ENTRY_DOCS`).
 - Nothing in this protocol changes publishing, rendering, credentials or the owner

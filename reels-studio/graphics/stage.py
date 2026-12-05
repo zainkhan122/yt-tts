@@ -149,7 +149,7 @@ def attach_evidence_images(doc: dict, capture_id: str) -> None:
         scene["evidence_data"] = f"data:{mime};base64," + base64.b64encode(path.read_bytes()).decode("ascii")
 
 
-def attach_evidence_clips(doc: dict, capture_id: str, work: Path | None = None, fps: float = 4.0,
+def attach_evidence_clips(doc: dict, capture_id: str, work: Path | None = None, fps: float = 30.0,
                           width: int = 882, height: int | None = 406) -> None:
     """Play a captured screen recording as the scene's product proof.
 
@@ -213,16 +213,19 @@ def require_house_outro_plan(doc: dict) -> None:
     words = end.get("words") or []
     spoken = [re.sub(r"[^a-z0-9]", "", str(w[0]).lower()) for w in words]
     duration = float(end.get("t1", 0)) - float(end.get("t0", 0))
-    if (not re.fullmatch(r"[A-Za-z0-9]{1,18}", keyword) or not words or duration < 4
-            or any(x not in spoken for x in ("comment", keyword.lower(), "follow", "hypeless"))):
-        raise GraphicsError("house_outro", [{"rule":"H2", "detail":"endcard needs >=4s, aligned spoken comment, keyword, follow and Hypeless"}])
+    custom_download_cta = bool((end.get("payload") or {}).get("outro_label"))
+    required = ("download", "link", "description", "follow", "hypeless") if custom_download_cta else ("comment", keyword.lower(), "follow", "hypeless")
+    if (not custom_download_cta and not re.fullmatch(r"[A-Za-z0-9]{1,18}", keyword) or not words or duration < 4
+            or any(x not in spoken for x in required)):
+        raise GraphicsError("house_outro", [{"rule":"H2", "detail":"endcard needs >=4s and an aligned spoken CTA for the declared comment/keyword or download-link flow, plus follow and Hypeless"}])
     brand = doc.get("brand") or {}
     if not brand.get("logo") or brand.get("cta_button") != "Follow":
         raise GraphicsError("house_outro", [{"rule":"H3", "detail":"house logo and Follow button required"}])
 
 
 def render_for_pipeline(graphics_dir: Path, timing: dict, order: list[str], vo_wav: Path,
-                        out_mp4: Path, work: Path, duration: float, events: dict | None = None) -> dict:
+                        out_mp4: Path, work: Path, duration: float, events: dict | None = None,
+                        crf: int = 26, preset: str = "medium") -> dict:
     """graphics_dir holds features.json, beats.json and the README snapshot the sheet was built from."""
     sheet = json.loads((graphics_dir / "features.json").read_text(encoding="utf-8-sig"))
     source = (graphics_dir / "source.md").read_text(encoding="utf-8")
@@ -238,7 +241,7 @@ def render_for_pipeline(graphics_dir: Path, timing: dict, order: list[str], vo_w
     # The evidence frames are written next to the stage file, so they must exist before it is built.
     attach_evidence_clips(doc, graphics_dir.name, work=work)
     (work / "scenes.json").write_text(json.dumps(doc, indent=1, ensure_ascii=False), encoding="utf-8")
-    info = render(doc, vo_wav, out_mp4, work, duration)
+    info = render(doc, vo_wav, out_mp4, work, duration, crf=crf, preset=preset)
     fallbacks = {s["id"]: s.get("fallback", []) for s in doc["scenes"] if s.get("fallback")}
     info.update({"phrases": len(phrases), "scenes": len(doc["scenes"]), "cue_fallbacks": fallbacks,
                  "script_sha256": script_fingerprint(words)})

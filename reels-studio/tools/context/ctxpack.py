@@ -22,6 +22,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
+from tools.date_context import date_context  # noqa: E402
 from tools.maintenance.resume_status import snapshot  # noqa: E402
 
 PACK_DIR = Path('.context')
@@ -124,7 +125,9 @@ def build_pack(root, state=None, budget=DEFAULT_BUDGET, full=False):
     """Return (markdown, manifest). Pure/side-effect-free apart from reading files."""
     root = Path(root)
     info = state if state is not None else snapshot()
-    now = dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds')
+    now_dt = dt.datetime.now(dt.timezone.utc)
+    now = now_dt.isoformat(timespec='seconds')
+    dates = date_context(now_dt)
     head = _head(root)
     dirty = _dirty_count(root)
 
@@ -146,6 +149,8 @@ def build_pack(root, state=None, budget=DEFAULT_BUDGET, full=False):
     sections.append(('header', '\n'.join([
         '# Session context pack',
         f"Generated {now} · commit `{head[:12]}` · tree_dirty={dirty if dirty >= 0 else 'unknown'}",
+        'Current date (live host clock; dated handoffs are history, never today): '
+        + ' · '.join(f"{name} {row['today']} (yesterday {row['yesterday']})" for name, row in dates['zones'].items()),
         f"Budget {_kb(budget)} · this pack replaces reading {_kb(total_doc_bytes)} of docs + {_kb(state_bytes)} of state (~{_tok(total_doc_bytes + state_bytes)} tokens naive).",
         'Protocol: CONTEXT-PROTOCOL.md · deeper answers: `python3 tools/context/ctxgrep.py "<query>"`',
     ])))
@@ -153,6 +158,7 @@ def build_pack(root, state=None, budget=DEFAULT_BUDGET, full=False):
     guard = ['## Guardrails (owner decisions in force)',
              f"- Optional producer/critic: **{info['optional_agent'].get('lifecycle_status')}**, {info['optional_agent']['qualification']}; do not restart or activate without a new explicit owner request.",
              '- Interactive Arena agent leads research, scripts, assets, editing and QA.',
+             '- Date awareness: resolve today/yesterday from the live date line above (or `python3 tools/date_context.py`) at session start. Never take the current date from a dated handoff filename or an old example; if an injected/user/host date disagree, say so and use the user-confirmed reference for the task.',
              '- Never re-upload a video that has a platform receipt/reservation; receipts are journal state, not fresh provider verification.',
              '- Never echo or commit credentials; expect local OpenRouter key to be absent (Actions secret only).',
              '- Model self-scores are not qualification; scheduled is not sent; OAuth configured is not verified.']
@@ -213,7 +219,7 @@ def build_pack(root, state=None, budget=DEFAULT_BUDGET, full=False):
     md = f'<!-- {marker} -->\n' + body + note + '\n'
 
     manifest = {
-        'schema_version': 1, 'marker': marker, 'generated_at': now, 'source_commit': head, 'tree_dirty': dirty,
+        'schema_version': 1, 'marker': marker, 'generated_at': now, 'date_context': dates, 'source_commit': head, 'tree_dirty': dirty,
         'budget_bytes': limit, 'pack_bytes': len(md.encode()), 'pack_tokens_est': _tok(len(md.encode())),
         'naive_docs_bytes': total_doc_bytes, 'naive_state_bytes': state_bytes,
         'naive_tokens_est': _tok(total_doc_bytes + state_bytes),
@@ -247,6 +253,13 @@ def check_pack(root, state=None, budget=DEFAULT_BUDGET):
             problems.append(f'pack is {age_h:.1f}h old (limit {MAX_AGE_HOURS}h)')
     except Exception:
         problems.append('pack has no readable timestamp')
+    saved_dates = (saved.get('date_context') or {}).get('zones') or {}
+    if saved_dates:
+        current_dates = date_context()['zones']
+        changed_days = [name for name, row in saved_dates.items()
+                        if name in current_dates and row.get('today') != current_dates[name]['today']]
+        if changed_days:
+            problems.append('calendar day changed since pack: ' + ', '.join(changed_days) + '; regenerate so today/yesterday are current')
     if saved.get('pack_bytes', 0) > budget:
         problems.append(f"pack {saved.get('pack_bytes')}B exceeds budget {budget}B")
     return (not problems), problems

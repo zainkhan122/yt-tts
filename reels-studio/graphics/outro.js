@@ -13,8 +13,8 @@
     var handle=el("div","yt-outro-handle",root,b.handle||D.handle||"");
     var follow=el("div","yt-outro-follow",root,b.cta_button||"Follow");
     var chip=el("div","yt-outro-chip",root);
-    var kw=el("span","yt-outro-kw",chip,"COMMENT "+String(p.keyword||"").toUpperCase());
-    var prompt=el("div","yt-outro-prompt",root,p.prompt||"for the repo link");
+    var kw=el("span","yt-outro-kw",chip,p.outro_label||("COMMENT "+String(p.keyword||"").toUpperCase()));
+    var prompt=el("div","yt-outro-prompt",root,p.prompt||"Check the download link in the description");
     var cursor=el("div","yt-outro-cursor",root);
     cursor.innerHTML="<svg width='70' height='70' viewBox='0 0 24 24'><path d='M4 2 L20 12 L13 13.5 L16.5 21 L13.5 22.5 L10 14.5 L4 19 Z' fill='#fff' stroke='#000' stroke-width='1'/></svg>";
     return {root:root,logo:logo,name:name,handle:handle,follow:follow,chip:chip,kw:kw,prompt:prompt,cursor:cursor};
@@ -26,7 +26,7 @@
     var a=ease(ramp(u,Math.max(0,press-.7),press));
     var hit=ramp(u,press,press+.12)-ramp(u,press+.3,press+.45);
     r.cursor.style.opacity=String(a>0.02?1:0);
-    r.cursor.style.transform='translate('+(-340*a).toFixed(1)+'px,'+(-560*a).toFixed(1)+'px)';
+    r.cursor.style.transform='translate('+(-340*a).toFixed(1)+'px,'+(-340*a).toFixed(1)+'px)';
     r.follow.style.transform='scale('+(1-.12*hit).toFixed(3)+')';
   };
 })();

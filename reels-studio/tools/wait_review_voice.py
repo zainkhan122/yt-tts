@@ -1,3 +1,10 @@
+#!/usr/bin/env python3
+"""Wait for one GitHub Actions voice-review run and download its named handoff artifacts.
+
+This is a run-specific operator helper: it polls the supplied run, verifies completion,
+and saves exactly voice.wav and timings.json. Credential acquisition is delegated to
+lib.secrets; narration generation and review decisions belong to their own workflow/tools.
+"""
 import sys,time,json,requests,zipfile,io
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]));from lib.secrets import gh_token
