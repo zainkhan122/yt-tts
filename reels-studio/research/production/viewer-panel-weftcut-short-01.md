@@ -31,4 +31,6 @@ Reviewer: open EVERY frame. Score as the persona, not as the producer.
 - [x] selected_cover in the brief matches the reviewed concept and stored hash
 - [x] Yes — the short promise is legible and supported by the product screenshot.
 
-## Panel result: PASS
+Video sha256: 1cfcdd7044c0990b818156cb3df51f71e64b18bbe44b27ab093cd4e94941f071
+
+Panel result: PASS
