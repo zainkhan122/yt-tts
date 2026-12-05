@@ -1,7 +1,12 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T08:15:10Z",
+  "updated_at": "2026-12-05T08:26:55Z",
   "videos": {
+    "cicada": {
+      "snapshots": [],
+      "title": null,
+      "youtube_id": "IvF1UqOIFGw"
+    },
     "claude-motion-rebuild": {
       "snapshots": [
         {
@@ -176,6 +181,11 @@
       ],
       "title": null,
       "youtube_id": "nA0SBClidO4"
+    },
+    "lumreels-short-01": {
+      "snapshots": [],
+      "title": null,
+      "youtube_id": "S8P96FpuLw0"
     },
     "meta-hackathon-credits-01": {
       "snapshots": [
@@ -2280,7 +2290,28 @@
       "youtube_id": "tCnRrRcfdPM"
     },
     "tool-mroffice-01": {
-      "snapshots": [],
+      "snapshots": [
+        {
+          "age_hours": 176.44,
+          "analytics": {
+            "avg_view_duration_s": 5.0,
+            "avg_view_percentage": 19.66,
+            "engaged_views": 1,
+            "estimated_minutes_watched": 0.0,
+            "shares": 0,
+            "subscribers_gained": 0,
+            "thumbnail_impressions_ctr": "unavailable: requires separate Reporting API reach report or Studio export",
+            "views": 15
+          },
+          "comments": 0,
+          "engagement_rate": 0.0,
+          "likes": 0,
+          "published_at": "2026-11-28T00:00:26Z",
+          "taken_at": "2026-12-05T08:26:55Z",
+          "views": 33,
+          "window": "7d"
+        }
+      ],
       "title": null,
       "youtube_id": "UFOaoGjrzp4"
     },
