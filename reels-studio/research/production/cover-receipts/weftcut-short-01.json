@@ -1,0 +1,17 @@
+{
+  "contract": "dedicated-cover-v1",
+  "video_id": "weftcut-short-01",
+  "video_sha256": "sha256:1cfcdd7044c0990b818156cb3df51f71e64b18bbe44b27ab093cd4e94941f071",
+  "cover_sha256": "sha256:0ce66ef2d1d8ffcdb52cf7f11771e40fb070fb529538cf3cddcd3150164b7c3b",
+  "art_sha256": "sha256:99e59dcf9cfd4c506a11c92c80eb55cf582d86a220ca42ecd92e6986bf79ae7c",
+  "source_kind": "purpose-made-for-this-video",
+  "headline": "WATCH AI EDIT LIVE",
+  "dimensions": [
+    1080,
+    1920
+  ],
+  "frame_zero_verified": true,
+  "frame_zero_mean_abs_rgb_error": 1.469,
+  "reviewed_at": "2026-12-05T11:51:19.648036+00:00",
+  "note": "Source artwork was created specifically for this video; pixel check compares cover to decoded frame zero, not any platform thumbnail surface."
+}
