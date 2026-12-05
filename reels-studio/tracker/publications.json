@@ -6937,6 +6937,31 @@
       "verified_at": "2026-10-21T10:10:02Z",
       "video_id": "tool-scrawl-01"
     },
+    "weftcut-short-01:facebook": {
+      "attempts": 1,
+      "category": "tool",
+      "channel_id": "6ac8fe8d6a5c39ccb6623485",
+      "due_at": "2026-12-05T23:15:00Z",
+      "media_ref": {
+        "asset_digest": "sha256:1cfcdd7044c0990b818156cb3df51f71e64b18bbe44b27ab093cd4e94941f071",
+        "asset_id": 836546748,
+        "asset_size": 9214724,
+        "kit_asset_id": 836546855,
+        "kit_digest": "sha256:ff6a78922a7f384566424bc4ecd06ea50df665bc761df09da73d2be6a67f4be8",
+        "media_path": "media/836546748/weftcut-short-01.mp4",
+        "release_tag": "renders-2026-11-06-r2",
+        "video_id": "weftcut-short-01"
+      },
+      "media_url": "https://zainkhan122.github.io/yt-tts/media/836546748/weftcut-short-01.mp4",
+      "notify_subscribers": false,
+      "payload_sha256": "1623e4058571ea2dde9a62a0580b66998c7a343822247b0a103ad4f579118ded",
+      "platform": "facebook",
+      "state": "submitting",
+      "text": "AI video editor WeftCut connects an agent to the real timeline over local MCP. Watch edits land, then review the Changes diff and approve or revert the work. The project is pre-v1, so features and UI may change.\n\nAI-generated narration.\n\n#WeftCut #AIVideoEditor #VideoEditing #MCP #OpenSource",
+      "title": "WeftCut: Checkpoints, Diffs, and Reverts",
+      "updated_at": "2026-12-05T12:12:16Z",
+      "video_id": "weftcut-short-01"
+    },
     "weftcut-short-01:instagram": {
       "attempts": 1,
       "buffer_post_id": "6b13ff9ef3705dcc30db9324",
