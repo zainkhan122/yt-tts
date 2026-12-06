@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T08:26:55Z",
+  "updated_at": "2026-12-06T08:10:52Z",
   "videos": {
     "cicada": {
       "snapshots": [],
@@ -2500,7 +2500,28 @@
       "youtube_id": "Rw3IUZoKJiI"
     },
     "tool-rgbmocap-01": {
-      "snapshots": [],
+      "snapshots": [
+        {
+          "age_hours": 176.93,
+          "analytics": {
+            "avg_view_duration_s": 16.0,
+            "avg_view_percentage": 55.17,
+            "engaged_views": 189,
+            "estimated_minutes_watched": 60.0,
+            "shares": 0,
+            "subscribers_gained": 1,
+            "thumbnail_impressions_ctr": "unavailable: requires separate Reporting API reach report or Studio export",
+            "views": 601
+          },
+          "comments": 0,
+          "engagement_rate": 0.00957,
+          "likes": 6,
+          "published_at": "2026-11-28T23:15:11Z",
+          "taken_at": "2026-12-06T08:10:52Z",
+          "views": 627,
+          "window": "7d"
+        }
+      ],
       "title": null,
       "youtube_id": "tfFPqiEYEUw"
     },
