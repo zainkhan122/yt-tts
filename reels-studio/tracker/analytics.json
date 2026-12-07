@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-06T08:10:52Z",
+  "updated_at": "2026-12-07T08:56:47Z",
   "videos": {
     "cicada": {
       "snapshots": [],
@@ -2137,6 +2137,26 @@
           "taken_at": "2026-12-01T03:10:41Z",
           "views": 17,
           "window": "24h"
+        },
+        {
+          "age_hours": 177.69,
+          "analytics": {
+            "avg_view_duration_s": 13.0,
+            "avg_view_percentage": 44.28,
+            "engaged_views": 9,
+            "estimated_minutes_watched": 2.0,
+            "shares": 0,
+            "subscribers_gained": 0,
+            "thumbnail_impressions_ctr": "unavailable: requires separate Reporting API reach report or Studio export",
+            "views": 34
+          },
+          "comments": 0,
+          "engagement_rate": 0.0,
+          "likes": 0,
+          "published_at": "2026-11-29T23:15:17Z",
+          "taken_at": "2026-12-07T08:56:47Z",
+          "views": 34,
+          "window": "7d"
         }
       ],
       "title": null,
