@@ -6994,6 +6994,21 @@
       "updated_at": "2026-12-06T07:51:47Z",
       "verified_at": "2026-12-05T12:12:21Z",
       "video_id": "weftcut-short-01"
+    },
+    "weftcut-short-01:youtube": {
+      "buffer_post_id": "6b1741c095cdf05d622d7868",
+      "channel_id": "6ac904af6a5c39ccb662a01f",
+      "due_at": "2026-12-07T23:30:07.000Z",
+      "external_url": "https://www.youtube.com/shorts/LfhOool_RQw",
+      "media_url": "https://zainkhan122.github.io/yt-tts/media/836546748/weftcut-short-01.mp4",
+      "platform": "youtube",
+      "sent_at": "2026-12-07T23:30:07.000Z",
+      "source": "Buffer history reconciliation; no createPost sent",
+      "state": "sent",
+      "text": "AI video editor WeftCut puts an external agent on a real timeline over local MCP. Watch edits land during playback, then review the checkpoint and Changes diff. It is still pre-v1, so features and UI may change. Source: https://github.com/WeftCut/WeftCut #Shorts #VideoEditing #MCP #OpenSource\n\n#WeftCut #AIVideoEditor",
+      "title": "WeftCut: Checkpoints, Diffs, and Reverts",
+      "updated_at": "2026-12-08T02:21:47Z",
+      "video_id": "weftcut-short-01"
     }
   },
   "schema_version": 1
