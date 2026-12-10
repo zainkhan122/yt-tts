@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-08T02:35:45Z",
+  "updated_at": "2026-12-10T03:38:15Z",
   "videos": {
     "cicada": {
       "snapshots": [],
@@ -2420,7 +2420,28 @@
       "youtube_id": "Rn41X54bIno"
     },
     "tool-opentune-01": {
-      "snapshots": [],
+      "snapshots": [
+        {
+          "age_hours": 170.63,
+          "analytics": {
+            "avg_view_duration_s": 15.0,
+            "avg_view_percentage": 49.35,
+            "engaged_views": 107,
+            "estimated_minutes_watched": 37.0,
+            "shares": 0,
+            "subscribers_gained": 0,
+            "thumbnail_impressions_ctr": "unavailable: requires separate Reporting API reach report or Studio export",
+            "views": 314
+          },
+          "comments": 0,
+          "engagement_rate": 0.00271,
+          "likes": 1,
+          "published_at": "2026-12-03T01:00:32Z",
+          "taken_at": "2026-12-10T03:38:15Z",
+          "views": 369,
+          "window": "7d"
+        }
+      ],
       "title": null,
       "youtube_id": "Rp-xsrs6P8k"
     },
