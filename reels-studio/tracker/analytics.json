@@ -1,9 +1,30 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-10T03:38:15Z",
+  "updated_at": "2026-12-12T09:55:53Z",
   "videos": {
     "cicada": {
-      "snapshots": [],
+      "snapshots": [
+        {
+          "age_hours": 176.68,
+          "analytics": {
+            "avg_view_duration_s": 17.0,
+            "avg_view_percentage": 45.4,
+            "engaged_views": 12,
+            "estimated_minutes_watched": 3.0,
+            "shares": 0,
+            "subscribers_gained": 0,
+            "thumbnail_impressions_ctr": "unavailable: requires separate Reporting API reach report or Studio export",
+            "views": 20
+          },
+          "comments": 0,
+          "engagement_rate": 0.0,
+          "likes": 0,
+          "published_at": "2026-12-05T01:15:21Z",
+          "taken_at": "2026-12-12T09:55:53Z",
+          "views": 23,
+          "window": "7d"
+        }
+      ],
       "title": null,
       "youtube_id": "IvF1UqOIFGw"
     },
@@ -183,7 +204,28 @@
       "youtube_id": "nA0SBClidO4"
     },
     "lumreels-short-01": {
-      "snapshots": [],
+      "snapshots": [
+        {
+          "age_hours": 178.78,
+          "analytics": {
+            "avg_view_duration_s": 10.0,
+            "avg_view_percentage": 29.1,
+            "engaged_views": 3,
+            "estimated_minutes_watched": 0.0,
+            "shares": 0,
+            "subscribers_gained": 0,
+            "thumbnail_impressions_ctr": "unavailable: requires separate Reporting API reach report or Studio export",
+            "views": 16
+          },
+          "comments": 0,
+          "engagement_rate": 0.0,
+          "likes": 0,
+          "published_at": "2026-12-04T23:09:20Z",
+          "taken_at": "2026-12-12T09:55:53Z",
+          "views": 21,
+          "window": "7d"
+        }
+      ],
       "title": null,
       "youtube_id": "S8P96FpuLw0"
     },
