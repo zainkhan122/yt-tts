@@ -1,0 +1,43 @@
+name: Clean old failed workflow artifacts
+
+on:
+  schedule:
+    - cron: "30 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  actions: write
+
+concurrency:
+  group: cleanup-failed-workflow-artifacts
+  cancel-in-progress: false
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Delete artifacts from failed runs older than seven days
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const cutoff = Date.now() - 7 * 24 * 60 * 60 * 1000;
+            const { owner, repo } = context.repo;
+            let page = 1, examined = 0, deleted = 0;
+            while (true) {
+              const { data } = await github.rest.actions.listArtifactsForRepo({ owner, repo, per_page: 100, page });
+              if (data.artifacts.length === 0) break;
+              for (const artifact of data.artifacts) {
+                if (artifact.expired || Date.parse(artifact.created_at) >= cutoff) continue;
+                const runId = artifact.workflow_run?.id;
+                if (!runId) continue;
+                examined++;
+                const { data: run } = await github.rest.actions.getWorkflowRun({ owner, repo, run_id: runId });
+                if (run.conclusion !== "failure") continue;
+                await github.rest.actions.deleteArtifact({ owner, repo, artifact_id: artifact.id });
+                deleted++;
+                core.info(`Deleted artifact ${artifact.id} (${artifact.name}) from failed run ${runId}`);
+              }
+              if (data.artifacts.length < 100) break;
+              page++;
+            }
+            core.info(`Examined ${examined} artifacts from runs older than seven days; deleted ${deleted}.`);
