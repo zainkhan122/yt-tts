@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-12T09:55:53Z",
+  "updated_at": "2026-12-15T14:26:06Z",
   "videos": {
     "cicada": {
       "snapshots": [
@@ -2661,7 +2661,28 @@
       "youtube_id": "PncSKlxU3LE"
     },
     "weftcut-short-01": {
-      "snapshots": [],
+      "snapshots": [
+        {
+          "age_hours": 182.93,
+          "analytics": {
+            "avg_view_duration_s": 15.0,
+            "avg_view_percentage": 46.71,
+            "engaged_views": 19,
+            "estimated_minutes_watched": 5.0,
+            "shares": 0,
+            "subscribers_gained": 0,
+            "thumbnail_impressions_ctr": "unavailable: requires separate Reporting API reach report or Studio export",
+            "views": 43
+          },
+          "comments": 0,
+          "engagement_rate": 0.0,
+          "likes": 0,
+          "published_at": "2026-12-07T23:30:07Z",
+          "taken_at": "2026-12-15T14:26:06Z",
+          "views": 49,
+          "window": "7d"
+        }
+      ],
       "title": null,
       "youtube_id": "LfhOool_RQw"
     }
